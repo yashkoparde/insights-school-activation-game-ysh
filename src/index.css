@@ -30,3 +30,35 @@
     font-family: var(--font-serif);
     -webkit-font-smoothing: antialiased;
     overscroll-behavior: none;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-serif);
+}
+
+.font-mono-game {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom crisp scrollbar inside game dialogs */
+.game-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.game-scroll::-webkit-scrollbar-track {
+  background: #12141C;
+}
+.game-scroll::-webkit-scrollbar-thumb {
+  background: #292C37;
+}
+.game-scroll::-webkit-scrollbar-thumb:hover {
