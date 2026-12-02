@@ -45,3 +45,26 @@ export type CurriculumModuleId =
   | 'genai'
   | 'prompting'
   | 'craft'
+  | 'hallucinations'
+  | 'responsible'
+  | 'practical';
+
+export interface GameProgress {
+  playerName: string;
+  currentWorld: WorldId;
+  playerX: number;
+  playerY: number;
+  xp: number;
+  audioEnabled: boolean;
+  ambientEnabled: boolean;
+  introAccepted: boolean;
+  unlockedWorlds: WorldId[];
+  completedMissions: string[];
+  achievements: AchievementId[];
+
+  // World 02: Discovery
+  inspectedSchools: string[];
+  selectedSchoolId: string | null;
+  discoveryCompleted: boolean;
+
+  // World 03: Outreach
