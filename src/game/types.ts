@@ -162,3 +162,27 @@ export interface WorldNpc {
   shirtColor: string;
   hairColor: string;
   skinColor: string;
+  hasQuest?: boolean;
+  interactLabel: string;
+  interactAction: string;
+  seated?: boolean;
+}
+
+export interface InteractableZone {
+  id: string;
+  label: string;
+  sublabel?: string;
+  x: number;
+  y: number;
+  radius: number;
+  action: string;
+  highlight?: boolean;
+}
+
+export interface FloorZone {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+  borderColor?: string;
