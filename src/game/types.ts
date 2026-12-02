@@ -116,3 +116,26 @@ export interface Rect {
   x: number;
   y: number;
   w: number;
+  h: number;
+}
+
+export interface WorldProp {
+  id: string;
+  kind:
+    | 'desk'
+    | 'terminal'
+    | 'server'
+    | 'plant'
+    | 'table_map'
+    | 'board'
+    | 'bookshelf'
+    | 'couch'
+    | 'school_bldg'
+    | 'tree'
+    | 'lamp'
+    | 'projector'
+    | 'screen'
+    | 'lectern'
+    | 'student_desk'
+    | 'reception_desk'
+    | 'door'
