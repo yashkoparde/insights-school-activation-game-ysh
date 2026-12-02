@@ -186,3 +186,27 @@ export interface FloorZone {
   h: number;
   color: string;
   borderColor?: string;
+  label?: string;
+  tileGrid?: number;
+  kind?: 'floor' | 'road' | 'sidewalk' | 'grass' | 'carpet' | 'crosswalk';
+}
+
+export interface WorldDefinition {
+  id: WorldId;
+  name: string;
+  subtitle: string;
+  width: number;
+  height: number;
+  bgColor: string;
+  spawnX: number;
+  spawnY: number;
+  floors: FloorZone[];
+  walls: Rect[];
+  props: WorldProp[];
+  npcs: WorldNpc[];
+  interactables: InteractableZone[];
+}
+
+export interface ToastItem {
+  id: number;
+  title: string;
