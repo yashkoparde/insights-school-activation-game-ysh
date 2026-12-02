@@ -139,3 +139,26 @@ export interface WorldProp {
     | 'student_desk'
     | 'reception_desk'
     | 'door'
+    | 'bench'
+    | 'pillar';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color?: string;
+  accentColor?: string;
+  label?: string;
+  solid?: boolean;
+  variant?: number;
+}
+
+export interface WorldNpc {
+  id: string;
+  name: string;
+  role: string;
+  x: number;
+  y: number;
+  dir: Direction;
+  shirtColor: string;
+  hairColor: string;
+  skinColor: string;
