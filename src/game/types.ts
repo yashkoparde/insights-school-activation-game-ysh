@@ -68,3 +68,27 @@ export interface GameProgress {
   discoveryCompleted: boolean;
 
   // World 03: Outreach
+  outreachDialogueStage: number;
+  outreachRapport: number;
+  outreachDialogueComplete: boolean;
+  approvalChecklist: string[];
+  outreachCompleted: boolean;
+
+  // World 04: Curriculum
+  completedModules: CurriculumModuleId[];
+  curriculumCompleted: boolean;
+
+  // World 05: Training
+  trainingSteps: string[];
+  mockSessionAnswered: string[];
+  mockSessionScore: number;
+  trainingCompleted: boolean;
+
+  // World 06: Activation
+  activationStep: number; // 0..9
+  activationEngagement: number; // simulated gameplay meter 0..100
+  activationElapsedSeconds: number;
+  activationCompleted: boolean;
+
+  // World 07: Expansion
+  unlockedCities: string[];
