@@ -92,3 +92,27 @@ export interface GameProgress {
 
   // World 07: Expansion
   unlockedCities: string[];
+  cityMissionsDone: Record<string, string[]>;
+  endingSeen: boolean;
+}
+
+export type ActiveModal =
+  | null
+  | { type: 'DIALOGUE'; dialogueId: 'intro' | 'coordinator' | 'generic'; speaker?: string; lines?: string[]; nextAction?: string; voiceId?: VoiceId }
+  | { type: 'SCHOOL_PROFILE'; schoolId: string }
+  | { type: 'SCHOOL_EVALUATION' }
+  | { type: 'OUTREACH_DIALOGUE' }
+  | { type: 'APPROVAL_CHECKLIST' }
+  | { type: 'CURRICULUM_HUB' }
+  | { type: 'CURRICULUM_MODULE'; moduleId: CurriculumModuleId }
+  | { type: 'TRAINING_STEP'; stepId: 'review' | 'slides' | 'demo' | 'practice' | 'mock' | 'feedback' }
+  | { type: 'ACTIVATION_ACTION'; step: number }
+  | { type: 'MISSION_BOARD' }
+  | { type: 'INDIA_MAP'; focusCityId?: string }
+  | { type: 'FIELD_GUIDE' }
+  | { type: 'PRESENTER_CHECKLIST' };
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
