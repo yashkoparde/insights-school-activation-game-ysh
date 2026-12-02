@@ -210,3 +210,26 @@ export interface WorldDefinition {
 export interface ToastItem {
   id: number;
   title: string;
+  detail?: string;
+  tone: 'accent' | 'success' | 'warning' | 'neutral';
+}
+
+export interface CityLocation {
+  id: string;
+  name: string;
+  state: string;
+  lat: number;
+  lon: number;
+  isRealLocation: true;
+  summary: string;
+  simulatedMissions: {
+    id: string;
+    title: string;
+    description: string;
+    xp: number;
+    challengeQuestion: string;
+    options: string[];
+    correctIndex: number;
+  }[];
+  connections: string[];
+}
