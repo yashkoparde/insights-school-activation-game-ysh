@@ -22,3 +22,26 @@ export type AchievementId =
 export interface AchievementDef {
   id: AchievementId;
   title: string;
+  description: string;
+  xpBonus: number;
+}
+
+export interface MissionDef {
+  id: string;
+  world: WorldId | 'expansion';
+  title: string;
+  shortObjective: string;
+  xpReward: number;
+}
+
+export interface LevelDef {
+  level: number;
+  title: string;
+  minXp: number;
+}
+
+export type CurriculumModuleId =
+  | 'intro'
+  | 'genai'
+  | 'prompting'
+  | 'craft'
