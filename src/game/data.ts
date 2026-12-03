@@ -137,3 +137,31 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     xpBonus: 0,
   },
   {
+    id: 'CURRICULUM_COMPLETE',
+    title: 'Curriculum Complete',
+    description: 'Completed all seven interactive AI curriculum modules.',
+    xpBonus: 0,
+  },
+  {
+    id: 'PRESENTER_READY',
+    title: 'Presenter Ready',
+    description: 'Finished presenter preparation and passed the mock classroom Q&A.',
+    xpBonus: 0,
+  },
+  {
+    id: 'FIRST_ACTIVATION',
+    title: 'Classroom Pioneer',
+    description: 'Completed the 45-minute school activation in Belagavi.',
+    xpBonus: 0,
+  },
+];
+
+export const MISSIONS: MissionDef[] = [
+  {
+    id: 'm_intro',
+    world: 'hq',
+    title: 'Briefing with Mission Director',
+    shortObjective: 'Speak to the Mission Director inside HQ and accept your first assignment.',
+    xpReward: 25,
+  },
+  {
