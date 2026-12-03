@@ -193,3 +193,30 @@ export const MISSIONS: MissionDef[] = [
     xpReward: 350,
   },
   {
+    id: 'm_activation',
+    world: 'activation',
+    title: 'Belagavi School Activation',
+    shortObjective: 'Run the 45-minute workshop inside Demo School 01 and submit at HQ.',
+    xpReward: 750,
+  },
+];
+
+export interface SchoolProfile {
+  id: string;
+  name: string;
+  district: string;
+  grades: string;
+  coordinator: string;
+  contactRef: string;
+  facilities: string;
+  availability: string;
+  statusNote: string;
+  recommended: boolean;
+  reason: string;
+  color: string;
+}
+
+export const DEMO_SCHOOLS: SchoolProfile[] = [
+  {
+    id: 'school_01',
+    name: 'Demo School 01: Sahyadri Public Academy',
