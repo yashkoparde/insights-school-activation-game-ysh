@@ -54,3 +54,30 @@ export const INSIGHTS_OVERVIEW = {
       name: 'iNSIGHTS Platform (All Students)',
       title: 'One AI Student OS',
       focus: 'Built for all students across school, PU/junior college, undergrad, and competitive exam prep.',
+    },
+    {
+      name: 'This Campaign (45-Min Workshop)',
+      title: 'iNSIGHTS School Activation',
+      focus: 'A single-period 45-minute school session introducing AI basics, CRAFT prompting, and fact-checking.',
+    },
+  ],
+  tools: [
+    {
+      name: 'AI Deep Search',
+      detail: 'Answers school questions with textbook and encyclopedia citations instead of ad links.',
+    },
+    {
+      name: 'Document Intelligence',
+      detail: 'Reads uploaded PDF, DOCX, and CSV files to make summaries, formula sheets, and MCQs.',
+    },
+    {
+      name: 'Multilingual Search',
+      detail: 'Explains science and math concepts in Hindi, Kannada, Tamil, Telugu, and 10+ Indian languages.',
+    },
+    {
+      name: 'Knowledge Clusters',
+      detail: 'Turns long chapters into connected visual concept maps for faster revision.',
+    },
+    {
+      name: 'ARTH',
+      detail: 'Teaches practical money, savings, and stock market basics with real company examples.',
