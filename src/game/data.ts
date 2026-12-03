@@ -276,3 +276,31 @@ export const OUTREACH_DIALOGUE: OutreachQuestion[] = [
     id: 'q_offer',
     prompt: 'What is iNSIGHTS, and what does your workshop offer our students?',
     options: [
+      {
+        text: 'iNSIGHTS is the AI Student OS with Deep Search, Document Intelligence, and Multilingual Search. This workshop teaches students to learn concepts and check facts safely.',
+        correct: true,
+        reply: 'Clear and practical. Guided study habits are exactly what our faculty wants to evaluate.',
+      },
+      {
+        text: 'We only want to run a promotional ad pitch during school hours.',
+        correct: false,
+        reply: 'We do not book commercial pitches during class periods. Explain the student learning value.',
+      },
+      {
+        text: 'AI will replace teachers, so schools can hand over classes to chatbots.',
+        correct: false,
+        reply: 'Our teachers lead the classroom. Any session we host must support educators.',
+      },
+    ],
+  },
+  {
+    id: 'q_what_ai',
+    prompt: 'How will you explain what AI is to Grade 9 students?',
+    options: [
+      {
+        text: 'As software that learns patterns from examples to predict words or answers, not a human brain.',
+        correct: true,
+        reply: 'Grounded and easy to picture. Students understand that right away.',
+      },
+      {
+        text: 'As a magic box that thinks just like a human and is always right.',
