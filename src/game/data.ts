@@ -248,3 +248,31 @@ export const DEMO_SCHOOLS: SchoolProfile[] = [
   {
     id: 'school_03',
     name: 'Demo School 03: Vidya Commerce Annex',
+    district: 'Belagavi (Fictional Gameplay Data)',
+    grades: 'Grades 11 to 12',
+    coordinator: 'Ms. Priya Joshi, Exam Cell',
+    contactRef: 'Simulated Desk Record: Desk-C09 / Ext. 312',
+    facilities: 'Main hall under electrical renovation',
+    availability: 'No venue available for the next 6 weeks',
+    statusNote: 'Blocked by venue maintenance and exam calendar.',
+    recommended: false,
+    reason: 'No hall or timetable slot is available this term, so activation would stall before approval.',
+    color: '#64748B',
+  },
+];
+
+export interface OutreachQuestion {
+  id: string;
+  prompt: string;
+  options: {
+    text: string;
+    correct: boolean;
+    reply: string;
+  }[];
+}
+
+export const OUTREACH_DIALOGUE: OutreachQuestion[] = [
+  {
+    id: 'q_offer',
+    prompt: 'What is iNSIGHTS, and what does your workshop offer our students?',
+    options: [
