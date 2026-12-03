@@ -165,3 +165,31 @@ export const MISSIONS: MissionDef[] = [
     xpReward: 25,
   },
   {
+    id: 'm_discovery',
+    world: 'discovery',
+    title: 'School Discovery',
+    shortObjective: 'Inspect the 3 fictional demo schools in Belagavi and choose the best fit.',
+    xpReward: 100,
+  },
+  {
+    id: 'm_outreach',
+    world: 'outreach',
+    title: 'School Outreach and Approval',
+    shortObjective: 'Brief the school coordinator and complete all 7 approval steps.',
+    xpReward: 250,
+  },
+  {
+    id: 'm_curriculum',
+    world: 'curriculum',
+    title: 'Curriculum Preparation',
+    shortObjective: 'Complete all 7 modules in the Curriculum Lab.',
+    xpReward: 400,
+  },
+  {
+    id: 'm_training',
+    world: 'training',
+    title: 'Presenter Training',
+    shortObjective: 'Complete the readiness tasks and pass the mock classroom session.',
+    xpReward: 350,
+  },
+  {
