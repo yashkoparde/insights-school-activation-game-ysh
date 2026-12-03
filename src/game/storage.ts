@@ -43,3 +43,18 @@ export function loadProgress(): GameProgress {
 }
 
 export function saveProgress(progress: GameProgress): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
+
+export function resetSavedProgress(): GameProgress {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage errors gracefully
+  }
+  return createInitialProgress();
+}
