@@ -109,3 +109,31 @@ export const SCHOOL_FORMATS = [
 export const STUDY_SPRINT_DAYS = [
   { day: 'Day 1', task: 'Ask AI Deep Search to explain 1 tricky topic from today\'s class.' },
   { day: 'Day 2', task: 'Upload a 5-page chapter PDF to Document Intelligence for a 5-question quiz.' },
+  { day: 'Day 3', task: 'Use Multilingual Search to revise 1 science rule in your mother tongue.' },
+  { day: 'Day 4', task: 'Spot 1 factual mistake in an AI reply using your NCERT textbook.' },
+  { day: 'Day 5', task: 'Check 1 real company on ARTH and see what product makes its revenue.' },
+  { day: 'Day 6', task: 'Use Creatya to draft a 3-slide outline for an upcoming school project.' },
+  { day: 'Day 7', task: 'Teach a friend 1 concept using a simple everyday analogy.' },
+];
+
+export const FIELD_ESSENTIALS = [
+  'No individual student phone required: run 1 shared device per group of 5 or use paper slips.',
+  'Always carry offline slides and printed activity cards in case school Wi-Fi drops.',
+  'Keep teacher supervision active in the room and collect zero private student data.',
+  'Follow the 3-Word Code: ASK clearly, CHECK facts against your textbook, and THINK for yourself.',
+];
+
+export const ACHIEVEMENTS: AchievementDef[] = [
+  {
+    id: 'FIRST_CONTACT',
+    title: 'First Contact',
+    description: 'Completed school discovery and selected a suitable demo school.',
+    xpBonus: 0,
+  },
+  {
+    id: 'SCHOOL_APPROVED',
+    title: 'School Approved',
+    description: 'Secured coordinator alignment and finished the approval checklist.',
+    xpBonus: 0,
+  },
+  {
