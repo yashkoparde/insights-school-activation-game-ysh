@@ -81,3 +81,31 @@ export const INSIGHTS_OVERVIEW = {
     {
       name: 'ARTH',
       detail: 'Teaches practical money, savings, and stock market basics with real company examples.',
+    },
+    {
+      name: 'Creatya & Project HUB',
+      detail: 'Turns study notes into clean presentation slides and helps students team up for projects.',
+    },
+  ],
+};
+
+export const ACTIVATION_TIMETABLE = [
+  { time: 'T-15 min', phase: 'Setup & Check', detail: 'Meet the coordinator, check projector, HDMI, mic, and offline backup slides.' },
+  { time: '00-05 min', phase: 'Curiosity Hook', detail: 'Play "AI vs. Human Brain" and introduce iNSIGHTS, the AI Student OS.' },
+  { time: '05-15 min', phase: 'Live Demo', detail: 'Show AI Deep Search, Document Intelligence (PDF quiz), and Multilingual Search.' },
+  { time: '15-28 min', phase: 'CRAFT Prompt Battle', detail: 'Student volunteers upgrade vague prompts live on stage using CRAFT.' },
+  { time: '28-37 min', phase: 'Hallucination Check', detail: 'Spot fake AI claims together and cross-check facts against textbooks.' },
+  { time: '37-42 min', phase: 'Q&A & 7-Day Sprint', detail: 'Answer privacy and study questions and launch the 7-Day Study Sprint.' },
+  { time: '42-45 min', phase: 'Closing & Feedback', detail: 'Hand out badges, collect student and teacher feedback, and debrief.' },
+];
+
+export const SCHOOL_FORMATS = [
+  { duration: '15 min', name: 'Zero-Period Pitch', use: 'Quick homeroom intro, 1 live demo, and sprint signup.' },
+  { duration: '30 min', name: 'Short Class Slot', use: 'Core iNSIGHTS demo and quick CRAFT prompt walkthrough.' },
+  { duration: '45 min', name: 'School Activation (Main)', use: 'Standard single-period workshop with demo, CRAFT battle, fact-check, and Q&A.' },
+  { duration: '60+ min', name: 'Extended Lab Session', use: 'Extra hands-on computer lab practice for clubs or double periods.' },
+];
+
+export const STUDY_SPRINT_DAYS = [
+  { day: 'Day 1', task: 'Ask AI Deep Search to explain 1 tricky topic from today\'s class.' },
+  { day: 'Day 2', task: 'Upload a 5-page chapter PDF to Document Intelligence for a 5-question quiz.' },
