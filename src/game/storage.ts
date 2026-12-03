@@ -28,3 +28,18 @@ export function loadProgress(): GameProgress {
         : defaults.achievements,
       completedMissions: Array.isArray(parsed.completedMissions)
         ? parsed.completedMissions.filter((m) => m !== 'm_expansion')
+        : defaults.completedMissions,
+      inspectedSchools: Array.isArray(parsed.inspectedSchools) ? parsed.inspectedSchools : defaults.inspectedSchools,
+      approvalChecklist: Array.isArray(parsed.approvalChecklist) ? parsed.approvalChecklist : defaults.approvalChecklist,
+      completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : defaults.completedModules,
+      trainingSteps: Array.isArray(parsed.trainingSteps) ? parsed.trainingSteps : defaults.trainingSteps,
+      mockSessionAnswered: Array.isArray(parsed.mockSessionAnswered) ? parsed.mockSessionAnswered : defaults.mockSessionAnswered,
+      unlockedCities: Array.isArray(parsed.unlockedCities) ? parsed.unlockedCities : defaults.unlockedCities,
+      cityMissionsDone: parsed.cityMissionsDone && typeof parsed.cityMissionsDone === 'object' ? parsed.cityMissionsDone : defaults.cityMissionsDone,
+    };
+  } catch {
+    return createInitialProgress();
+  }
+}
+
+export function saveProgress(progress: GameProgress): void {
