@@ -54,3 +54,31 @@ export type VoiceId =
   | 'train_review'
   | 'train_slides'
   | 'train_demo'
+  | 'train_practice'
+  | 'train_feedback'
+  | 'rohan_step2'
+  | 'act_step1_joshi'
+  | 'act_step3_rohan'
+  | 'act_step4_rohan'
+  | 'act_step5_rohan'
+  | 'act_step6_rohan'
+  | 'student_aarav'
+  | 'student_diya'
+  | 'student_kabir'
+  | 'student_meera'
+  | 'act_student_q'
+  | 'act_complete'
+  | 'ending_narration';
+
+const SOUND_URLS: Record<SoundId, string> = {
+  select: '/audio/select.wav',
+  step_tile: '/audio/step_tile.wav',
+  step_grass: '/audio/step_grass.wav',
+  step_carpet: '/audio/step_carpet.wav',
+  step_road: '/audio/step_road.wav',
+  bump: '/audio/bump.wav',
+  door: '/audio/door.wav',
+  proximity: '/audio/proximity.wav',
+  interact: '/audio/interact.wav',
+  dialogue: '/audio/dialogue.wav',
+  mission_accept: '/audio/mission_accept.wav',
