@@ -82,3 +82,31 @@ const SOUND_URLS: Record<SoundId, string> = {
   interact: '/audio/interact.wav',
   dialogue: '/audio/dialogue.wav',
   mission_accept: '/audio/mission_accept.wav',
+  correct: '/audio/correct.wav',
+  wrong: '/audio/wrong.wav',
+  xp: '/audio/xp.wav',
+  achievement: '/audio/achievement.wav',
+  city_unlock: '/audio/city_unlock.wav',
+  mission_complete: '/audio/mission_complete.wav',
+  ambient: '/audio/ambient.wav',
+};
+
+class GameAudioEngine {
+  private ctx: AudioContext | null = null;
+  private buffers = new Map<string, AudioBuffer>();
+  private loading = new Map<string, Promise<AudioBuffer | null>>();
+  private preloaded = false;
+  private enabled = true;
+  private ambientEnabled = false;
+  private ambientSource: AudioBufferSourceNode | null = null;
+  private ambientGain: GainNode | null = null;
+  private voiceAudio: HTMLAudioElement | null = null;
+  private voiceCache = new Map<string, HTMLAudioElement>();
+  private pendingVoiceId: VoiceId | null = null;
+  private voiceSeq = 0;
+  private lastBumpTime = 0;
+
+  private ensureContext(): AudioContext | null {
+    if (!this.enabled || typeof window === 'undefined') return null;
+    if (!this.ctx) {
+      const AudioCtx =
