@@ -223,3 +223,31 @@ class GameAudioEngine {
     const seq = this.voiceSeq;
     const url = `/audio/voices/${voiceId}.wav?v=belagavi`;
     let el = this.voiceCache.get(voiceId);
+    if (!el) {
+      el = new Audio(url);
+      el.preload = 'auto';
+      this.voiceCache.set(voiceId, el);
+    }
+
+    try {
+      el.pause();
+      el.currentTime = 0;
+    } catch {
+      // Ignore seek error if not yet loaded
+    }
+    el.volume = 0.95;
+
+    if (this.ambientGain && this.ctx) {
+      this.ambientGain.gain.setTargetAtTime(0.05, this.ctx.currentTime, 0.08);
+    }
+
+    el.onended = () => {
+      if (this.voiceAudio === el && seq === this.voiceSeq) {
+        this.voiceAudio = null;
+        if (this.ambientGain && this.ctx) {
+          this.ambientGain.gain.setTargetAtTime(0.18, this.ctx.currentTime, 0.2);
+        }
+      }
+    };
+
+    this.voiceAudio = el;
