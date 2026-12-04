@@ -251,3 +251,31 @@ class GameAudioEngine {
     };
 
     this.voiceAudio = el;
+    el.play().catch(() => {
+      if (seq === this.voiceSeq) {
+        this.pendingVoiceId = voiceId;
+      }
+    });
+  }
+
+  public stopVoice(): void {
+    this.voiceSeq += 1;
+    this.pendingVoiceId = null;
+    if (this.voiceAudio) {
+      try {
+        this.voiceAudio.onended = null;
+        this.voiceAudio.pause();
+        this.voiceAudio.currentTime = 0;
+      } catch {
+        // Ignore already-stopped audio element
+      }
+      this.voiceAudio = null;
+    }
+    if (this.ambientGain && this.ctx) {
+      this.ambientGain.gain.setTargetAtTime(0.18, this.ctx.currentTime, 0.15);
+    }
+  }
+
+  public playSelect(): void {
+    this.playBuffer('select', 0.22);
+  }
