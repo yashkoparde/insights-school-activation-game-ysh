@@ -194,3 +194,32 @@ class GameAudioEngine {
       this.stopAmbient();
       this.stopVoice();
     } else if (this.ambientEnabled) {
+      this.startAmbient();
+    }
+  }
+
+  public setAmbient(ambient: boolean): void {
+    this.ambientEnabled = ambient;
+    if (ambient && this.enabled) {
+      this.startAmbient();
+    } else {
+      this.stopAmbient();
+    }
+  }
+
+  public unlock(): void {
+    this.ensureContext();
+    if (this.pendingVoiceId && this.enabled) {
+      const id = this.pendingVoiceId;
+      this.pendingVoiceId = null;
+      this.playVoice(id);
+    }
+  }
+
+  public playVoice(voiceId: VoiceId): void {
+    this.stopVoice();
+    if (!this.enabled || typeof window === 'undefined') return;
+
+    const seq = this.voiceSeq;
+    const url = `/audio/voices/${voiceId}.wav?v=belagavi`;
+    let el = this.voiceCache.get(voiceId);
