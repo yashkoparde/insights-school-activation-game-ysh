@@ -360,3 +360,30 @@ export const OUTREACH_DIALOGUE: OutreachQuestion[] = [
         correct: false,
         reply: 'We cannot disrupt three days or require personal phones. Keep the setup realistic.',
       },
+    ],
+  },
+];
+
+export interface ApprovalItem {
+  id: string;
+  title: string;
+  detail: string;
+  confirmationLabel: string;
+}
+
+export const APPROVAL_ITEMS: ApprovalItem[] = [
+  {
+    id: 'grades',
+    title: 'Confirm student cohort',
+    detail: 'Confirm participating classes or sections for this iNSIGHTS school activation.',
+    confirmationLabel: 'Confirm cohort',
+  },
+  {
+    id: 'audience',
+    title: 'Confirm group participation setup',
+    detail: 'Verify team tables or shared devices so no individual student phone is needed.',
+    confirmationLabel: 'Confirm group setup',
+  },
+  {
+    id: 'duration',
+    title: 'Lock the 45-minute timetable',
