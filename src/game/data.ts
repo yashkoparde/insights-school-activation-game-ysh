@@ -332,3 +332,31 @@ export const OUTREACH_DIALOGUE: OutreachQuestion[] = [
   },
   {
     id: 'q_what_learn',
+    prompt: 'What concrete skills will students practice in the workshop?',
+    options: [
+      {
+        text: 'Writing structured prompts using CRAFT, testing Document Intelligence on PDFs, spotting AI hallucinations, and starting the 7-Day Study Sprint.',
+        correct: true,
+        reply: 'A crisp syllabus with clear outcomes for our students.',
+      },
+      {
+        text: 'Nothing hands-on, just watching futuristic movie clips.',
+        correct: false,
+        reply: 'Passive viewing is not enough. We want active student exercises.',
+      },
+    ],
+  },
+  {
+    id: 'q_logistics',
+    prompt: 'How does the 45-minute timetable fit our period, and do students need personal phones?',
+    options: [
+      {
+        text: 'We run a crisp 45-minute timetable in one hall with a projector, offline backup slides, a teacher observer, and zero phone requirement per student.',
+        correct: true,
+        reply: 'Realistic and well planned. Let us complete the formal approval checklist next.',
+      },
+      {
+        text: 'Three full school days and every student must bring a personal smartphone.',
+        correct: false,
+        reply: 'We cannot disrupt three days or require personal phones. Keep the setup realistic.',
+      },
