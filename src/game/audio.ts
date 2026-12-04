@@ -138,3 +138,31 @@ class GameAudioEngine {
     if (!ctx) return null;
 
     const promise = fetch(url)
+      .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((buf) => ctx.decodeAudioData(buf))
+      .then((decoded) => {
+        this.buffers.set(cacheKey, decoded);
+        return decoded;
+      })
+      .catch(() => null)
+      .finally(() => {
+        this.loading.delete(cacheKey);
+      });
+
+    this.loading.set(cacheKey, promise);
+    return promise;
+  }
+
+  private playBuffer(id: SoundId, volume = 0.25, playbackRate = 1): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const startNode = (buffer: AudioBuffer) => {
+      if (!this.enabled || !this.ctx) return;
+      const play = () => {
+        if (!this.enabled || !this.ctx) return;
+        const source = this.ctx.createBufferSource();
+        const gain = this.ctx.createGain();
+        source.buffer = buffer;
+        source.playbackRate.value = playbackRate;
+        gain.gain.value = volume;
