@@ -110,3 +110,31 @@ class GameAudioEngine {
     if (!this.enabled || typeof window === 'undefined') return null;
     if (!this.ctx) {
       const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return null;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (!this.preloaded) {
+      this.preloaded = true;
+      (Object.keys(SOUND_URLS) as SoundId[]).forEach((id) => {
+        void this.loadUrl(id, SOUND_URLS[id]);
+      });
+    }
+    return this.ctx;
+  }
+
+  private async loadUrl(cacheKey: string, url: string): Promise<AudioBuffer | null> {
+    const existing = this.buffers.get(cacheKey);
+    if (existing) return existing;
+
+    const inflight = this.loading.get(cacheKey);
+    if (inflight) return inflight;
+
+    const ctx = this.ctx;
+    if (!ctx) return null;
+
+    const promise = fetch(url)
