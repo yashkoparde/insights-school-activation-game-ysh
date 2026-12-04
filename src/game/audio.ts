@@ -166,3 +166,31 @@ class GameAudioEngine {
         source.buffer = buffer;
         source.playbackRate.value = playbackRate;
         gain.gain.value = volume;
+        source.connect(gain);
+        gain.connect(this.ctx.destination);
+        source.start();
+      };
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().then(play).catch(() => {});
+      } else {
+        play();
+      }
+    };
+
+    const buffer = this.buffers.get(id);
+    if (buffer) {
+      startNode(buffer);
+      return;
+    }
+
+    void this.loadUrl(id, SOUND_URLS[id]).then((loaded) => {
+      if (loaded) startNode(loaded);
+    });
+  }
+
+  public setEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    if (!enabled) {
+      this.stopAmbient();
+      this.stopVoice();
+    } else if (this.ambientEnabled) {
