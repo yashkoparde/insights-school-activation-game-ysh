@@ -304,3 +304,31 @@ export const OUTREACH_DIALOGUE: OutreachQuestion[] = [
       },
       {
         text: 'As a magic box that thinks just like a human and is always right.',
+        correct: false,
+        reply: 'Calling AI magic creates confusion and blind trust. Keep the explanation accurate.',
+      },
+      {
+        text: 'By reading graduate-level calculus equations for forty minutes.',
+        correct: false,
+        reply: 'That would lose the room quickly. Start with relatable school examples.',
+      },
+    ],
+  },
+  {
+    id: 'q_why_matters',
+    prompt: 'How do you stop students from copying AI answers for homework?',
+    options: [
+      {
+        text: 'We teach the 3-Word Code (ASK, CHECK, THINK) and show students how to ask for hints and quizzes instead of finished homework.',
+        correct: true,
+        reply: 'That supports academic honesty and helps them prepare for paper exams.',
+      },
+      {
+        text: 'We tell them AI finishes essays faster so they can skip reading chapters.',
+        correct: false,
+        reply: 'We never encourage homework shortcuts. Frame how AI builds real understanding.',
+      },
+    ],
+  },
+  {
+    id: 'q_what_learn',
