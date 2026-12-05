@@ -415,3 +415,31 @@ export const APPROVAL_ITEMS: ApprovalItem[] = [
     confirmationLabel: 'Record approval',
   },
 ];
+
+export interface CurriculumModuleDef {
+  id: CurriculumModuleId;
+  number: string;
+  title: string;
+  shortDesc: string;
+  consoleX: number;
+  consoleY: number;
+}
+
+export const CURRICULUM_MODULES: CurriculumModuleDef[] = [
+  {
+    id: 'intro',
+    number: '01',
+    title: 'Meet iNSIGHTS & Everyday AI',
+    shortDesc: 'Match iNSIGHTS study tools and everyday AI helpers to what they do.',
+    consoleX: 200,
+    consoleY: 220,
+  },
+  {
+    id: 'genai',
+    number: '02',
+    title: 'Generative AI vs Normal Tools',
+    shortDesc: 'Sort generative AI tasks from fixed rule-based school tools.',
+    consoleX: 430,
+    consoleY: 165,
+  },
+  {
