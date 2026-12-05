@@ -387,3 +387,31 @@ export const APPROVAL_ITEMS: ApprovalItem[] = [
   {
     id: 'duration',
     title: 'Lock the 45-minute timetable',
+    detail: 'Reserve 5m hook, 10m live demo, 13m CRAFT battle, 9m fact-check, 8m Q&A and sprint.',
+    confirmationLabel: 'Lock 45-min slot',
+  },
+  {
+    id: 'dates',
+    title: 'Align with school calendar',
+    detail: 'Pick an afternoon free of unit tests, exams, and school holidays.',
+    confirmationLabel: 'Select target date',
+  },
+  {
+    id: 'venue',
+    title: 'Reserve seminar hall or AV room',
+    detail: 'Confirm seating capacity, stage mic, and clear sightlines for all students.',
+    confirmationLabel: 'Reserve hall',
+  },
+  {
+    id: 'tech',
+    title: 'Verify projector and offline backup',
+    detail: 'Check HDMI adapter, audio, mobile hotspot, and cached offline slide deck.',
+    confirmationLabel: 'Verify AV setup',
+  },
+  {
+    id: 'signoff',
+    title: 'Confirm teacher supervision and safety sign-off',
+    detail: 'Record Principal permission, faculty supervision, and zero personal data collection.',
+    confirmationLabel: 'Record approval',
+  },
+];
