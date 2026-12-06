@@ -335,3 +335,31 @@ class GameAudioEngine {
   }
 
   public playAchievement(): void {
+    this.playBuffer('achievement', 0.28);
+  }
+
+  public playCityUnlock(): void {
+    this.playBuffer('city_unlock', 0.28);
+  }
+
+  public playMissionComplete(): void {
+    this.playBuffer('mission_complete', 0.3);
+  }
+
+  private startAmbient(): void {
+    if (this.ambientSource) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const startLoop = (buffer: AudioBuffer | null) => {
+      if (!buffer || !this.enabled || !this.ambientEnabled || this.ambientSource || !this.ctx) return;
+      const source = this.ctx.createBufferSource();
+      const gain = this.ctx.createGain();
+      source.buffer = buffer;
+      source.loop = true;
+      gain.gain.value = this.voiceAudio ? 0.05 : 0.18;
+      source.connect(gain);
+      gain.connect(this.ctx.destination);
+      source.start();
+      this.ambientSource = source;
+      this.ambientGain = gain;
