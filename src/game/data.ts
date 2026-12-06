@@ -471,3 +471,31 @@ export const CURRICULUM_MODULES: CurriculumModuleDef[] = [
     number: '06',
     title: 'Responsible AI & Safety',
     shortDesc: 'Protect student privacy, honesty, and fairness in schoolwork.',
+    consoleX: 580,
+    consoleY: 540,
+  },
+  {
+    id: 'practical',
+    number: '07',
+    title: 'Build a CRAFT Study Prompt',
+    shortDesc: 'Assemble a clean school revision prompt using every CRAFT part.',
+    consoleX: 950,
+    consoleY: 470,
+  },
+];
+
+export const INTRO_MATCH_PAIRS = [
+  {
+    id: 'deep_search',
+    app: 'iNSIGHTS AI Deep Search',
+    description: 'Answers school questions with textbook citations instead of ad links.',
+  },
+  {
+    id: 'doc_intel',
+    app: 'iNSIGHTS Document Intelligence',
+    description: 'Reads uploaded chapter PDFs, DOCX, or CSV files to build quizzes and summaries.',
+  },
+  {
+    id: 'multilingual',
+    app: 'iNSIGHTS Multilingual Search',
+    description: 'Explains science and math concepts in Hindi, Kannada, Tamil, and 10+ languages.',
