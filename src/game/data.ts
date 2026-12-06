@@ -610,3 +610,31 @@ export const HALLUCINATION_CASES = [
       {
         text: 'Always double-check places and dates in your textbook before writing an assignment.',
         needsCheck: false,
+      },
+    ],
+    explanation: 'The Taj Mahal is in Agra, Uttar Pradesh, not Mumbai.',
+  },
+  {
+    id: 'h3',
+    topic: 'School Exam Circulars',
+    statements: [
+      {
+        text: 'An AI claims: "Your school board moved tomorrow\'s math exam to next month" with no official circular.',
+        needsCheck: true,
+      },
+      {
+        text: 'Confirm exam dates through official school notices and teachers.',
+        needsCheck: false,
+      },
+      {
+        text: 'Split revision into 30-minute daily study blocks before tests.',
+        needsCheck: false,
+      },
+    ],
+    explanation: 'Never rely on an AI guess for exam dates, rules, or citations. Check the official source.',
+  },
+];
+
+export const RESPONSIBLE_SCENARIOS = [
+  {
+    id: 'r1',
