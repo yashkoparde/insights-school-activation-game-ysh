@@ -526,3 +526,31 @@ export const PROMPT_BATTLES = [
         better: false,
         why: 'Too vague. It gives no grade level, explanation style, or practice check.',
       },
+      {
+        text: 'Explain photosynthesis for a Class 8 student in 4 simple steps using a kitchen analogy, then ask me 1 quick check question.',
+        better: true,
+        why: 'Gives grade level, format, a clear analogy, and an active check question.',
+      },
+    ],
+  },
+  {
+    id: 'p2',
+    goal: 'Prepare a short school debate opening on solar power.',
+    options: [
+      {
+        text: 'Act as a debate coach. Write a 2-minute opening argument for solar power in India with 3 clear points and 1 likely counter-question.',
+        better: true,
+        why: 'Sets a clear role, time limit, local context, and structured output.',
+      },
+      {
+        text: 'Write something good about energy and debates.',
+        better: false,
+        why: 'No stance, no length limit, and no clear structure.',
+      },
+    ],
+  },
+  {
+    id: 'p3',
+    goal: 'Improve your own English paragraph without letting AI write it for you.',
+    options: [
+      {
