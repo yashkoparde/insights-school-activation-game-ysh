@@ -307,3 +307,31 @@ class GameAudioEngine {
 
   public playProximityPing(): void {
     this.playBuffer('proximity', 0.16);
+  }
+
+  public playInteract(): void {
+    this.playBuffer('interact', 0.24);
+  }
+
+  public playDialogueBlip(pitchOffset = 0): void {
+    const rate = Math.max(0.75, Math.min(1.35, 1 + pitchOffset / 600 + (Math.random() - 0.5) * 0.08));
+    this.playBuffer('dialogue', 0.18, rate);
+  }
+
+  public playMissionAccept(): void {
+    this.playBuffer('mission_accept', 0.28);
+  }
+
+  public playCorrect(): void {
+    this.playBuffer('correct', 0.26);
+  }
+
+  public playWrong(): void {
+    this.playBuffer('wrong', 0.22);
+  }
+
+  public playXp(): void {
+    this.playBuffer('xp', 0.26);
+  }
+
+  public playAchievement(): void {
