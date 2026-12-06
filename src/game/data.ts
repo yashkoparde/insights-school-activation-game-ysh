@@ -554,3 +554,31 @@ export const PROMPT_BATTLES = [
     goal: 'Improve your own English paragraph without letting AI write it for you.',
     options: [
       {
+        text: 'Rewrite my homework essay completely.',
+        better: false,
+        why: 'Replaces your own writing instead of helping you learn how to edit.',
+      },
+      {
+        text: 'Do not rewrite my paragraph. Point out 2 unclear sentences and give me hints to sharpen them myself.',
+        better: true,
+        why: 'Keeps your own voice and gives useful editing feedback.',
+      },
+    ],
+  },
+];
+
+export const CRAFT_STEPS = [
+  { key: 'C', word: 'Context', def: 'Your class, subject, and what you are stuck on (e.g. Class 9 Physics).' },
+  { key: 'R', word: 'Role', def: 'Who the AI should act as (e.g. patient science teacher or debate coach).' },
+  { key: 'A', word: 'Action', def: 'The exact task to do (e.g. give 1 hint or make 5 quiz questions).' },
+  { key: 'F', word: 'Format', def: 'How the answer should look (bullets, table, 3 steps, or flashcards).' },
+  { key: 'T', word: 'Tone', def: 'The style to use (simple English, encouraging, no heavy jargon).' },
+];
+
+export const HALLUCINATION_CASES = [
+  {
+    id: 'h1',
+    topic: 'Indian Science History',
+    statements: [
+      {
+        text: 'Pure water boils at 100 degrees Celsius at standard sea-level pressure.',
