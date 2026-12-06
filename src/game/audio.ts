@@ -279,3 +279,31 @@ class GameAudioEngine {
   public playSelect(): void {
     this.playBuffer('select', 0.22);
   }
+
+  public playStep(surface: SurfaceMaterial = 'tile', sprinting = false): void {
+    const vol = sprinting ? 0.2 : 0.14;
+    const rate = 0.94 + Math.random() * 0.14;
+    const soundId: SoundId =
+      surface === 'grass'
+        ? 'step_grass'
+        : surface === 'carpet'
+          ? 'step_carpet'
+          : surface === 'road'
+            ? 'step_road'
+            : 'step_tile';
+    this.playBuffer(soundId, vol, rate);
+  }
+
+  public playBump(): void {
+    const now = performance.now();
+    if (now - this.lastBumpTime < 220) return;
+    this.lastBumpTime = now;
+    this.playBuffer('bump', 0.24);
+  }
+
+  public playDoorTransition(): void {
+    this.playBuffer('door', 0.24);
+  }
+
+  public playProximityPing(): void {
+    this.playBuffer('proximity', 0.16);
