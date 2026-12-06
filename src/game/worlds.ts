@@ -26,3 +26,30 @@ function buildHqWorld(progress: GameProgress): WorldDefinition {
   const nextActionHighlight = !progress.introAccepted
     ? 'npc_director'
     : !progress.discoveryCompleted
+      ? 'hq_research'
+      : !progress.outreachCompleted
+        ? 'hq_exit'
+        : !progress.curriculumCompleted
+          ? 'hq_curriculum'
+          : !progress.trainingCompleted
+            ? 'hq_training'
+            : !progress.activationCompleted
+              ? 'hq_ops'
+              : 'hq_map';
+
+  return {
+    id: 'hq',
+    name: 'iNSIGHTS Headquarters',
+    subtitle: 'Operations Hub · Belagavi',
+    width: w,
+    height: h,
+    bgColor: '#090A0F',
+    spawnX: 580,
+    spawnY: 455,
+    floors: [
+      { x: 28, y: 28, w: w - 56, h: h - 56, color: '#12141C', tileGrid: 48, kind: 'floor' },
+      // Central walkway carpet
+      { x: 500, y: 280, w: 160, h: 410, color: '#191C26', borderColor: '#292C37', kind: 'carpet' },
+      { x: 200, y: 310, w: 760, h: 120, color: '#191C26', borderColor: '#292C37', kind: 'carpet' },
+      // Room floor pads
+      { x: 56, y: 56, w: 320, h: 210, color: '#161922', borderColor: '#292C37', label: 'RESEARCH DESK', kind: 'floor' },
