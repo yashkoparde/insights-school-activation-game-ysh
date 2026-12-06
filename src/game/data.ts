@@ -582,3 +582,31 @@ export const HALLUCINATION_CASES = [
     statements: [
       {
         text: 'Pure water boils at 100 degrees Celsius at standard sea-level pressure.',
+        needsCheck: false,
+      },
+      {
+        text: 'An AI states: "Sir C.V. Raman won the Nobel Prize in Physics in 1935."',
+        needsCheck: true,
+      },
+      {
+        text: 'Always verify dates and awards against your NCERT textbook.',
+        needsCheck: false,
+      },
+    ],
+    explanation: 'Sir C.V. Raman won the Nobel Prize in Physics in 1930, not 1935.',
+  },
+  {
+    id: 'h2',
+    topic: 'Indian Geography Check',
+    statements: [
+      {
+        text: 'An AI writes: "The Taj Mahal is located in Mumbai, Maharashtra."',
+        needsCheck: true,
+      },
+      {
+        text: 'India launched the Mars Orbiter Mission (Mangalyaan) in 2013.',
+        needsCheck: false,
+      },
+      {
+        text: 'Always double-check places and dates in your textbook before writing an assignment.',
+        needsCheck: false,
