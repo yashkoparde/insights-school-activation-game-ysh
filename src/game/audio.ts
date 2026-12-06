@@ -363,3 +363,31 @@ class GameAudioEngine {
       source.start();
       this.ambientSource = source;
       this.ambientGain = gain;
+    };
+
+    const cached = this.buffers.get('ambient');
+    if (cached) {
+      startLoop(cached);
+    } else {
+      void this.loadUrl('ambient', SOUND_URLS.ambient).then(startLoop);
+    }
+  }
+
+  private stopAmbient(): void {
+    if (this.ambientSource) {
+      try {
+        this.ambientSource.stop();
+        this.ambientSource.disconnect();
+      } catch {
+        // Ignore already-stopped source
+      }
+      this.ambientSource = null;
+    }
+    if (this.ambientGain) {
+      this.ambientGain.disconnect();
+      this.ambientGain = null;
+    }
+  }
+}
+
+export const gameAudio = new GameAudioEngine();
