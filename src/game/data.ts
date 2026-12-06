@@ -499,3 +499,30 @@ export const INTRO_MATCH_PAIRS = [
     id: 'multilingual',
     app: 'iNSIGHTS Multilingual Search',
     description: 'Explains science and math concepts in Hindi, Kannada, Tamil, and 10+ languages.',
+  },
+  {
+    id: 'arth',
+    app: 'iNSIGHTS ARTH & Creatya',
+    description: 'Teaches student money basics with real companies and turns notes into clean slides.',
+  },
+];
+
+export const GENAI_ITEMS = [
+  { id: 'g1', label: 'Making 5 practice MCQs from a Class 9 Biology chapter PDF', isGenAi: true },
+  { id: 'g2', label: 'A pocket calculator computing 18 x 24', isGenAi: false },
+  { id: 'g3', label: 'Turning rough science fair notes into a 3-slide outline', isGenAi: true },
+  { id: 'g4', label: 'A digital stopwatch timing a 60-second sprint', isGenAi: false },
+  { id: 'g5', label: 'Explaining osmosis using a simple kitchen analogy', isGenAi: true },
+  { id: 'g6', label: 'Sorting a class attendance sheet alphabetically A to Z', isGenAi: false },
+];
+
+export const PROMPT_BATTLES = [
+  {
+    id: 'p1',
+    goal: 'Help a Class 8 student understand photosynthesis for a science test.',
+    options: [
+      {
+        text: 'Photosynthesis.',
+        better: false,
+        why: 'Too vague. It gives no grade level, explanation style, or practice check.',
+      },
