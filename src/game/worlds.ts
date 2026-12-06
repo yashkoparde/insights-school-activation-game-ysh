@@ -81,3 +81,31 @@ function buildHqWorld(progress: GameProgress): WorldDefinition {
       // Central India Expansion Map Table
       { id: 'map_tbl', kind: 'table_map', x: 486, y: 344, w: 188, h: 68, color: '#191C26', accentColor: '#E60067', solid: true, label: 'India Map' },
       // Presenter Training access (bottom left)
+      { id: 'trn_board', kind: 'screen', x: 106, y: 492, w: 150, h: 36, color: '#181B25', accentColor: '#E7AD55', solid: true, label: 'Training Wing' },
+      { id: 'trn_lect', kind: 'lectern', x: 256, y: 550, w: 40, h: 32, color: '#282D3D', solid: true },
+      // Operations Board (bottom right)
+      { id: 'ops_brd', kind: 'board', x: 866, y: 494, w: 164, h: 36, color: '#1E2230', accentColor: '#E60067', solid: true, label: 'Field Ops' },
+      { id: 'ops_desk', kind: 'desk', x: 888, y: 560, w: 120, h: 42, color: '#242938', solid: true },
+      // Plants for warmth & Stardew grounding
+      { id: 'p1', kind: 'plant', x: 326, y: 76, w: 34, h: 34, solid: true },
+      { id: 'p2', kind: 'plant', x: 802, y: 76, w: 34, h: 34, solid: true },
+      { id: 'p3', kind: 'plant', x: 66, y: 604, w: 34, h: 34, solid: true },
+      { id: 'p4', kind: 'plant', x: 1054, y: 604, w: 34, h: 34, solid: true },
+      // Couches
+      { id: 'c1', kind: 'couch', x: 68, y: 314, w: 72, h: 36, color: '#252938', solid: true },
+      { id: 'c2', kind: 'couch', x: 1018, y: 314, w: 72, h: 36, color: '#252938', solid: true },
+      // South door
+      { id: 'hq_door', kind: 'door', x: 520, y: 676, w: 120, h: 24, color: '#E60067', label: 'EXIT TO CITY', solid: false },
+    ],
+    npcs: [
+      {
+        id: 'director',
+        name: 'Mission Director',
+        role: 'iNSIGHTS AI Program Lead',
+        x: 580,
+        y: 230,
+        dir: 'down',
+        shirtColor: '#E60067',
+        hairColor: '#1E1B24',
+        skinColor: '#D6A584',
+        hasQuest: !progress.introAccepted,
