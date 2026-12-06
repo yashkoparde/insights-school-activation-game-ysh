@@ -638,3 +638,31 @@ export const HALLUCINATION_CASES = [
 export const RESPONSIBLE_SCENARIOS = [
   {
     id: 'r1',
+    prompt: 'A student wants to paste their full name, home address, and school ID number into a public AI tool to draft a leave letter.',
+    options: [
+      {
+        text: 'Use placeholders like [Student Name] and [Date], then fill in real details privately afterward.',
+        correct: true,
+        feedback: 'Correct. Keep personal details and IDs out of public AI chats.',
+      },
+      {
+        text: 'Paste everything because chatbots automatically erase personal information.',
+        correct: false,
+        feedback: 'Public tools can store or log inputs. Strip personal details first.',
+      },
+    ],
+  },
+  {
+    id: 'r2',
+    prompt: 'A classmate offers to copy-paste an AI essay word for word and submit it for marks.',
+    options: [
+      {
+        text: 'Say no. Use AI to brainstorm an outline or quiz yourself, then write the assignment in your own words.',
+        correct: true,
+        feedback: 'Correct. Offline exams test your own thinking, not copy-paste speed.',
+      },
+      {
+        text: 'Change three words so the teacher will not notice.',
+        correct: false,
+        feedback: 'Submitting uncredited AI writing breaks academic honesty and skips learning.',
+      },
