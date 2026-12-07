@@ -413,3 +413,30 @@ function buildOutreachWorld(progress: GameProgress): WorldDefinition {
       },
       {
         id: 'int_approval',
+        label: 'Approval Clipboard',
+        sublabel: progress.outreachDialogueComplete
+          ? `${progress.approvalChecklist.length}/7 Objectives Complete`
+          : 'Speak to Coordinator First',
+        x: 824,
+        y: 526,
+        radius: 84,
+        action: 'open_approval_checklist',
+        highlight: progress.outreachDialogueComplete && !progress.outreachCompleted,
+      },
+      {
+        id: 'int_outreach_exit',
+        label: 'Return to HQ',
+        sublabel: 'Go back to Headquarters',
+        x: 520,
+        y: 620,
+        radius: 62,
+        action: 'go_hq',
+        highlight: progress.outreachCompleted,
+      },
+    ],
+  };
+}
+
+function buildCurriculumWorld(progress: GameProgress): WorldDefinition {
+  const w = 1160;
+  const h = 720;
