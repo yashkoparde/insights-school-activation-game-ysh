@@ -440,3 +440,31 @@ function buildOutreachWorld(progress: GameProgress): WorldDefinition {
 function buildCurriculumWorld(progress: GameProgress): WorldDefinition {
   const w = 1160;
   const h = 720;
+
+  return {
+    id: 'curriculum',
+    name: 'The Curriculum Lab',
+    subtitle: `${progress.completedModules.length}/7 Modules Complete`,
+    width: w,
+    height: h,
+    bgColor: '#090A0F',
+    spawnX: 580,
+    spawnY: 632,
+    floors: [
+      { x: 28, y: 28, w: w - 56, h: h - 56, color: '#12141C', tileGrid: 48, kind: 'floor' },
+      { x: 390, y: 244, w: 380, h: 196, color: '#1B141D', borderColor: '#E60067', kind: 'carpet', label: 'CENTRAL MAINFRAME' },
+      { x: 520, y: 636, w: 120, h: 52, color: '#1F141D', borderColor: '#E60067', kind: 'carpet', label: 'TO HQ' },
+    ],
+    walls: makeBorderWalls(w, h, 28),
+    props: [
+      { id: 'mainframe', kind: 'server', x: 510, y: 298, w: 140, h: 86, color: '#191C26', accentColor: '#E60067', solid: true, label: 'Curriculum Core' },
+      ...CURRICULUM_MODULES.map((mod) => ({
+        id: `mod_prop_${mod.id}`,
+        kind: 'terminal' as const,
+        x: mod.consoleX - 48,
+        y: mod.consoleY - 26,
+        w: 96,
+        h: 48,
+        color: '#191C26',
+        accentColor: progress.completedModules.includes(mod.id) ? '#35B982' : '#E60067',
+        solid: true,
