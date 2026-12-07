@@ -164,3 +164,30 @@ function buildHqWorld(progress: GameProgress): WorldDefinition {
         y: 198,
         radius: 74,
         action: 'go_curriculum',
+        highlight: nextActionHighlight === 'hq_curriculum',
+      },
+      {
+        id: 'hq_map',
+        label: progress.activationCompleted ? 'Submit Presentation & Certificate' : 'Belagavi City Map',
+        sublabel: progress.activationCompleted
+          ? 'Belagavi Done · Submit & Generate Certificate'
+          : 'View Belagavi Launch Hub',
+        x: 580,
+        y: 382,
+        radius: 92,
+        action: 'open_india_map',
+        highlight: nextActionHighlight === 'hq_map',
+      },
+      {
+        id: 'hq_training',
+        label: 'Presenter Training Room',
+        sublabel: progress.unlockedWorlds.includes('training') ? 'Enter Training Room' : 'Locked · Complete Curriculum',
+        x: 182,
+        y: 556,
+        radius: 80,
+        action: 'go_training',
+        highlight: nextActionHighlight === 'hq_training',
+      },
+      {
+        id: 'hq_ops',
+        label: 'Operations Board',
