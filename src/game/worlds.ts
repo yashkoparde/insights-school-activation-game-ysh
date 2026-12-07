@@ -330,3 +330,30 @@ function buildDiscoveryWorld(progress: GameProgress): WorldDefinition {
       {
         id: 'int_guide',
         label: 'Vikram (District Guide)',
+        sublabel: 'Ask for tips',
+        x: 540,
+        y: 668,
+        radius: 66,
+        action: 'npc_guide',
+      },
+      {
+        id: 'int_return_hq',
+        label: 'Return to HQ',
+        sublabel: 'Go back to Headquarters',
+        x: 660,
+        y: 760,
+        radius: 64,
+        action: 'go_hq',
+        highlight: progress.discoveryCompleted,
+      },
+    ],
+  };
+}
+
+function buildOutreachWorld(progress: GameProgress): WorldDefinition {
+  const w = 1040;
+  const h = 680;
+  return {
+    id: 'outreach',
+    name: 'Coordinator Office',
+    subtitle: 'School Outreach & Approval · Demo School 01',
