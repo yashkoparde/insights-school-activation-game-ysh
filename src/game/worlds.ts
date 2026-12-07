@@ -274,3 +274,31 @@ function buildDiscoveryWorld(progress: GameProgress): WorldDefinition {
     npcs: [
       {
         id: 'scout',
+        name: 'Vikram',
+        role: 'District Guide (Fictional)',
+        x: 540,
+        y: 660,
+        dir: 'right',
+        shirtColor: '#E7AD55',
+        hairColor: '#1F1B1D',
+        skinColor: '#CC9A79',
+        interactLabel: 'Ask District Guide',
+        interactAction: 'npc_guide',
+      },
+    ],
+    interactables: [
+      {
+        id: 'int_school_01',
+        label: 'Demo School 01',
+        sublabel: progress.inspectedSchools.includes('school_01') ? 'Inspected · View Profile' : 'Investigate School',
+        x: 300,
+        y: 315,
+        radius: 78,
+        action: 'inspect_school_01',
+        highlight: !progress.inspectedSchools.includes('school_01'),
+      },
+      {
+        id: 'int_school_02',
+        label: 'Demo School 02',
+        sublabel: progress.inspectedSchools.includes('school_02') ? 'Inspected · View Profile' : 'Investigate School',
+        x: 1020,
