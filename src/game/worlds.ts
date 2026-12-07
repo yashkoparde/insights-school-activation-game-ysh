@@ -385,3 +385,31 @@ function buildOutreachWorld(progress: GameProgress): WorldDefinition {
       { id: 'p_o2', kind: 'plant', x: 930, y: 74, w: 36, h: 36, solid: true },
     ],
     npcs: [
+      {
+        id: 'coordinator',
+        name: 'Mrs. Anita Kulkarni',
+        role: 'School Coordinator (Fictional)',
+        x: 520,
+        y: 162,
+        dir: 'down',
+        shirtColor: '#E60067',
+        hairColor: '#1E1B24',
+        skinColor: '#D1A080',
+        hasQuest: !progress.outreachDialogueComplete,
+        interactLabel: 'Speak with Coordinator',
+        interactAction: 'open_outreach_dialogue',
+      },
+    ],
+    interactables: [
+      {
+        id: 'int_coordinator',
+        label: 'Mrs. Anita Kulkarni',
+        sublabel: progress.outreachDialogueComplete ? 'Briefing Complete' : 'Present Program & Answer Questions',
+        x: 520,
+        y: 268,
+        radius: 88,
+        action: 'open_outreach_dialogue',
+        highlight: !progress.outreachDialogueComplete,
+      },
+      {
+        id: 'int_approval',
