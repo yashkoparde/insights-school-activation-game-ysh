@@ -191,3 +191,31 @@ function buildHqWorld(progress: GameProgress): WorldDefinition {
       {
         id: 'hq_ops',
         label: 'Operations Board',
+        sublabel: progress.unlockedWorlds.includes('activation') ? 'Deploy to School Activation' : 'Locked · Complete Training',
+        x: 948,
+        y: 556,
+        radius: 80,
+        action: 'go_activation',
+        highlight: nextActionHighlight === 'hq_ops',
+      },
+      {
+        id: 'hq_exit',
+        label: 'Belagavi City Access',
+        sublabel: progress.outreachCompleted
+          ? 'Travel to Active Mission'
+          : progress.discoveryCompleted
+            ? 'Enter School Outreach'
+            : 'Travel to School Discovery',
+        x: 580,
+        y: 660,
+        radius: 68,
+        action: 'hq_south_exit',
+        highlight: nextActionHighlight === 'hq_exit',
+      },
+    ],
+  };
+}
+
+function buildDiscoveryWorld(progress: GameProgress): WorldDefinition {
+  const w = 1320;
+  const h = 820;
