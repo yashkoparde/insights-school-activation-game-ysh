@@ -219,3 +219,31 @@ function buildHqWorld(progress: GameProgress): WorldDefinition {
 function buildDiscoveryWorld(progress: GameProgress): WorldDefinition {
   const w = 1320;
   const h = 820;
+
+  return {
+    id: 'discovery',
+    name: 'Belagavi District',
+    subtitle: 'School Discovery · Fictional Gameplay Map',
+    width: w,
+    height: h,
+    bgColor: '#090A0F',
+    spawnX: 660,
+    spawnY: 720,
+    floors: [
+      // City grounds
+      { x: 28, y: 28, w: w - 56, h: h - 56, color: '#111618', tileGrid: 64, kind: 'grass' },
+      // Roads
+      { x: 590, y: 28, w: 140, h: h - 56, color: '#191C26', kind: 'road' },
+      { x: 28, y: 400, w: w - 56, h: 120, color: '#191C26', kind: 'road' },
+      // Sidewalks
+      { x: 70, y: 120, w: 460, h: 250, color: '#151821', borderColor: '#292C37', kind: 'sidewalk', label: 'NORTH-WEST BLOCK' },
+      { x: 790, y: 120, w: 460, h: 250, color: '#151821', borderColor: '#292C37', kind: 'sidewalk', label: 'NORTH-EAST BLOCK' },
+      { x: 790, y: 545, w: 460, h: 215, color: '#151821', borderColor: '#292C37', kind: 'sidewalk', label: 'SOUTH-EAST BLOCK' },
+      { x: 70, y: 545, w: 460, h: 215, color: '#151821', borderColor: '#292C37', kind: 'sidewalk', label: 'CIVIC PLAZA' },
+      // Crosswalk lines
+      { x: 590, y: 382, w: 140, h: 18, color: '#292C37', kind: 'crosswalk' },
+      { x: 590, y: 520, w: 140, h: 18, color: '#292C37', kind: 'crosswalk' },
+      // HQ Return Pad
+      { x: 600, y: 742, w: 120, h: 48, color: '#1F141D', borderColor: '#E60067', kind: 'carpet', label: 'TO HQ' },
+    ],
+    walls: makeBorderWalls(w, h, 28),
