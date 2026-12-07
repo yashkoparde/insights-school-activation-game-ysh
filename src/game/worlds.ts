@@ -247,3 +247,30 @@ function buildDiscoveryWorld(progress: GameProgress): WorldDefinition {
       { x: 600, y: 742, w: 120, h: 48, color: '#1F141D', borderColor: '#E60067', kind: 'carpet', label: 'TO HQ' },
     ],
     walls: makeBorderWalls(w, h, 28),
+    props: [
+      // Demo School 01 (best fit!)
+      { id: 'sch_01', kind: 'school_bldg', x: 170, y: 140, w: 260, h: 150, color: '#1E2230', accentColor: '#E60067', solid: true, label: 'Demo School 01', variant: 1 },
+      // Demo School 02
+      { id: 'sch_02', kind: 'school_bldg', x: 890, y: 140, w: 260, h: 150, color: '#1B1E28', accentColor: '#64748B', solid: true, label: 'Demo School 02', variant: 2 },
+      // Demo School 03
+      { id: 'sch_03', kind: 'school_bldg', x: 890, y: 565, w: 260, h: 140, color: '#1B1E28', accentColor: '#64748B', solid: true, label: 'Demo School 03', variant: 3 },
+      // Civic plaza benches & research kiosk
+      { id: 'plaza_term', kind: 'terminal', x: 240, y: 605, w: 120, h: 42, color: '#191C26', accentColor: '#E60067', solid: true, label: 'Evaluation Desk' },
+      { id: 'b1', kind: 'bench', x: 140, y: 675, w: 80, h: 24, solid: true },
+      { id: 'b2', kind: 'bench', x: 380, y: 675, w: 80, h: 24, solid: true },
+      // Trees & lamps
+      { id: 't1', kind: 'tree', x: 90, y: 150, w: 46, h: 46, solid: true },
+      { id: 't2', kind: 'tree', x: 470, y: 150, w: 46, h: 46, solid: true },
+      { id: 't3', kind: 'tree', x: 810, y: 150, w: 46, h: 46, solid: true },
+      { id: 't4', kind: 'tree', x: 1185, y: 150, w: 46, h: 46, solid: true },
+      { id: 't5', kind: 'tree', x: 90, y: 565, w: 46, h: 46, solid: true },
+      { id: 't6', kind: 'tree', x: 468, y: 565, w: 46, h: 46, solid: true },
+      { id: 't7', kind: 'tree', x: 1185, y: 585, w: 46, h: 46, solid: true },
+      { id: 'l1', kind: 'lamp', x: 560, y: 290, w: 16, h: 16, solid: false },
+      { id: 'l2', kind: 'lamp', x: 744, y: 290, w: 16, h: 16, solid: false },
+      { id: 'l3', kind: 'lamp', x: 560, y: 590, w: 16, h: 16, solid: false },
+      { id: 'l4', kind: 'lamp', x: 744, y: 590, w: 16, h: 16, solid: false },
+    ],
+    npcs: [
+      {
+        id: 'scout',
