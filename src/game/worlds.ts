@@ -523,3 +523,31 @@ function buildCurriculumWorld(progress: GameProgress): WorldDefinition {
       },
     ],
   };
+}
+
+function buildTrainingWorld(progress: GameProgress): WorldDefinition {
+  const w = 1120;
+  const h = 700;
+  const done = (id: string) => progress.trainingSteps.includes(id);
+
+  return {
+    id: 'training',
+    name: 'Presenter Training Room',
+    subtitle: progress.trainingCompleted ? 'Readiness Complete' : 'Prepare & Run Mock Classroom',
+    width: w,
+    height: h,
+    bgColor: '#090A0F',
+    spawnX: 560,
+    spawnY: 600,
+    floors: [
+      { x: 28, y: 28, w: w - 56, h: h - 56, color: '#12141C', tileGrid: 48, kind: 'floor' },
+      { x: 220, y: 74, w: 680, h: 170, color: '#1A1620', borderColor: '#292C37', kind: 'carpet', label: 'STAGE & MOCK PODIUM' },
+      { x: 500, y: 616, w: 120, h: 52, color: '#1F141D', borderColor: '#E60067', kind: 'carpet', label: 'TO HQ' },
+    ],
+    walls: makeBorderWalls(w, h, 28),
+    props: [
+      { id: 'trn_screen', kind: 'screen', x: 400, y: 68, w: 320, h: 40, color: '#181B25', accentColor: '#E60067', solid: true, label: 'Presentation Screen' },
+      { id: 'trn_lectern', kind: 'lectern', x: 530, y: 162, w: 60, h: 42, color: '#272C3D', accentColor: '#E7AD55', solid: true, label: 'Presenter Desk' },
+      { id: 'prac_term', kind: 'terminal', x: 96, y: 164, w: 110, h: 46, color: '#1E2230', accentColor: done('review') ? '#35B982' : '#E60067', solid: true, label: 'Practice Terminal' },
+      { id: 'demo_rig', kind: 'terminal', x: 910, y: 164, w: 110, h: 46, color: '#1E2230', accentColor: done('demo') ? '#35B982' : '#E60067', solid: true, label: 'Demo Rig' },
+      { id: 'fb_board', kind: 'board', x: 866, y: 420, w: 156, h: 38, color: '#1E2230', accentColor: done('feedback') ? '#35B982' : '#E7AD55', solid: true, label: 'Feedback Board' },
