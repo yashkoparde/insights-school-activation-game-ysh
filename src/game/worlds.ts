@@ -357,3 +357,31 @@ function buildOutreachWorld(progress: GameProgress): WorldDefinition {
     id: 'outreach',
     name: 'Coordinator Office',
     subtitle: 'School Outreach & Approval · Demo School 01',
+    width: w,
+    height: h,
+    bgColor: '#090A0F',
+    spawnX: 520,
+    spawnY: 560,
+    floors: [
+      { x: 28, y: 28, w: w - 56, h: h - 56, color: '#12141C', tileGrid: 48, kind: 'floor' },
+      // Principal office rug
+      { x: 280, y: 120, w: 480, h: 250, color: '#1A1620', borderColor: '#292C37', kind: 'carpet', label: 'COORDINATOR SUITE' },
+      // Waiting lounge
+      { x: 76, y: 400, w: 280, h: 190, color: '#161922', borderColor: '#292C37', kind: 'floor', label: 'RECEPTION' },
+      // Approval station
+      { x: 684, y: 400, w: 280, h: 190, color: '#161922', borderColor: progress.outreachDialogueComplete ? '#E60067' : '#292C37', kind: 'floor', label: 'APPROVAL DESK' },
+      // Return mat
+      { x: 460, y: 604, w: 120, h: 48, color: '#1F141D', borderColor: '#E60067', kind: 'carpet', label: 'TO HQ' },
+    ],
+    walls: makeBorderWalls(w, h, 28),
+    props: [
+      { id: 'coord_desk', kind: 'desk', x: 410, y: 190, w: 220, h: 64, color: '#27212C', accentColor: '#E60067', solid: true, label: 'Coordinator Desk' },
+      { id: 'shelf_a', kind: 'bookshelf', x: 300, y: 54, w: 130, h: 36, color: '#1D202C', solid: true },
+      { id: 'shelf_b', kind: 'bookshelf', x: 610, y: 54, w: 130, h: 36, color: '#1D202C', solid: true },
+      { id: 'app_desk', kind: 'terminal', x: 754, y: 468, w: 140, h: 50, color: '#1E2230', accentColor: '#35B982', solid: true, label: 'Approval Clipboard' },
+      { id: 'rec_sofa', kind: 'couch', x: 112, y: 472, w: 100, h: 38, color: '#252938', solid: true },
+      { id: 'rec_desk', kind: 'reception_desk', x: 244, y: 472, w: 80, h: 42, color: '#1F2330', solid: true },
+      { id: 'p_o1', kind: 'plant', x: 70, y: 74, w: 36, h: 36, solid: true },
+      { id: 'p_o2', kind: 'plant', x: 930, y: 74, w: 36, h: 36, solid: true },
+    ],
+    npcs: [
