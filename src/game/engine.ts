@@ -560,3 +560,31 @@ export class GameCanvasEngine {
           if (triggerId && this.activeInteractableId === triggerId) {
             this.triggerInteract();
           }
+        } else {
+          if (dist < this.lastTargetDist - 2) {
+            this.lastTargetDist = dist;
+            this.moveStuckTimer = 0;
+          } else {
+            this.moveStuckTimer += dt;
+          }
+
+          if (this.moveStuckTimer > 0.45) {
+            this.moveTarget = null;
+          } else {
+            ix = tx / dist;
+            iy = ty / dist;
+            this.isSprinting = dist > 155;
+          }
+        }
+      }
+
+      const len = Math.hypot(ix, iy);
+      if (len > 1) {
+        ix /= len;
+        iy /= len;
+      }
+
+      const targetMax = this.isSprinting ? this.sprintSpeed : this.walkSpeed;
+
+      if (len > 0.05) {
+        this.vx += ix * this.accel * dt;
