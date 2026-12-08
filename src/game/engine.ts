@@ -447,3 +447,31 @@ export class GameCanvasEngine {
 
   private findNearestInteractable(): InteractableZone | null {
     let best: InteractableZone | null = null;
+    let bestDist = Infinity;
+    for (const z of this.world.interactables) {
+      const dist = Math.hypot(this.playerX - z.x, this.playerY - z.y);
+      if (dist <= z.radius && dist < bestDist) {
+        best = z;
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
+  private findPrimaryObjective(): InteractableZone | null {
+    let best: InteractableZone | null = null;
+    let bestDist = Infinity;
+    for (const z of this.world.interactables) {
+      if (!z.highlight) continue;
+      const dist = Math.hypot(this.playerX - z.x, this.playerY - z.y);
+      if (dist < bestDist) {
+        best = z;
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
+  private checkNearestInteractable(force = false): void {
+    const nearest = this.findNearestInteractable();
+    const id = nearest ? nearest.id : null;
