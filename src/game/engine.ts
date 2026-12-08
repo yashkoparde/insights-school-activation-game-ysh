@@ -391,3 +391,31 @@ export class GameCanvasEngine {
 
     if (tappedZone) {
       if (this.activeInteractableId === tappedZone.id) {
+        this.moveTarget = null;
+        this.triggerInteract();
+        return;
+      }
+      this.moveTarget = { x: tappedZone.x, y: tappedZone.y, autoInteractId: tappedZone.id };
+    } else {
+      this.moveTarget = { x: worldX, y: worldY };
+    }
+
+    this.moveStuckTimer = 0;
+    this.lastTargetDist = Infinity;
+  }
+
+  private getSurfaceAt(x: number, y: number): SurfaceMaterial {
+    let mat: SurfaceMaterial = 'tile';
+    for (const f of this.world.floors) {
+      if (x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h) {
+        if (f.kind === 'carpet') mat = 'carpet';
+        else if (f.kind === 'grass') mat = 'grass';
+        else if (f.kind === 'road' || f.kind === 'crosswalk') mat = 'road';
+        else mat = 'tile';
+      }
+    }
+    return mat;
+  }
+
+  private getCollisionBoxes(): Rect[] {
+    const boxes: Rect[] = [...this.world.walls];
