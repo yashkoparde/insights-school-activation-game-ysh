@@ -279,3 +279,31 @@ export class GameCanvasEngine {
       world: this.world,
     });
   }
+
+  private handleResize(): void {
+    const parent = this.canvas.parentElement;
+    const cssW = parent ? parent.clientWidth : window.innerWidth;
+    const cssH = parent ? parent.clientHeight : window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = Math.max(1, Math.floor(cssW * dpr));
+    this.canvas.height = Math.max(1, Math.floor(cssH * dpr));
+    this.canvas.style.width = `${cssW}px`;
+    this.canvas.style.height = `${cssH}px`;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  private handleKeyDown(e: KeyboardEvent): void {
+    gameAudio.unlock();
+    if (this.controlsLocked) return;
+    const k = e.key.toLowerCase();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
+      e.preventDefault();
+    }
+    this.keys.add(k);
+    if (k === 'e' || k === ' ') {
+      if (!e.repeat) {
+        this.triggerInteract();
+      }
+    }
+  }
+
