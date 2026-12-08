@@ -335,3 +335,31 @@ export class GameCanvasEngine {
     if (this.controlsLocked) {
       this.activePointerId = null;
       this.touchDragging = false;
+      this.touchStickVec = { x: 0, y: 0 };
+      return;
+    }
+
+    this.touchCurrentScreen = { x: e.clientX, y: e.clientY };
+    const dx = e.clientX - this.touchStartScreen.x;
+    const dy = e.clientY - this.touchStartScreen.y;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > 14) {
+      this.touchDragging = true;
+      this.moveTarget = null;
+      const maxDrag = 52;
+      const strength = Math.min(dist, maxDrag) / maxDrag;
+      this.touchStickVec = {
+        x: (dx / dist) * strength,
+        y: (dy / dist) * strength,
+      };
+    }
+  }
+
+  private handlePointerUp(e: PointerEvent): void {
+    if (e.pointerId !== this.activePointerId) return;
+    try {
+      if (this.canvas.hasPointerCapture(e.pointerId)) {
+        this.canvas.releasePointerCapture(e.pointerId);
+      }
+    } catch {
