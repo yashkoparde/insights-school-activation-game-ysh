@@ -110,3 +110,31 @@ export class GameCanvasEngine {
     }
     this.ctx = context;
     this.world = initialWorld;
+    this.callbacks = callbacks;
+    this.playerX = startX ?? initialWorld.spawnX;
+    this.playerY = startY ?? initialWorld.spawnY;
+
+    this.handleKeyDown = this.handleKeyDown.bind(this);
+    this.handleKeyUp = this.handleKeyUp.bind(this);
+    this.handlePointerDown = this.handlePointerDown.bind(this);
+    this.handlePointerMove = this.handlePointerMove.bind(this);
+    this.handlePointerUp = this.handlePointerUp.bind(this);
+    this.handleResize = this.handleResize.bind(this);
+    this.loop = this.loop.bind(this);
+  }
+
+  public start(): void {
+    window.addEventListener('keydown', this.handleKeyDown);
+    window.addEventListener('keyup', this.handleKeyUp);
+    window.addEventListener('resize', this.handleResize);
+    this.canvas.addEventListener('pointerdown', this.handlePointerDown);
+    window.addEventListener('pointermove', this.handlePointerMove);
+    window.addEventListener('pointerup', this.handlePointerUp);
+    window.addEventListener('pointercancel', this.handlePointerUp);
+    this.handleResize();
+    this.snapCamera();
+    this.lastTime = performance.now();
+    this.pushMinimap();
+    this.rafId = requestAnimationFrame(this.loop);
+  }
+
