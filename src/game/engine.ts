@@ -531,3 +531,32 @@ export class GameCanvasEngine {
         (Math.abs(this.touchStickVec.x) > 0.08 || Math.abs(this.touchStickVec.y) > 0.08);
 
       if (keyInputActive || joyInputActive || touchDragActive) {
+        this.moveTarget = null;
+      }
+
+      if (joyInputActive) {
+        ix = this.joyVec.x;
+        iy = this.joyVec.y;
+        const mag = Math.hypot(ix, iy);
+        this.isSprinting = mag > 0.88;
+      } else if (!keyInputActive && touchDragActive) {
+        ix = this.touchStickVec.x;
+        iy = this.touchStickVec.y;
+        const mag = Math.hypot(ix, iy);
+        this.isSprinting = mag > 0.86;
+      } else if (!keyInputActive && this.moveTarget) {
+        const tx = this.moveTarget.x - this.playerX;
+        const ty = this.moveTarget.y - this.playerY;
+        const dist = Math.hypot(tx, ty);
+
+        if (
+          dist <= 10 ||
+          (this.moveTarget.autoInteractId &&
+            this.activeInteractableId === this.moveTarget.autoInteractId &&
+            dist < 34)
+        ) {
+          const triggerId = this.moveTarget.autoInteractId;
+          this.moveTarget = null;
+          if (triggerId && this.activeInteractableId === triggerId) {
+            this.triggerInteract();
+          }
