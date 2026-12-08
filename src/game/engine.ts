@@ -82,3 +82,31 @@ export class GameCanvasEngine {
   private showArrows = true;
 
   private rafId: number | null = null;
+  private lastTime = 0;
+  private activeInteractableId: string | null = null;
+  private particles: Particle[] = [];
+  private floatingTexts: FloatingText[] = [];
+  private moveReportTimer = 0;
+  private minimapTimer = 0;
+
+  private readonly walkSpeed = 235;
+  private readonly sprintSpeed = 335;
+  private readonly accel = 1850;
+  private readonly friction = 14;
+  private readonly playerHalfW = 13;
+  private readonly playerHalfH = 10;
+
+  constructor(
+    canvas: HTMLCanvasElement,
+    initialWorld: WorldDefinition,
+    callbacks: EngineCallbacks,
+    startX?: number,
+    startY?: number
+  ) {
+    this.canvas = canvas;
+    const context = canvas.getContext('2d');
+    if (!context) {
+      throw new Error('Could not initialize 2D canvas context');
+    }
+    this.ctx = context;
+    this.world = initialWorld;
