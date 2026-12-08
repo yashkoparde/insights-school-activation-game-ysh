@@ -475,3 +475,31 @@ export class GameCanvasEngine {
   private checkNearestInteractable(force = false): void {
     const nearest = this.findNearestInteractable();
     const id = nearest ? nearest.id : null;
+    if (force || id !== this.activeInteractableId) {
+      if (id && id !== this.activeInteractableId && !force) {
+        gameAudio.playProximityPing();
+      }
+      this.activeInteractableId = id;
+      this.callbacks.onNearInteractableChange(nearest);
+    }
+  }
+
+  private snapCamera(): void {
+    const cssW = this.canvas.clientWidth || window.innerWidth;
+    const cssH = this.canvas.clientHeight || window.innerHeight;
+    this.camX = this.playerX - cssW / 2;
+    this.camY = this.playerY - cssH / 2;
+    this.clampCamera(cssW, cssH);
+  }
+
+  private clampCamera(cssW: number, cssH: number): void {
+    if (this.world.width <= cssW) {
+      this.camX = -(cssW - this.world.width) / 2;
+    } else {
+      this.camX = Math.max(0, Math.min(this.world.width - cssW, this.camX));
+    }
+    if (this.world.height <= cssH) {
+      this.camY = -(cssH - this.world.height) / 2;
+    } else {
+      this.camY = Math.max(0, Math.min(this.world.height - cssH, this.camY));
+    }
