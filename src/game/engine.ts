@@ -251,3 +251,31 @@ export class GameCanvasEngine {
     this.spawnBurst(this.playerX, this.playerY - 12, color, 22, 130);
     this.squashY = 1.15;
     if (text) {
+      this.floatingTexts.push({
+        x: this.playerX,
+        y: this.playerY - 48,
+        text,
+        color,
+        life: 1.4,
+        maxLife: 1.4,
+      });
+    }
+  }
+
+  public shake(magnitude = 5, duration = 0.18): void {
+    this.shakeMagnitude = magnitude;
+    this.shakeTimer = duration;
+  }
+
+  public getPlayerPosition(): { x: number; y: number } {
+    return { x: this.playerX, y: this.playerY };
+  }
+
+  private pushMinimap(): void {
+    this.callbacks.onMinimapTick?.({
+      playerX: this.playerX,
+      playerY: this.playerY,
+      playerDir: this.playerDir,
+      world: this.world,
+    });
+  }
