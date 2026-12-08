@@ -166,3 +166,32 @@ export class GameCanvasEngine {
       this.playerDir = 'up';
       this.snapCamera();
       this.particles = [];
+      this.transitionAlpha = 0.85;
+      gameAudio.playDoorTransition();
+    }
+    this.checkNearestInteractable(true);
+    this.pushMinimap();
+  }
+
+  public updateWorldMetadata(world: WorldDefinition): void {
+    this.world = world;
+    this.checkNearestInteractable(true);
+    this.pushMinimap();
+  }
+
+  public setControlsLocked(locked: boolean): void {
+    this.controlsLocked = locked;
+    if (locked) {
+      this.keys.clear();
+      this.joyVec = { x: 0, y: 0 };
+      this.activePointerId = null;
+      this.touchDragging = false;
+      this.touchStickVec = { x: 0, y: 0 };
+      this.moveTarget = null;
+      this.isMoving = false;
+      this.vx = 0;
+      this.vy = 0;
+    }
+  }
+
+  public setShowArrows(show: boolean): void {
