@@ -223,3 +223,31 @@ export class GameCanvasEngine {
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 22,
         life: 0.42 + Math.random() * 0.38,
+        maxLife: 0.8,
+        size: 3 + Math.random() * 4,
+        color,
+        gravity,
+      });
+    }
+  }
+
+  private spawnDust(x: number, y: number, color = '#3C4256', count = 2): void {
+    for (let i = 0; i < count; i++) {
+      this.particles.push({
+        x: x + (Math.random() - 0.5) * 12,
+        y: y + (Math.random() - 0.5) * 5,
+        vx: (Math.random() - 0.5) * 28 - this.vx * 0.08,
+        vy: -12 - Math.random() * 18,
+        life: 0.25 + Math.random() * 0.16,
+        maxLife: 0.41,
+        size: 3 + Math.random() * 2,
+        color,
+        gravity: -12,
+      });
+    }
+  }
+
+  public spawnPlayerBurst(color = '#FF2D85', text?: string): void {
+    this.spawnBurst(this.playerX, this.playerY - 12, color, 22, 130);
+    this.squashY = 1.15;
+    if (text) {
