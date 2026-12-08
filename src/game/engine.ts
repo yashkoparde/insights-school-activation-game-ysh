@@ -363,3 +363,31 @@ export class GameCanvasEngine {
         this.canvas.releasePointerCapture(e.pointerId);
       }
     } catch {
+      // Ignore release errors
+    }
+
+    const wasDragging = this.touchDragging;
+    this.activePointerId = null;
+    this.touchDragging = false;
+    this.touchStickVec = { x: 0, y: 0 };
+
+    if (wasDragging || this.controlsLocked) return;
+
+    const rect = this.canvas.getBoundingClientRect();
+    const worldX = e.clientX - rect.left + this.camX;
+    const worldY = e.clientY - rect.top + this.camY;
+
+    // Check if the tap landed on an interactable zone
+    let tappedZone: InteractableZone | null = null;
+    let bestDist = Infinity;
+    for (const z of this.world.interactables) {
+      const hitRadius = Math.max(z.radius + 14, 48);
+      const d = Math.hypot(worldX - z.x, worldY - z.y);
+      if (d <= hitRadius && d < bestDist) {
+        bestDist = d;
+        tappedZone = z;
+      }
+    }
+
+    if (tappedZone) {
+      if (this.activeInteractableId === tappedZone.id) {
