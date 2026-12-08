@@ -195,3 +195,31 @@ export class GameCanvasEngine {
   }
 
   public setShowArrows(show: boolean): void {
+    this.showArrows = show;
+  }
+
+  public setJoystickVector(x: number, y: number): void {
+    this.joyVec = { x, y };
+  }
+
+  public triggerInteract(): void {
+    if (this.controlsLocked) return;
+    const zone = this.findNearestInteractable();
+    if (zone) {
+      gameAudio.playInteract();
+      this.squashY = 0.86;
+      this.spawnBurst(zone.x, zone.y - 10, '#FF2D85', 10, 80);
+      this.callbacks.onInteract(zone.action, zone);
+    }
+  }
+
+  public spawnBurst(x: number, y: number, color = '#E60067', count = 18, gravity = 120): void {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const speed = 55 + Math.random() * 145;
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 22,
+        life: 0.42 + Math.random() * 0.38,
