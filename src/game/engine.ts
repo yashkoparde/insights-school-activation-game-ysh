@@ -138,3 +138,31 @@ export class GameCanvasEngine {
     this.rafId = requestAnimationFrame(this.loop);
   }
 
+  public destroy(): void {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+    window.removeEventListener('keydown', this.handleKeyDown);
+    window.removeEventListener('keyup', this.handleKeyUp);
+    window.removeEventListener('resize', this.handleResize);
+    this.canvas.removeEventListener('pointerdown', this.handlePointerDown);
+    window.removeEventListener('pointermove', this.handlePointerMove);
+    window.removeEventListener('pointerup', this.handlePointerUp);
+    window.removeEventListener('pointercancel', this.handlePointerUp);
+  }
+
+  public setWorld(world: WorldDefinition, keepPosition = false): void {
+    this.world = world;
+    this.vx = 0;
+    this.vy = 0;
+    this.moveTarget = null;
+    this.activePointerId = null;
+    this.touchDragging = false;
+    this.touchStickVec = { x: 0, y: 0 };
+    if (!keepPosition) {
+      this.playerX = world.spawnX;
+      this.playerY = world.spawnY;
+      this.playerDir = 'up';
+      this.snapCamera();
+      this.particles = [];
