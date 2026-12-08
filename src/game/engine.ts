@@ -503,3 +503,31 @@ export class GameCanvasEngine {
     } else {
       this.camY = Math.max(0, Math.min(this.world.height - cssH, this.camY));
     }
+  }
+
+  private update(dt: number): void {
+    this.elapsed += dt;
+
+    // Squash & stretch recovery spring
+    this.squashY += (1 - this.squashY) * Math.min(1, dt * 14);
+
+    if (this.transitionAlpha > 0) {
+      this.transitionAlpha = Math.max(0, this.transitionAlpha - dt * 2.4);
+    }
+
+    if (!this.controlsLocked) {
+      let ix = 0;
+      let iy = 0;
+      if (this.keys.has('w') || this.keys.has('arrowup')) iy -= 1;
+      if (this.keys.has('s') || this.keys.has('arrowdown')) iy += 1;
+      if (this.keys.has('a') || this.keys.has('arrowleft')) ix -= 1;
+      if (this.keys.has('d') || this.keys.has('arrowright')) ix += 1;
+      const keyInputActive = ix !== 0 || iy !== 0;
+      this.isSprinting = this.keys.has('shift');
+
+      const joyInputActive = Math.abs(this.joyVec.x) > 0.1 || Math.abs(this.joyVec.y) > 0.1;
+      const touchDragActive =
+        this.touchDragging &&
+        (Math.abs(this.touchStickVec.x) > 0.08 || Math.abs(this.touchStickVec.y) > 0.08);
+
+      if (keyInputActive || joyInputActive || touchDragActive) {
