@@ -54,3 +54,31 @@ export class GameCanvasEngine {
   private vy = 0;
   private playerDir: Direction = 'down';
   private walkPhase = 0;
+  private isMoving = false;
+  private isSprinting = false;
+  private squashY = 1;
+  private wasMoving = false;
+  private footstepCooldown = 0;
+  private dustCooldown = 0;
+
+  private camX = 0;
+  private camY = 0;
+  private shakeTimer = 0;
+  private shakeMagnitude = 0;
+  private transitionAlpha = 0;
+  private elapsed = 0;
+
+  private keys = new Set<string>();
+  private joyVec = { x: 0, y: 0 };
+  private activePointerId: number | null = null;
+  private touchStartScreen = { x: 0, y: 0 };
+  private touchCurrentScreen = { x: 0, y: 0 };
+  private touchDragging = false;
+  private touchStickVec = { x: 0, y: 0 };
+  private moveTarget: { x: number; y: number; autoInteractId?: string } | null = null;
+  private moveStuckTimer = 0;
+  private lastTargetDist = Infinity;
+  private controlsLocked = false;
+  private showArrows = true;
+
+  private rafId: number | null = null;
