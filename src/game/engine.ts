@@ -419,3 +419,31 @@ export class GameCanvasEngine {
 
   private getCollisionBoxes(): Rect[] {
     const boxes: Rect[] = [...this.world.walls];
+    for (const p of this.world.props) {
+      if (p.solid) {
+        boxes.push({ x: p.x, y: p.y + p.h * 0.28, w: p.w, h: p.h * 0.72 });
+      }
+    }
+    for (const n of this.world.npcs) {
+      if (!n.seated) {
+        boxes.push({ x: n.x - 12, y: n.y - 8, w: 24, h: 18 });
+      }
+    }
+    return boxes;
+  }
+
+  private collides(x: number, y: number, boxes: Rect[]): boolean {
+    const left = x - this.playerHalfW;
+    const right = x + this.playerHalfW;
+    const top = y - this.playerHalfH;
+    const bottom = y + this.playerHalfH;
+    for (const b of boxes) {
+      if (right > b.x && left < b.x + b.w && bottom > b.y && top < b.y + b.h) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private findNearestInteractable(): InteractableZone | null {
+    let best: InteractableZone | null = null;
