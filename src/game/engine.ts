@@ -307,3 +307,31 @@ export class GameCanvasEngine {
     }
   }
 
+  private handleKeyUp(e: KeyboardEvent): void {
+    this.keys.delete(e.key.toLowerCase());
+  }
+
+  private handlePointerDown(e: PointerEvent): void {
+    gameAudio.unlock();
+    if (this.controlsLocked) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (this.activePointerId !== null) return;
+
+    this.activePointerId = e.pointerId;
+    try {
+      this.canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unavailable
+    }
+
+    this.touchStartScreen = { x: e.clientX, y: e.clientY };
+    this.touchCurrentScreen = { x: e.clientX, y: e.clientY };
+    this.touchDragging = false;
+    this.touchStickVec = { x: 0, y: 0 };
+  }
+
+  private handlePointerMove(e: PointerEvent): void {
+    if (e.pointerId !== this.activePointerId) return;
+    if (this.controlsLocked) {
+      this.activePointerId = null;
+      this.touchDragging = false;
