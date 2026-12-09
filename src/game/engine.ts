@@ -1037,3 +1037,31 @@ export class GameCanvasEngine {
       if (f.kind === 'crosswalk') {
         ctx.fillStyle = '#2E3342';
         for (let x = f.x + 10; x < f.x + f.w - 10; x += 24) {
+          ctx.fillRect(x, f.y + 3, 12, f.h - 6);
+        }
+      }
+
+      if (f.borderColor) {
+        ctx.strokeStyle = f.borderColor;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(f.x + 0.5, f.y + 0.5, f.w - 1, f.h - 1);
+      }
+
+      if (f.label) {
+        ctx.font = '500 10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#60677C';
+        ctx.textAlign = 'left';
+        ctx.fillText(f.label, f.x + 14, f.y + 19);
+      }
+    }
+  }
+
+  private drawInteractablePads(ctx: CanvasRenderingContext2D): void {
+    for (const z of this.world.interactables) {
+      const isNear = z.id === this.activeInteractableId;
+      if (!isNear && !z.highlight) continue;
+
+      const pulse = Math.sin(this.elapsed * 3.8 + z.x) * 4;
+      const w = (isNear ? 48 : 34) + pulse;
+      const h = (isNear ? 24 : 17) + pulse * 0.5;
+      ctx.strokeStyle = isNear ? '#FF2D85' : '#E60067';
