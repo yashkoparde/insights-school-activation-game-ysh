@@ -784,3 +784,31 @@ export class GameCanvasEngine {
         draw: () => this.drawProp(ctx, p),
       });
     }
+
+    for (const npc of this.world.npcs) {
+      // NPC faces player when close
+      let dir = npc.dir;
+      const dist = Math.hypot(this.playerX - npc.x, this.playerY - npc.y);
+      if (!npc.seated && dist < 130) {
+        const dx = this.playerX - npc.x;
+        const dy = this.playerY - npc.y;
+        dir =
+          Math.abs(dx) > Math.abs(dy)
+            ? dx > 0
+              ? 'right'
+              : 'left'
+            : dy > 0
+              ? 'down'
+              : 'up';
+      }
+      drawList.push({
+        ySort: npc.y + 8,
+        draw: () =>
+          this.drawCharacter(
+            ctx,
+            npc.x,
+            npc.y,
+            dir,
+            npc.shirtColor,
+            npc.hairColor,
+            npc.skinColor,
