@@ -812,3 +812,31 @@ export class GameCanvasEngine {
             npc.shirtColor,
             npc.hairColor,
             npc.skinColor,
+            false,
+            0,
+            1,
+            npc.name,
+            npc.hasQuest,
+            npc.seated
+          ),
+      });
+    }
+
+    drawList.push({
+      ySort: this.playerY + 10,
+      draw: () =>
+        this.drawCharacter(
+          ctx,
+          this.playerX,
+          this.playerY,
+          this.playerDir,
+          '#E60067',
+          '#18161E',
+          '#D7A885',
+          this.isMoving,
+          this.walkPhase,
+          this.squashY,
+          undefined,
+          false,
+          false,
+          true
