@@ -1009,3 +1009,31 @@ export class GameCanvasEngine {
       if (f.tileGrid && f.kind !== 'road') {
         ctx.strokeStyle = f.kind === 'grass' ? '#161E20' : '#181B25';
         ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = f.x + f.tileGrid; x < f.x + f.w; x += f.tileGrid) {
+          ctx.moveTo(x + 0.5, f.y);
+          ctx.lineTo(x + 0.5, f.y + f.h);
+        }
+        for (let y = f.y + f.tileGrid; y < f.y + f.h; y += f.tileGrid) {
+          ctx.moveTo(f.x, y + 0.5);
+          ctx.lineTo(f.x + f.w, y + 0.5);
+        }
+        ctx.stroke();
+      }
+
+      if (f.kind === 'road') {
+        ctx.fillStyle = '#262A36';
+        if (f.w < f.h) {
+          for (let y = f.y + 18; y < f.y + f.h - 18; y += 44) {
+            ctx.fillRect(f.x + f.w / 2 - 3, y, 6, 22);
+          }
+        } else {
+          for (let x = f.x + 18; x < f.x + f.w - 18; x += 44) {
+            ctx.fillRect(x, f.y + f.h / 2 - 3, 22, 6);
+          }
+        }
+      }
+
+      if (f.kind === 'crosswalk') {
+        ctx.fillStyle = '#2E3342';
+        for (let x = f.x + 10; x < f.x + f.w - 10; x += 24) {
