@@ -756,3 +756,31 @@ export class GameCanvasEngine {
     if (this.moveTarget) {
       const pulse = 8 + Math.sin(this.elapsed * 8) * 3;
       ctx.save();
+      ctx.strokeStyle = '#FF2D85';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(this.moveTarget.x, this.moveTarget.y, pulse, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#F5F5F7';
+      ctx.beginPath();
+      ctx.arc(this.moveTarget.x, this.moveTarget.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const primaryObj = this.findPrimaryObjective();
+    if (this.showArrows && primaryObj) {
+      this.drawGroundGuideArrows(ctx, primaryObj);
+    }
+
+    this.drawWalls(ctx);
+
+    // Collect Y-sorted drawables
+    const drawList: { ySort: number; draw: () => void }[] = [];
+
+    for (const p of this.world.props) {
+      drawList.push({
+        ySort: p.y + p.h,
+        draw: () => this.drawProp(ctx, p),
+      });
+    }
