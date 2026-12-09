@@ -588,3 +588,31 @@ export class GameCanvasEngine {
 
       if (len > 0.05) {
         this.vx += ix * this.accel * dt;
+        this.vy += iy * this.accel * dt;
+        const spd = Math.hypot(this.vx, this.vy);
+        if (spd > targetMax) {
+          this.vx = (this.vx / spd) * targetMax;
+          this.vy = (this.vy / spd) * targetMax;
+        }
+        if (Math.abs(ix) > Math.abs(iy)) {
+          this.playerDir = ix > 0 ? 'right' : 'left';
+        } else {
+          this.playerDir = iy > 0 ? 'down' : 'up';
+        }
+      } else {
+        const drag = Math.exp(-this.friction * dt);
+        this.vx *= drag;
+        this.vy *= drag;
+        if (Math.hypot(this.vx, this.vy) < 4) {
+          this.vx = 0;
+          this.vy = 0;
+        }
+      }
+
+      const speed = Math.hypot(this.vx, this.vy);
+      this.isMoving = speed > 16;
+
+      if (this.isMoving && !this.wasMoving) {
+        this.squashY = 0.91;
+      } else if (!this.isMoving && this.wasMoving) {
+        this.squashY = 1.07;
