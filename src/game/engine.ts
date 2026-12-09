@@ -616,3 +616,31 @@ export class GameCanvasEngine {
         this.squashY = 0.91;
       } else if (!this.isMoving && this.wasMoving) {
         this.squashY = 1.07;
+      }
+      this.wasMoving = this.isMoving;
+
+      const boxes = this.getCollisionBoxes();
+      const dx = this.vx * dt;
+      const dy = this.vy * dt;
+      let hitWall = false;
+
+      // Axis-separated with gentle corner sliding so doorways never snag
+      if (dx !== 0) {
+        const nx = this.playerX + dx;
+        if (!this.collides(nx, this.playerY, boxes)) {
+          this.playerX = nx;
+        } else {
+          if (!this.collides(nx, this.playerY - 10, boxes)) {
+            this.playerY -= Math.abs(dx) * 0.65;
+          } else if (!this.collides(nx, this.playerY + 10, boxes)) {
+            this.playerY += Math.abs(dx) * 0.65;
+          } else {
+            if (Math.abs(this.vx) > 150) hitWall = true;
+            this.vx *= -0.15;
+          }
+        }
+      }
+
+      if (dy !== 0) {
+        const ny = this.playerY + dy;
+        if (!this.collides(this.playerX, ny, boxes)) {
