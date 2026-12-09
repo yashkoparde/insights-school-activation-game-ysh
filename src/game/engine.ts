@@ -981,3 +981,31 @@ export class GameCanvasEngine {
     ctx.strokeRect(-20, -20, 40, 40);
 
     // Directional arrow
+    ctx.save();
+    ctx.rotate(angle);
+    ctx.fillStyle = '#FF2D85';
+    ctx.beginPath();
+    ctx.moveTo(10, 0);
+    ctx.lineTo(-6, -7);
+    ctx.lineTo(-3, 0);
+    ctx.lineTo(-6, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Distance label
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#F5F5F7';
+    ctx.fillText(`${distMeters}m`, 0, 32);
+    ctx.restore();
+  }
+
+  private drawFloors(ctx: CanvasRenderingContext2D): void {
+    for (const f of this.world.floors) {
+      ctx.fillStyle = f.color;
+      ctx.fillRect(f.x, f.y, f.w, f.h);
+
+      if (f.tileGrid && f.kind !== 'road') {
+        ctx.strokeStyle = f.kind === 'grass' ? '#161E20' : '#181B25';
+        ctx.lineWidth = 1;
