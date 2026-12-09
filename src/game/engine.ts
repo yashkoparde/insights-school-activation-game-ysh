@@ -644,3 +644,31 @@ export class GameCanvasEngine {
       if (dy !== 0) {
         const ny = this.playerY + dy;
         if (!this.collides(this.playerX, ny, boxes)) {
+          this.playerY = ny;
+        } else {
+          if (!this.collides(this.playerX - 10, ny, boxes)) {
+            this.playerX -= Math.abs(dy) * 0.65;
+          } else if (!this.collides(this.playerX + 10, ny, boxes)) {
+            this.playerX += Math.abs(dy) * 0.65;
+          } else {
+            if (Math.abs(this.vy) > 150) hitWall = true;
+            this.vy *= -0.15;
+          }
+        }
+      }
+
+      if (hitWall) {
+        gameAudio.playBump();
+        this.spawnDust(this.playerX, this.playerY + 4, '#52586B', 3);
+      }
+
+      if (this.isMoving) {
+        const animSpeed = this.isSprinting ? 15 : 10.5;
+        this.walkPhase += dt * animSpeed * Math.min(1.2, speed / this.walkSpeed);
+
+        const surface = this.getSurfaceAt(this.playerX, this.playerY);
+        this.footstepCooldown -= dt;
+        if (this.footstepCooldown <= 0) {
+          gameAudio.playStep(surface, this.isSprinting);
+          this.footstepCooldown = this.isSprinting ? 0.2 : 0.29;
+        }
