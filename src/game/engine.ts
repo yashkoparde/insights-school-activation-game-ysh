@@ -728,3 +728,31 @@ export class GameCanvasEngine {
     this.clampCamera(cssW, cssH);
 
     if (this.shakeTimer > 0) {
+      this.shakeTimer = Math.max(0, this.shakeTimer - dt);
+    }
+  }
+
+  private render(): void {
+    const ctx = this.ctx;
+    const cssW = this.canvas.clientWidth || window.innerWidth;
+    const cssH = this.canvas.clientHeight || window.innerHeight;
+
+    ctx.fillStyle = this.world.bgColor;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    let sx = 0;
+    let sy = 0;
+    if (this.shakeTimer > 0) {
+      sx = (Math.random() - 0.5) * this.shakeMagnitude * 2;
+      sy = (Math.random() - 0.5) * this.shakeMagnitude * 2;
+    }
+
+    ctx.save();
+    ctx.translate(Math.round(-this.camX + sx), Math.round(-this.camY + sy));
+
+    this.drawFloors(ctx);
+    this.drawInteractablePads(ctx);
+
+    if (this.moveTarget) {
+      const pulse = 8 + Math.sin(this.elapsed * 8) * 3;
+      ctx.save();
