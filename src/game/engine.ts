@@ -897,3 +897,31 @@ export class GameCanvasEngine {
       ctx.fillStyle = 'rgba(18, 20, 28, 0.45)';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
+      ctx.arc(ox, oy, maxR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(230, 0, 103, 0.85)';
+      ctx.strokeStyle = '#FF2D85';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(nx, ny, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Flat transition curtain fade
+    if (this.transitionAlpha > 0) {
+      ctx.fillStyle = `rgba(9, 10, 15, ${this.transitionAlpha.toFixed(3)})`;
+      ctx.fillRect(0, 0, cssW, cssH);
+    }
+  }
+
+  private drawGroundGuideArrows(ctx: CanvasRenderingContext2D, target: InteractableZone): void {
+    const dx = target.x - this.playerX;
+    const dy = target.y - this.playerY;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 50) return;
+
+    const angle = Math.atan2(dy, dx);
