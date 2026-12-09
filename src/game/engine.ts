@@ -700,3 +700,31 @@ export class GameCanvasEngine {
     // Update particles
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += (p.gravity ?? 120) * dt;
+      p.vx *= Math.exp(-2.2 * dt);
+      p.life -= dt;
+      if (p.life <= 0) this.particles.splice(i, 1);
+    }
+
+    for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = this.floatingTexts[i];
+      ft.y -= 36 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) this.floatingTexts.splice(i, 1);
+    }
+
+    // Smooth camera follow with subtle velocity look-ahead
+    const cssW = this.canvas.clientWidth || window.innerWidth;
+    const cssH = this.canvas.clientHeight || window.innerHeight;
+    const lookAheadX = this.vx * 0.14;
+    const lookAheadY = this.vy * 0.14;
+    const targetX = this.playerX + lookAheadX - cssW / 2;
+    const targetY = this.playerY + lookAheadY - cssH / 2;
+    const lerp = 1 - Math.exp(-7.5 * dt);
+    this.camX += (targetX - this.camX) * lerp;
+    this.camY += (targetY - this.camY) * lerp;
+    this.clampCamera(cssW, cssH);
+
+    if (this.shakeTimer > 0) {
