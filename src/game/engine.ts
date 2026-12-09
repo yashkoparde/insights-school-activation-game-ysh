@@ -868,3 +868,32 @@ export class GameCanvasEngine {
     ctx.textAlign = 'center';
     for (const ft of this.floatingTexts) {
       const t = ft.life / ft.maxLife;
+      ctx.globalAlpha = Math.min(1, t * 1.4);
+      ctx.fillStyle = '#090A0F';
+      ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.restore();
+
+    // Off-screen world-edge waypoint arrow
+    if (this.showArrows && primaryObj) {
+      this.drawEdgeWaypointArrow(ctx, primaryObj, cssW, cssH);
+    }
+
+    // Screen-space floating touch drag indicator
+    if (this.touchDragging) {
+      const rect = this.canvas.getBoundingClientRect();
+      const ox = this.touchStartScreen.x - rect.left;
+      const oy = this.touchStartScreen.y - rect.top;
+      const maxR = 52;
+      const nx = ox + this.touchStickVec.x * maxR;
+      const ny = oy + this.touchStickVec.y * maxR;
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 45, 133, 0.55)';
+      ctx.fillStyle = 'rgba(18, 20, 28, 0.45)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
