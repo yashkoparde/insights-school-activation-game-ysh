@@ -840,3 +840,31 @@ export class GameCanvasEngine {
           false,
           false,
           true
+        ),
+    });
+
+    drawList.sort((a, b) => a.ySort - b.ySort);
+    for (const item of drawList) item.draw();
+
+    // Floating objective diamonds & animated downward arrows
+    for (const z of this.world.interactables) {
+      if (z.highlight) {
+        const bob = Math.sin(this.elapsed * 4.5 + z.x * 0.02) * 5;
+        const isNear = z.id === this.activeInteractableId;
+        this.drawObjectiveArrowBeacon(ctx, z.x, z.y - 62 + bob, isNear ? '#FF2D85' : '#E60067');
+      }
+    }
+
+    // Particles
+    for (const p of this.particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+
+    // Floating feedback text
+    ctx.font = '600 13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    for (const ft of this.floatingTexts) {
+      const t = ft.life / ft.maxLife;
