@@ -953,3 +953,31 @@ export class GameCanvasEngine {
   private drawEdgeWaypointArrow(
     ctx: CanvasRenderingContext2D,
     target: InteractableZone,
+    cssW: number,
+    cssH: number
+  ): void {
+    const screenX = target.x - this.camX;
+    const screenY = target.y - this.camY;
+    const pad = 54;
+    if (screenX > pad && screenX < cssW - pad && screenY > pad && screenY < cssH - pad) {
+      return;
+    }
+
+    const cx = cssW / 2;
+    const cy = cssH / 2;
+    const angle = Math.atan2(screenY - cy, screenX - cx);
+    const clampedX = Math.max(pad, Math.min(cssW - pad, screenX));
+    const clampedY = Math.max(pad + 36, Math.min(cssH - pad - 24, screenY));
+    const distMeters = Math.max(1, Math.round(Math.hypot(target.x - this.playerX, target.y - this.playerY) / 36));
+
+    ctx.save();
+    ctx.translate(clampedX, clampedY);
+
+    // Compact dark backing square
+    ctx.fillStyle = '#12141C';
+    ctx.strokeStyle = '#E60067';
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(-20, -20, 40, 40);
+    ctx.strokeRect(-20, -20, 40, 40);
+
+    // Directional arrow
