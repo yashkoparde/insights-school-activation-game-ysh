@@ -672,3 +672,31 @@ export class GameCanvasEngine {
           gameAudio.playStep(surface, this.isSprinting);
           this.footstepCooldown = this.isSprinting ? 0.2 : 0.29;
         }
+
+        this.dustCooldown -= dt;
+        if (this.dustCooldown <= 0) {
+          const dustCol = surface === 'grass' ? '#295744' : surface === 'carpet' ? '#493145' : '#3C4256';
+          this.spawnDust(this.playerX, this.playerY + 8, dustCol, this.isSprinting ? 2 : 1);
+          this.dustCooldown = this.isSprinting ? 0.08 : 0.16;
+        }
+
+        this.moveReportTimer += dt;
+        if (this.moveReportTimer >= 0.4 && this.callbacks.onPlayerMove) {
+          this.moveReportTimer = 0;
+          this.callbacks.onPlayerMove(Math.round(this.playerX), Math.round(this.playerY));
+        }
+      }
+    }
+
+    this.checkNearestInteractable();
+
+    // Update minimap at smooth 15fps
+    this.minimapTimer += dt;
+    if (this.minimapTimer >= 0.065) {
+      this.minimapTimer = 0;
+      this.pushMinimap();
+    }
+
+    // Update particles
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
