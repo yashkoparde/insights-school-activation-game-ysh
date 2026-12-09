@@ -925,3 +925,31 @@ export class GameCanvasEngine {
     if (dist < 50) return;
 
     const angle = Math.atan2(dy, dx);
+    const maxDraw = Math.min(dist - 44, 240);
+    const spacing = 42;
+    const scroll = (this.elapsed * 48) % spacing;
+
+    ctx.save();
+    for (let d = 48 + scroll; d < maxDraw; d += spacing) {
+      const ax = this.playerX + Math.cos(angle) * d;
+      const ay = this.playerY + Math.sin(angle) * d;
+      const fade = Math.max(0.18, 1 - d / 260);
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(angle);
+      ctx.globalAlpha = fade * 0.85;
+      ctx.strokeStyle = '#FF2D85';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-6, -7);
+      ctx.lineTo(4, 0);
+      ctx.lineTo(-6, 7);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  private drawEdgeWaypointArrow(
+    ctx: CanvasRenderingContext2D,
+    target: InteractableZone,
