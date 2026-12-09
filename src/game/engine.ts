@@ -1065,3 +1065,31 @@ export class GameCanvasEngine {
       const w = (isNear ? 48 : 34) + pulse;
       const h = (isNear ? 24 : 17) + pulse * 0.5;
       ctx.strokeStyle = isNear ? '#FF2D85' : '#E60067';
+      ctx.lineWidth = isNear ? 2 : 1.2;
+      ctx.setLineDash(isNear ? [] : [5, 5]);
+      ctx.strokeRect(z.x - w / 2, z.y - h / 2, w, h);
+      ctx.setLineDash([]);
+
+      // Directional doorway chevron for exit pads
+      if (z.action === 'go_hq' || z.action === 'hq_south_exit') {
+        const cb = Math.sin(this.elapsed * 5) * 3;
+        ctx.strokeStyle = '#FF2D85';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(z.x - 8, z.y - 3 + cb);
+        ctx.lineTo(z.x, z.y + 5 + cb);
+        ctx.lineTo(z.x + 8, z.y - 3 + cb);
+        ctx.stroke();
+      }
+    }
+  }
+
+  private drawWalls(ctx: CanvasRenderingContext2D): void {
+    for (const w of this.world.walls) {
+      ctx.fillStyle = '#0D0F16';
+      ctx.fillRect(w.x, w.y, w.w, w.h);
+      ctx.fillStyle = '#292C37';
+      ctx.fillRect(w.x, w.y + w.h - 4, w.w, 4);
+      ctx.fillStyle = '#1E2230';
+      ctx.fillRect(w.x, w.y, w.w, 3);
+    }
