@@ -578,3 +578,31 @@ function buildTrainingWorld(progress: GameProgress): WorldDefinition {
 
 function buildActivationWorld(progress: GameProgress): WorldDefinition {
   const w = 1280;
+  const h = 800;
+  const step = progress.activationStep;
+
+  return {
+    id: 'activation',
+    name: 'Demo School 01: Live Activation',
+    subtitle: progress.activationCompleted ? 'First Classroom Activated' : `Objective ${Math.min(step + 1, 9)} of 9`,
+    width: w,
+    height: h,
+    bgColor: '#090A0F',
+    spawnX: 200,
+    spawnY: 640,
+    floors: [
+      // School entrance courtyard
+      { x: 28, y: 28, w: 340, h: h - 56, color: '#111618', tileGrid: 64, kind: 'grass', label: 'SCHOOL ENTRANCE' },
+      // Reception wing
+      { x: 110, y: 310, w: 210, h: 200, color: '#161922', borderColor: '#292C37', kind: 'floor', label: 'RECEPTION' },
+      // Main classroom
+      { x: 396, y: 56, w: 828, h: h - 112, color: '#131620', tileGrid: 48, kind: 'floor' },
+      // Front stage carpet
+      { x: 460, y: 92, w: 700, h: 165, color: '#1C141E', borderColor: '#E60067', kind: 'carpet', label: 'LIVE SESSION STAGE' },
+      // Walkway between reception and classroom
+      { x: 310, y: 375, w: 100, h: 90, color: '#191C26', borderColor: '#292C37', kind: 'carpet' },
+      // Return HQ mat
+      { x: 132, y: 708, w: 130, h: 48, color: '#1F141D', borderColor: '#E60067', kind: 'carpet', label: 'TO HQ' },
+    ],
+    walls: [
+      ...makeBorderWalls(w, h, 28),
