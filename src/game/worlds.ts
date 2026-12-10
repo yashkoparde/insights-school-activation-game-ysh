@@ -551,3 +551,30 @@ function buildTrainingWorld(progress: GameProgress): WorldDefinition {
       { id: 'prac_term', kind: 'terminal', x: 96, y: 164, w: 110, h: 46, color: '#1E2230', accentColor: done('review') ? '#35B982' : '#E60067', solid: true, label: 'Practice Terminal' },
       { id: 'demo_rig', kind: 'terminal', x: 910, y: 164, w: 110, h: 46, color: '#1E2230', accentColor: done('demo') ? '#35B982' : '#E60067', solid: true, label: 'Demo Rig' },
       { id: 'fb_board', kind: 'board', x: 866, y: 420, w: 156, h: 38, color: '#1E2230', accentColor: done('feedback') ? '#35B982' : '#E7AD55', solid: true, label: 'Feedback Board' },
+      // Mock student desks
+      { id: 'sd1', kind: 'student_desk', x: 300, y: 340, w: 110, h: 44, solid: true },
+      { id: 'sd2', kind: 'student_desk', x: 495, y: 340, w: 110, h: 44, solid: true },
+      { id: 'sd3', kind: 'student_desk', x: 690, y: 340, w: 110, h: 44, solid: true },
+      { id: 'sd4', kind: 'student_desk', x: 395, y: 445, w: 110, h: 44, solid: true },
+      { id: 'sd5', kind: 'student_desk', x: 595, y: 445, w: 110, h: 44, solid: true },
+    ],
+    npcs: [
+      { id: 'ms1', name: 'Aarav', role: 'Mock Student', x: 355, y: 398, dir: 'up', shirtColor: '#4F647A', hairColor: '#1E1B24', skinColor: '#D6A584', seated: true, interactLabel: 'Start Mock Session', interactAction: 'train_mock' },
+      { id: 'ms2', name: 'Diya', role: 'Mock Student', x: 550, y: 398, dir: 'up', shirtColor: '#7A5470', hairColor: '#16141A', skinColor: '#CC9A79', seated: true, interactLabel: 'Start Mock Session', interactAction: 'train_mock' },
+      { id: 'ms3', name: 'Kabir', role: 'Mock Student', x: 745, y: 398, dir: 'up', shirtColor: '#4F7A68', hairColor: '#241D1B', skinColor: '#BF8A69', seated: true, interactLabel: 'Start Mock Session', interactAction: 'train_mock' },
+      { id: 'ms4', name: 'Meera', role: 'Mock Student', x: 450, y: 503, dir: 'up', shirtColor: '#E7AD55', hairColor: '#1A161E', skinColor: '#D1A080', seated: true, interactLabel: 'Start Mock Session', interactAction: 'train_mock' },
+    ],
+    interactables: [
+      { id: 'int_t_review', label: 'Practice Terminal', sublabel: done('review') ? 'Curriculum Reviewed' : 'Review Curriculum', x: 150, y: 224, radius: 74, action: 'train_review', highlight: !done('review') },
+      { id: 'int_t_slides', label: 'Presentation Screen', sublabel: done('slides') ? 'Flow Understood' : 'Understand Presentation', x: 560, y: 128, radius: 76, action: 'train_slides', highlight: done('review') && !done('slides') },
+      { id: 'int_t_demo', label: 'Demo Rig', sublabel: done('demo') ? 'Demos Ready' : 'Prepare Demonstrations', x: 964, y: 224, radius: 74, action: 'train_demo', highlight: done('slides') && !done('demo') },
+      { id: 'int_t_practice', label: 'Presenter Lectern', sublabel: done('practice') ? 'Pitch Practiced' : 'Practice Explaining Concepts', x: 560, y: 218, radius: 72, action: 'train_practice', highlight: done('demo') && !done('practice') },
+      { id: 'int_t_mock', label: 'Mock Classroom', sublabel: done('mock') ? 'Mock Session Passed' : 'Run Student Q&A Simulation', x: 550, y: 400, radius: 98, action: 'train_mock', highlight: done('practice') && !done('mock') },
+      { id: 'int_t_fb', label: 'Feedback Board', sublabel: done('feedback') ? 'Readiness Complete' : 'Review Feedback & Assess', x: 944, y: 472, radius: 80, action: 'train_feedback', highlight: done('mock') && !done('feedback') },
+      { id: 'int_t_exit', label: 'Return to HQ', sublabel: 'Go back to Headquarters', x: 560, y: 632, radius: 64, action: 'go_hq', highlight: progress.trainingCompleted },
+    ],
+  };
+}
+
+function buildActivationWorld(progress: GameProgress): WorldDefinition {
+  const w = 1280;
