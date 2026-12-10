@@ -805,3 +805,30 @@ export const TRAINING_QA: TrainingQaItem[] = [
       {
         text: 'Type everything in ALL CAPS with exclamation marks.',
         correct: false,
+        feedback: 'Capital letters do not add context or format.',
+      },
+    ],
+  },
+];
+
+export const TRAINING_STEPS_LIST = [
+  { id: 'review', label: 'Review iNSIGHTS & modules' },
+  { id: 'slides', label: 'Check 45-min timetable' },
+  { id: 'demo', label: 'Prepare live & offline demos' },
+  { id: 'practice', label: 'Practice ASK-CHECK-THINK pitch' },
+  { id: 'mock', label: 'Pass mock classroom Q&A' },
+  { id: 'feedback', label: 'Confirm presenter readiness' },
+];
+
+export const ACTIVATION_OBJECTIVES = [
+  { step: 0, title: 'T-15: Arrive & Greet', detail: 'Check in with Mrs. Kulkarni at reception.' },
+  { step: 1, title: 'Setup AV & Offline Deck', detail: 'Verify projector, offline slides, and room seating.' },
+  { step: 2, title: '00-05m: Curiosity Hook', detail: 'Meet the presenter at the lectern and start "AI vs. Human Brain".' },
+  { step: 3, title: '05-10m: What AI & iNSIGHTS Are', detail: 'Introduce the AI Student OS and run a quick basics poll.' },
+  { step: 4, title: '10-15m: Live iNSIGHTS Demo', detail: 'Show AI Deep Search and Document Intelligence live.' },
+  { step: 5, title: '15-28m: CRAFT Prompt Battle', detail: 'Help students upgrade a lazy prompt using CRAFT.' },
+  { step: 6, title: '28-37m: Hallucination Check', detail: 'Spot a fake AI fact with the class.' },
+  { step: 7, title: '37-42m: Student Q&A & Sprint', detail: 'Answer student questions and launch the 7-Day Study Sprint.' },
+  { step: 8, title: '42-45m: Closing & Feedback', detail: 'Collect closing feedback from the coordinator.' },
+];
+
