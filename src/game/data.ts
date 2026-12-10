@@ -749,3 +749,31 @@ export const TRAINING_QA: TrainingQaItem[] = [
     question: 'Can iNSIGHTS just do my homework for me if I am in a rush?',
     options: [
       {
+        text: 'Yes, let AI finish all your homework so you can skip reading.',
+        correct: false,
+        feedback: 'Copy-pasting leaves students stuck during offline school exams.',
+      },
+      {
+        text: 'Use iNSIGHTS to explain steps, quiz yourself, or check where you got stuck. Your brain still leads.',
+        correct: true,
+        feedback: 'Spot on. Reinforces the ASK, CHECK, THINK code.',
+      },
+      {
+        text: 'Only on Friday evenings.',
+        correct: false,
+        feedback: 'Keep the integrity rule clear.',
+      },
+    ],
+  },
+  {
+    id: 't3',
+    studentName: 'Kabir (Class 8)',
+    question: 'Is it safe to type my home address or phone number into an AI chat?',
+    options: [
+      {
+        text: 'Yes, if it helps write a letter faster.',
+        correct: false,
+        feedback: 'Never share private contact details with public AI tools.',
+      },
+      {
+        text: 'No. Use blank tags like [Address] or [Phone] and never share passwords or personal IDs.',
