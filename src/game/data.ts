@@ -666,3 +666,30 @@ export const RESPONSIBLE_SCENARIOS = [
         correct: false,
         feedback: 'Submitting uncredited AI writing breaks academic honesty and skips learning.',
       },
+    ],
+  },
+  {
+    id: 'r3',
+    prompt: 'An AI image prompt for "hospital team" generates only male doctors.',
+    options: [
+      {
+        text: 'Notice that training data can carry stereotypes, and refine the prompt for balanced representation.',
+        correct: true,
+        feedback: 'Correct. Reviewing outputs helps spot bias from training data.',
+      },
+      {
+        text: 'Assume AI outputs are always neutral and balanced.',
+        correct: false,
+        feedback: 'AI models learn from human data and can repeat imbalances unless checked.',
+      },
+    ],
+  },
+];
+
+export const PRACTICAL_BUILDER_OPTIONS = {
+  context: [
+    'Class 8 Geography monsoon revision',
+    'No context provided',
+  ],
+  role: [
+    'Patient school science teacher',
