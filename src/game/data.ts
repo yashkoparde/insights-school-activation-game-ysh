@@ -860,3 +860,31 @@ export function createInitialProgress(): GameProgress {
     completedMissions: [],
     achievements: [],
 
+    inspectedSchools: [],
+    selectedSchoolId: null,
+    discoveryCompleted: false,
+
+    outreachDialogueStage: 0,
+    outreachRapport: 100,
+    outreachDialogueComplete: false,
+    approvalChecklist: [],
+    outreachCompleted: false,
+
+    completedModules: [],
+    curriculumCompleted: false,
+
+    trainingSteps: [],
+    mockSessionAnswered: [],
+    mockSessionScore: 0,
+    trainingCompleted: false,
+
+    activationStep: 0,
+    activationEngagement: 60,
+    activationElapsedSeconds: 0,
+    activationCompleted: false,
+
+    unlockedCities: ['belagavi'],
+    cityMissionsDone: {},
+    endingSeen: false,
+  };
+}
