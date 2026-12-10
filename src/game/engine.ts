@@ -1149,3 +1149,31 @@ export class GameCanvasEngine {
       }
     } else if (p.kind === 'table_map') {
       ctx.fillStyle = p.color || '#191C26';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = '#E60067';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+      const cx = p.x + p.w / 2;
+      const cy = p.y + p.h / 2;
+      ctx.fillStyle = '#281C28';
+      ctx.beginPath();
+      ctx.moveTo(cx - 10, cy - 22);
+      ctx.lineTo(cx + 12, cy - 16);
+      ctx.lineTo(cx + 26, cy - 6);
+      ctx.lineTo(cx + 8, cy + 12);
+      ctx.lineTo(cx, cy + 24);
+      ctx.lineTo(cx - 14, cy + 6);
+      ctx.lineTo(cx - 22, cy - 8);
+      ctx.closePath();
+      ctx.fill();
+      // Animated city beacon wave across table dots
+      const dots = [
+        [-8, 6], [-2, 14], [-10, -2], [4, 4], [8, 6], [0, -10], [6, -9],
+      ];
+      const activeIdx = Math.floor(this.elapsed * 2.5) % dots.length;
+      dots.forEach(([dx, dy], idx) => {
+        ctx.fillStyle = idx === activeIdx ? '#F5F5F7' : '#FF2D85';
+        const s = idx === activeIdx ? 6 : 4;
+        ctx.fillRect(cx + dx - s / 2, cy + dy - s / 2, s, s);
+      });
+    } else if (p.kind === 'board' || p.kind === 'screen') {
