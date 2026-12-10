@@ -1093,3 +1093,31 @@ export class GameCanvasEngine {
       ctx.fillStyle = '#1E2230';
       ctx.fillRect(w.x, w.y, w.w, 3);
     }
+  }
+
+  private drawProp(ctx: CanvasRenderingContext2D, p: WorldProp): void {
+    ctx.fillStyle = 'rgba(0,0,0,0.34)';
+    ctx.fillRect(p.x + 4, p.y + 6, p.w, p.h);
+
+    if (p.kind === 'desk' || p.kind === 'reception_desk' || p.kind === 'student_desk') {
+      ctx.fillStyle = p.color || '#222634';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#2E3345';
+      ctx.fillRect(p.x + 2, p.y + 2, p.w - 4, p.h * 0.45);
+      ctx.fillStyle = p.accentColor || '#292C37';
+      ctx.fillRect(p.x, p.y + p.h - 4, p.w, 4);
+      if (p.kind === 'desk') {
+        ctx.fillStyle = '#0F1118';
+        ctx.fillRect(p.x + p.w * 0.25, p.y + 6, 36, 18);
+        ctx.fillStyle = p.accentColor || '#E60067';
+        ctx.fillRect(p.x + p.w * 0.25 + 4, p.y + 10, 14, 2);
+      }
+      if (p.kind === 'student_desk') {
+        ctx.fillStyle = '#F5F5F7';
+        ctx.fillRect(p.x + 24, p.y + 8, 16, 11);
+        ctx.fillRect(p.x + p.w - 40, p.y + 8, 16, 11);
+      }
+    } else if (p.kind === 'terminal') {
+      ctx.fillStyle = p.color || '#191C26';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = p.accentColor || '#E60067';
