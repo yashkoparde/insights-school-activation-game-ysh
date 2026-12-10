@@ -606,3 +606,31 @@ function buildActivationWorld(progress: GameProgress): WorldDefinition {
     ],
     walls: [
       ...makeBorderWalls(w, h, 28),
+      // Wall separating courtyard/reception and classroom with wide doorway at y 360..480
+      { x: 372, y: 28, w: 20, h: 330 },
+      { x: 372, y: 480, w: 20, h: 292 },
+    ],
+    props: [
+      { id: 'rec_desk_act', kind: 'reception_desk', x: 164, y: 382, w: 106, h: 44, color: '#27212C', accentColor: '#E60067', solid: true, label: 'Reception' },
+      { id: 'act_screen', kind: 'screen', x: 600, y: 78, w: 420, h: 44, color: '#141722', accentColor: '#E60067', solid: true, label: 'Interactive Screen' },
+      { id: 'act_proj', kind: 'projector', x: 786, y: 274, w: 48, h: 40, color: '#232837', accentColor: step >= 1 ? '#35B982' : '#E7AD55', solid: true, label: 'Projector' },
+      { id: 'act_lect', kind: 'lectern', x: 520, y: 184, w: 54, h: 38, color: '#2A2F40', accentColor: '#E60067', solid: true },
+      // Classroom rows of desks
+      { id: 'cd1', kind: 'student_desk', x: 470, y: 365, w: 130, h: 46, solid: true },
+      { id: 'cd2', kind: 'student_desk', x: 745, y: 365, w: 130, h: 46, solid: true },
+      { id: 'cd3', kind: 'student_desk', x: 1015, y: 365, w: 130, h: 46, solid: true },
+      { id: 'cd4', kind: 'student_desk', x: 470, y: 500, w: 130, h: 46, solid: true },
+      { id: 'cd5', kind: 'student_desk', x: 745, y: 500, w: 130, h: 46, solid: true },
+      { id: 'cd6', kind: 'student_desk', x: 1015, y: 500, w: 130, h: 46, solid: true },
+      // Greenery outside
+      { id: 'at1', kind: 'tree', x: 64, y: 92, w: 48, h: 48, solid: true },
+      { id: 'at2', kind: 'tree', x: 266, y: 92, w: 48, h: 48, solid: true },
+      { id: 'at3', kind: 'tree', x: 64, y: 636, w: 48, h: 48, solid: true },
+      { id: 'ap1', kind: 'plant', x: 416, y: 80, w: 34, h: 34, solid: true },
+      { id: 'ap2', kind: 'plant', x: 1168, y: 80, w: 34, h: 34, solid: true },
+    ],
+    npcs: [
+      {
+        id: 'act_coord',
+        name: 'Mrs. Anita Kulkarni',
+        role: 'School Coordinator',
