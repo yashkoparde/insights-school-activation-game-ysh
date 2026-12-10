@@ -721,3 +721,31 @@ export interface TrainingQaItem {
 }
 
 export const TRAINING_QA: TrainingQaItem[] = [
+  {
+    id: 't1',
+    studentName: 'Aarav (Class 8)',
+    question: 'Can AI give wrong answers even when it sounds confident?',
+    options: [
+      {
+        text: 'No, AI checks a master textbook before every reply.',
+        correct: false,
+        feedback: 'Incorrect. Language models predict likely words and can invent wrong facts.',
+      },
+      {
+        text: 'Yes. AI predicts likely words, so it can hallucinate dates or facts. Always check against your textbook.',
+        correct: true,
+        feedback: 'Clear and accurate. Students remember that rule.',
+      },
+      {
+        text: 'Then you should never touch any computer tool.',
+        correct: false,
+        feedback: 'The goal is smart verification, not avoiding tools.',
+      },
+    ],
+  },
+  {
+    id: 't2',
+    studentName: 'Diya (Class 9)',
+    question: 'Can iNSIGHTS just do my homework for me if I am in a rush?',
+    options: [
+      {
