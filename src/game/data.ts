@@ -832,3 +832,31 @@ export const ACTIVATION_OBJECTIVES = [
   { step: 8, title: '42-45m: Closing & Feedback', detail: 'Collect closing feedback from the coordinator.' },
 ];
 
+export const CITIES: CityLocation[] = [
+  {
+    id: 'belagavi',
+    name: 'Belagavi',
+    state: 'Karnataka',
+    lat: 15.8497,
+    lon: 74.4977,
+    isRealLocation: true,
+    summary: 'iNSIGHTS School Activation launch city. Complete your first 45-minute school workshop here and submit your presentation.',
+    connections: [],
+    simulatedMissions: [],
+  },
+];
+
+export function createInitialProgress(): GameProgress {
+  return {
+    playerName: '',
+    currentWorld: 'hq',
+    playerX: 560,
+    playerY: 420,
+    xp: 0,
+    audioEnabled: true,
+    ambientEnabled: false,
+    introAccepted: false,
+    unlockedWorlds: ['hq'],
+    completedMissions: [],
+    achievements: [],
+
