@@ -1121,3 +1121,31 @@ export class GameCanvasEngine {
       ctx.fillStyle = p.color || '#191C26';
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.strokeStyle = p.accentColor || '#E60067';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x + 2, p.y + 2, p.w - 4, p.h - 4);
+      const blink = Math.floor(this.elapsed * 2.8 + p.x) % 2 === 0;
+      const barW = 10 + Math.abs(Math.sin(this.elapsed * 2.2 + p.y)) * Math.max(8, p.w - 40);
+      ctx.fillStyle = '#0D1017';
+      ctx.fillRect(p.x + 8, p.y + 7, p.w - 16, p.h - 16);
+      ctx.fillStyle = p.accentColor || '#E60067';
+      ctx.fillRect(p.x + 12, p.y + 12, Math.min(p.w - 28, barW), 3);
+      ctx.fillStyle = blink ? '#F5F5F7' : '#5E6478';
+      ctx.fillRect(p.x + 12, p.y + 19, Math.max(8, p.w - 50), 2);
+    } else if (p.kind === 'server') {
+      ctx.fillStyle = p.color || '#181B25';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = '#292C37';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+      for (let i = 0; i < 4; i++) {
+        const yOff = p.y + 12 + i * 16;
+        ctx.fillStyle = '#0B0D13';
+        ctx.fillRect(p.x + 6, yOff, p.w - 12, 9);
+        const lit = (Math.floor(this.elapsed * 4) + i + Math.floor(p.x)) % 3 !== 0;
+        ctx.fillStyle = lit ? p.accentColor || '#E60067' : '#292C37';
+        ctx.fillRect(p.x + 9, yOff + 3, 6, 3);
+        ctx.fillStyle = (Math.floor(this.elapsed * 2.5) + i) % 2 === 0 ? '#35B982' : '#E7AD55';
+        ctx.fillRect(p.x + p.w - 14, yOff + 3, 4, 3);
+      }
+    } else if (p.kind === 'table_map') {
+      ctx.fillStyle = p.color || '#191C26';
