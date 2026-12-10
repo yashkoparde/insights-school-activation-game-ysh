@@ -693,3 +693,31 @@ export const PRACTICAL_BUILDER_OPTIONS = {
   ],
   role: [
     'Patient school science teacher',
+    'No role assigned',
+  ],
+  action: [
+    'Explain how monsoon winds form and ask 3 quick quiz questions without giving answers first',
+    'Say something about weather',
+  ],
+  format: [
+    '4 numbered bullets plus a 3-question mini quiz',
+    'One long wall of text',
+  ],
+  tone: [
+    'Simple, encouraging English with zero heavy jargon',
+    'Dense technical jargon',
+  ],
+};
+
+export interface TrainingQaItem {
+  id: string;
+  studentName: string;
+  question: string;
+  options: {
+    text: string;
+    correct: boolean;
+    feedback: string;
+  }[];
+}
+
+export const TRAINING_QA: TrainingQaItem[] = [
