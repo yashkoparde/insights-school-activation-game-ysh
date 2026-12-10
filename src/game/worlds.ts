@@ -661,3 +661,31 @@ function buildActivationWorld(progress: GameProgress): WorldDefinition {
       {
         id: 'act_teacher',
         name: 'Mr. Joshi',
+        role: 'Faculty Observer',
+        x: 1106,
+        y: 220,
+        dir: 'left',
+        shirtColor: '#E7AD55',
+        hairColor: '#222126',
+        skinColor: '#D1A080',
+        interactLabel: 'Faculty Observer',
+        interactAction: 'act_step_1',
+      },
+      // Students
+      { id: 'st1', name: 'Neha', role: 'Student', x: 535, y: 425, dir: 'up', shirtColor: '#5B6C82', hairColor: '#16141A', skinColor: '#D6A584', seated: true, interactLabel: 'Student Q&A', interactAction: 'act_step_7' },
+      { id: 'st2', name: 'Arjun', role: 'Student', x: 810, y: 425, dir: 'up', shirtColor: '#825B70', hairColor: '#1E1B24', skinColor: '#C99776', seated: true, interactLabel: 'Student Q&A', interactAction: 'act_step_7' },
+      { id: 'st3', name: 'Sara', role: 'Student', x: 1080, y: 425, dir: 'up', shirtColor: '#5B8271', hairColor: '#1A161E', skinColor: '#D1A080', seated: true, interactLabel: 'Student Q&A', interactAction: 'act_step_7' },
+      { id: 'st4', name: 'Dev', role: 'Student', x: 535, y: 560, dir: 'up', shirtColor: '#7A705B', hairColor: '#241D1B', skinColor: '#BF8A69', seated: true, interactLabel: 'Student Q&A', interactAction: 'act_step_7' },
+      { id: 'st5', name: 'Isha', role: 'Student', x: 810, y: 560, dir: 'up', shirtColor: '#5B6C82', hairColor: '#16141A', skinColor: '#D6A584', seated: true, interactLabel: 'Student Q&A', interactAction: 'act_step_7' },
+      { id: 'st6', name: 'Riya', role: 'Student', x: 1080, y: 560, dir: 'up', shirtColor: '#825B70', hairColor: '#1E1B24', skinColor: '#CC9A79', seated: true, interactLabel: 'Student Q&A', interactAction: 'act_step_7' },
+    ],
+    interactables: [
+      { id: 'int_act_0', label: 'School Reception', sublabel: step === 0 ? 'Step 1 · Arrive & Greet' : step === 8 ? 'Step 9 · Closing Feedback' : 'Coordinator Desk', x: 217, y: 446, radius: 80, action: step === 8 ? 'act_step_8' : 'act_step_0', highlight: step === 0 || step === 8 },
+      { id: 'int_act_1', label: 'Projector Cart', sublabel: step === 1 ? 'Step 2 · Prepare Classroom' : 'AV Checked', x: 810, y: 318, radius: 74, action: 'act_step_1', highlight: step === 1 },
+      { id: 'int_act_2', label: 'Presenter Lectern', sublabel: step === 2 ? 'Step 3 · Introduce Session' : 'Session Intro', x: 547, y: 230, radius: 78, action: 'act_step_2', highlight: step === 2 },
+      { id: 'int_act_screen', label: 'Interactive Screen', sublabel: step >= 3 && step <= 6 ? `Step ${step + 1} · Run Activity` : 'Classroom Board', x: 810, y: 152, radius: 112, action: step >= 3 && step <= 6 ? `act_step_${step}` : 'act_screen_info', highlight: step >= 3 && step <= 6 },
+      { id: 'int_act_students', label: 'Student Seating', sublabel: step === 7 ? 'Step 8 · Answer Student Questions' : 'Classroom Audience', x: 810, y: 455, radius: 98, action: 'act_step_7', highlight: step === 7 },
+      { id: 'int_act_exit', label: 'Return to HQ', sublabel: 'Go back to Headquarters', x: 196, y: 726, radius: 64, action: 'go_hq', highlight: progress.activationCompleted },
+    ],
+  };
+}
