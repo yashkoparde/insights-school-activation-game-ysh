@@ -777,3 +777,31 @@ export const TRAINING_QA: TrainingQaItem[] = [
       },
       {
         text: 'No. Use blank tags like [Address] or [Phone] and never share passwords or personal IDs.',
+        correct: true,
+        feedback: 'Simple privacy rule every student can apply.',
+      },
+      {
+        text: 'Only if you ask the chatbot to forget it afterward.',
+        correct: false,
+        feedback: 'Chats can still be logged before you close the tab.',
+      },
+    ],
+  },
+  {
+    id: 't4',
+    studentName: 'Meera (Class 10)',
+    question: 'What is the easiest way to write a better study prompt?',
+    options: [
+      {
+        text: 'Type one single word like "Electricity" and hit enter.',
+        correct: false,
+        feedback: 'One-word prompts produce long, unfocused replies.',
+      },
+      {
+        text: 'Use CRAFT: give your Context, Role, Action, Format, and Tone.',
+        correct: true,
+        feedback: 'Clean reminder of the CRAFT formula.',
+      },
+      {
+        text: 'Type everything in ALL CAPS with exclamation marks.',
+        correct: false,
