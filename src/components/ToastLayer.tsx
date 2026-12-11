@@ -18,3 +18,24 @@ export const ToastLayer: React.FC<{ toasts: ToastItem[] }> = ({ toasts }) => {
         const titleColor =
           t.tone === 'success'
             ? 'text-[#35B982]'
+            : t.tone === 'warning'
+              ? 'text-[#E7AD55]'
+              : t.tone === 'accent'
+                ? 'text-[#FF2D85]'
+                : 'text-[#F5F5F7]';
+
+        return (
+          <div
+            key={t.id}
+            className={`animate-toast-in min-w-[230px] max-w-[300px] border bg-[#12141C] px-4 py-3 ${border}`}
+          >
+            <p className={`font-mono-game text-xs font-semibold uppercase tracking-wide ${titleColor}`}>
+              {t.title}
+            </p>
+            {t.detail && <p className="mt-0.5 text-xs text-[#E4E4E7]">{t.detail}</p>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
