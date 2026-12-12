@@ -43,3 +43,25 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                   onContinue();
                 }}
                 className="bg-[#E60067] px-7 py-3 font-mono-game text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] hover:bg-[#FF2D85] transition-colors"
+              >
+                Continue Quest
+              </button>
+              <button
+                onClick={() => {
+                  gameAudio.unlock();
+                  gameAudio.playSelect();
+                  onNewGame();
+                }}
+                className="border border-[#292C37] bg-[#191C26] px-6 py-3 font-mono-game text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] hover:border-[#E60067] transition-colors"
+              >
+                New Game
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => {
+                gameAudio.unlock();
+                gameAudio.playMissionAccept();
+                onNewGame();
+              }}
+              className="bg-[#E60067] px-8 py-3.5 font-mono-game text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] hover:bg-[#FF2D85] transition-colors"
