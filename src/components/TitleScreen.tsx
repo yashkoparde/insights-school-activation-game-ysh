@@ -88,3 +88,25 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 onClick={() => setConfirmReset(false)}
                 className="border border-[#292C37] px-3 py-1 font-mono-game text-xs"
               >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  setConfirmReset(false);
+                  onResetSave();
+                }}
+                className="bg-[#E7AD55] px-3 py-1 font-mono-game text-xs font-semibold text-[#090A0F]"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        )}
+
+        <p className="mt-8 border-t border-[#292C37] pt-4 font-mono-game text-[11px] text-[#7A8094]">
+          Controls: WASD / Arrow Keys · E to interact · ESC menu
+        </p>
+      </div>
+    </div>
+  );
+};
