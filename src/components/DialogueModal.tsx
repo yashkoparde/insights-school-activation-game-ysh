@@ -77,3 +77,29 @@ export const IntroDialogueModal: React.FC<IntroDialogueProps> = ({
               gameAudio.playMissionAccept();
               onConfirm();
             }}
+            className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase tracking-wide text-[#F5F5F7] hover:bg-[#FF2D85] transition-colors whitespace-nowrap shrink-0"
+          >
+            {actionLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface OutreachDialogueModalProps {
+  stage: number;
+  rapport: number;
+  alreadyDone: boolean;
+  onAdvance: (nextStage: number, rapportDelta: number, completed: boolean) => void;
+  onClose: () => void;
+}
+
+const QUESTION_VOICES: VoiceId[] = [
+  'kulkarni_q1',
+  'kulkarni_q2',
+  'kulkarni_q3',
+  'kulkarni_q4',
+  'kulkarni_q5',
+];
+
