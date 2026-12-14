@@ -181,3 +181,29 @@ export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
           <div>
             <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
               Mrs. Anita Kulkarni
+            </h2>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">
+              School Coordinator (Fictional) · Question {Math.min(safeStage + 1, OUTREACH_DIALOGUE.length)} of {OUTREACH_DIALOGUE.length}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => gameAudio.playVoice(activeVoiceId)}
+              className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
+              title="Replay voiceover"
+            >
+              <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+              Voice
+            </button>
+            <span className="font-mono-game text-xs text-[#E7AD55]">
+              Rapport: {Math.max(20, Math.min(100, rapport))}%
+            </span>
+            <button
+              onClick={onClose}
+              className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7] whitespace-nowrap shrink-0"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+
