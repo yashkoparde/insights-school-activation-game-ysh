@@ -76,3 +76,28 @@ export const FieldGuideModal: React.FC<{
           {/* Topic list */}
           <div className="overflow-y-auto border-b border-[#292C37] bg-[#0E1017] p-2 md:border-b-0 md:border-r game-scroll">
             {GUIDE_TABS.map((t) => {
+              const active = t.id === selectedId;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => {
+                    gameAudio.playSelect();
+                    setSelectedId(t.id);
+                  }}
+                  className={`mb-1 flex w-full items-start gap-2.5 border p-3 text-left transition-colors ${
+                    active
+                      ? 'border-[#E60067] bg-[#1D141C] text-[#F5F5F7]'
+                      : 'border-transparent text-[#A1A1AA] hover:bg-[#161923] hover:text-[#F5F5F7]'
+                  }`}
+                >
+                  <span className="font-mono-game text-xs text-[#FF2D85]">{t.number}</span>
+                  <span className="text-xs font-medium leading-snug">{t.title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Reading panel */}
+          <div className="overflow-y-auto p-6 sm:p-8 game-scroll">
+            {selectedId === 'insights' && (
+              <div className="space-y-6">
