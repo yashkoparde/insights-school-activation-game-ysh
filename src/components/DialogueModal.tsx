@@ -24,3 +24,29 @@ export const IntroDialogueModal: React.FC<IntroDialogueProps> = ({
 }) => {
   useEffect(() => {
     if (voiceId) {
+      gameAudio.playVoice(voiceId);
+    }
+    return () => {
+      gameAudio.stopVoice();
+    };
+  }, [voiceId]);
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-[#090A0F]/75 p-4 sm:items-center sm:p-6">
+      <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8">
+        <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">{speaker}</h2>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">{role}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            {voiceId && (
+              <button
+                onClick={() => gameAudio.playVoice(voiceId)}
+                className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
+                title="Replay voiceover"
+              >
+                <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+                Voice
+              </button>
+            )}
