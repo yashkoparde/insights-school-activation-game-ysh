@@ -207,3 +207,30 @@ export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
           </div>
         </div>
 
+        {alreadyDone ? (
+          <div className="space-y-4">
+            <p className="text-[15px] leading-relaxed text-[#E4E4E7]">
+              "We agree on the learning goals, timetable, and offline setup. Walk over to the Approval Desk and complete every item on the checklist."
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={onClose}
+                className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase tracking-wide text-[#F5F5F7] hover:bg-[#FF2D85]"
+              >
+                Go to Approval Desk
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            <div className="border border-[#292C37] bg-[#191C26] p-4">
+              <p className="font-mono-game mb-1 text-[11px] uppercase tracking-wide text-[#A1A1AA]">
+                Coordinator asks
+              </p>
+              <p className="text-base text-[#F5F5F7]">"{currentQ.prompt}"</p>
+            </div>
+
+            {replyText && (
+              <div
+                className={`border p-4 ${
+                  lastCorrect
