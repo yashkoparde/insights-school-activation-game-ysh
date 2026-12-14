@@ -103,3 +103,29 @@ const QUESTION_VOICES: VoiceId[] = [
   'kulkarni_q5',
 ];
 
+const REPLY_OK_VOICES: VoiceId[] = [
+  'kulkarni_q1_ok',
+  'kulkarni_q2_ok',
+  'kulkarni_q3_ok',
+  'kulkarni_q4_ok',
+  'kulkarni_q5_ok',
+];
+
+const REPLY_WARN_VOICES: VoiceId[] = [
+  'kulkarni_q1_warn',
+  'kulkarni_q2_warn',
+  'kulkarni_q3_warn',
+  'kulkarni_q4_warn',
+  'kulkarni_q5_warn',
+];
+
+export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
+  stage,
+  rapport,
+  alreadyDone,
+  onAdvance,
+  onClose,
+}) => {
+  const [replyText, setReplyText] = useState<string | null>(null);
+  const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
+
