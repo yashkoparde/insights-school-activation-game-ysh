@@ -260,3 +260,29 @@ export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
                 )}
               </div>
             )}
+
+            {!lastCorrect && (
+              <div className="space-y-2.5">
+                <p className="font-mono-game text-[11px] uppercase tracking-wide text-[#A1A1AA]">
+                  Choose your response
+                </p>
+                {currentQ.options.map((opt, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleChoose(opt)}
+                    className="w-full border border-[#292C37] bg-[#191C26] p-3.5 text-left text-[14px] leading-snug text-[#F5F5F7] hover:border-[#E60067] hover:bg-[#1F1620] transition-colors"
+                  >
+                    <span className="font-mono-game mr-2 text-xs text-[#FF2D85]">
+                      {String.fromCharCode(65 + idx)}.
+                    </span>
+                    {opt.text}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
