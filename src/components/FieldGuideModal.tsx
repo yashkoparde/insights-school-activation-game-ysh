@@ -50,3 +50,29 @@ export const FieldGuideModal: React.FC<{
               <p className="font-mono-game text-xs text-[#A1A1AA]">
                 Platform intro, CRAFT prompting, session timetables, and classroom rules
               </p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="border border-[#292C37] px-3.5 py-2 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+          >
+            Close
+          </button>
+        </div>
+
+        {/* Compact progress strip */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-[#292C37] bg-[#0B0D14] px-5 py-2.5 font-mono-game text-[11px]">
+          {completedStats.map((s) => (
+            <span key={s.label} className="text-[#A1A1AA]">
+              {s.label}:{' '}
+              <span className={s.done === true || s.done === 'Done' ? 'text-[#35B982]' : 'text-[#F5F5F7]'}>
+                {s.done === true ? 'Done' : s.done === false ? 'Pending' : s.done}
+              </span>
+            </span>
+          ))}
+        </div>
+
+        <div className="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-[240px_1fr]">
+          {/* Topic list */}
+          <div className="overflow-y-auto border-b border-[#292C37] bg-[#0E1017] p-2 md:border-b-0 md:border-r game-scroll">
+            {GUIDE_TABS.map((t) => {
