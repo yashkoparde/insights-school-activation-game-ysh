@@ -50,3 +50,30 @@ export const IntroDialogueModal: React.FC<IntroDialogueProps> = ({
                 Voice
               </button>
             )}
+            {onClose && (
+              <button
+                onClick={() => {
+                  gameAudio.playSelect();
+                  onClose();
+                }}
+                className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7] whitespace-nowrap shrink-0"
+              >
+                Close
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="space-y-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+          {lines.map((line, i) => (
+            <p key={i}>{line}</p>
+          ))}
+        </div>
+
+        <div className="mt-7 flex items-center justify-end gap-3">
+          <button
+            onClick={() => {
+              gameAudio.stopVoice();
+              gameAudio.playMissionAccept();
+              onConfirm();
+            }}
