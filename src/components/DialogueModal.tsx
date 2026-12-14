@@ -234,3 +234,29 @@ export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
               <div
                 className={`border p-4 ${
                   lastCorrect
+                    ? 'border-[#35B982] bg-[#121F1B]'
+                    : 'border-[#E7AD55] bg-[#1F1A12]'
+                }`}
+              >
+                <p
+                  className={`font-mono-game mb-1 text-[11px] uppercase tracking-wide ${
+                    lastCorrect ? 'text-[#35B982]' : 'text-[#E7AD55]'
+                  }`}
+                >
+                  {lastCorrect ? 'Coordinator agrees' : 'Try a clearer answer'}
+                </p>
+                <p className="text-[15px] text-[#F5F5F7]">"{replyText}"</p>
+                {lastCorrect && (
+                  <div className="mt-4 flex justify-end">
+                    <button
+                      onClick={handleContinue}
+                      className="bg-[#35B982] px-4 py-2 font-mono-game text-xs font-semibold uppercase tracking-wide text-[#090A0F] hover:bg-[#46CC95]"
+                    >
+                      {safeStage + 1 >= OUTREACH_DIALOGUE.length
+                        ? 'Proceed to Approval Checklist'
+                        : 'Next Question'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
