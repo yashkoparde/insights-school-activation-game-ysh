@@ -155,3 +155,29 @@ export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
     setLastCorrect(opt.correct);
     if (opt.correct) {
       gameAudio.playCorrect();
+      gameAudio.playVoice(REPLY_OK_VOICES[safeStage]);
+    } else {
+      gameAudio.playWrong();
+      gameAudio.playVoice(REPLY_WARN_VOICES[safeStage]);
+      onAdvance(safeStage, -10, false);
+    }
+  };
+
+  const handleContinue = () => {
+    gameAudio.stopVoice();
+    setReplyText(null);
+    setLastCorrect(null);
+    if (safeStage + 1 >= OUTREACH_DIALOGUE.length) {
+      onAdvance(OUTREACH_DIALOGUE.length, 5, true);
+    } else {
+      onAdvance(safeStage + 1, 5, false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/80 p-4">
+      <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8 max-h-[90vh] overflow-y-auto game-scroll">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+              Mrs. Anita Kulkarni
