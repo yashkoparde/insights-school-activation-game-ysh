@@ -129,3 +129,29 @@ export const OutreachDialogueModal: React.FC<OutreachDialogueModalProps> = ({
   const [replyText, setReplyText] = useState<string | null>(null);
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
 
+  const safeStage = Math.min(stage, OUTREACH_DIALOGUE.length - 1);
+  const currentQ = OUTREACH_DIALOGUE[safeStage];
+  const activeVoiceId: VoiceId = alreadyDone
+    ? 'kulkarni_done'
+    : lastCorrect === true
+      ? REPLY_OK_VOICES[safeStage]
+      : lastCorrect === false
+        ? REPLY_WARN_VOICES[safeStage]
+        : QUESTION_VOICES[safeStage];
+
+  useEffect(() => {
+    if (alreadyDone) {
+      gameAudio.playVoice('kulkarni_done');
+    } else {
+      gameAudio.playVoice(QUESTION_VOICES[safeStage]);
+    }
+    return () => {
+      gameAudio.stopVoice();
+    };
+  }, [alreadyDone, safeStage]);
+
+  const handleChoose = (opt: { text: string; correct: boolean; reply: string }) => {
+    setReplyText(opt.reply);
+    setLastCorrect(opt.correct);
+    if (opt.correct) {
+      gameAudio.playCorrect();
