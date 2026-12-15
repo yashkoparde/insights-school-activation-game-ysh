@@ -100,3 +100,29 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
   const remainingSeconds = Math.max(0, 45 * 60 - elapsedSeconds);
   const elapsedMinutes = elapsedSeconds / 60;
   const activeSegment =
+    PACING_SEGMENTS.find((s) => elapsedMinutes >= s.startMin && elapsedMinutes < s.endMin) ||
+    PACING_SEGMENTS[PACING_SEGMENTS.length - 1];
+
+  const team = getRecommendedTeam(state.studentCount);
+  const conversionPct =
+    state.attendedCount > 0 ? Math.min(100, Math.round((state.signupsCount / state.attendedCount) * 100)) : 0;
+
+  const toggleTimer = () => {
+    gameAudio.playSelect();
+    const now = Date.now();
+    setNowMs(now);
+    setState((prev) => {
+      if (prev.timerRunning) {
+        const extra = prev.startedAtMs ? Math.max(0, Math.floor((now - prev.startedAtMs) / 1000)) : 0;
+        return {
+          ...prev,
+          timerRunning: false,
+          accumulatedSeconds: prev.accumulatedSeconds + extra,
+          startedAtMs: null,
+        };
+      }
+      return { ...prev, timerRunning: true, startedAtMs: now };
+    });
+  };
+
+  const resetTimer = () => {
