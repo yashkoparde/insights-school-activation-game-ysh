@@ -256,3 +256,29 @@ export const FieldGuideModal: React.FC<{
                       <div key={f.name} className="border border-[#292C37] bg-[#161923] p-3">
                         <div className="flex items-center justify-between font-mono-game text-[11px]">
                           <span className="text-[#F5F5F7] font-semibold">{f.name}</span>
+                          <span className="text-[#35B982]">{f.duration}</span>
+                        </div>
+                        <p className="mt-1 text-xs text-[#A1A1AA]">{f.use}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {selectedId === 'sprint' && (
+              <div className="space-y-5">
+                <div>
+                  <p className="font-mono-game text-xs text-[#FF2D85]">Reference 05</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    7-Day Explorer Study Sprint
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+                    Students build a daily habit during evening study hours (4:30 to 8:30 PM) with one 10-minute iNSIGHTS task per day.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {STUDY_SPRINT_DAYS.map((item) => (
+                    <div
+                      key={item.day}
