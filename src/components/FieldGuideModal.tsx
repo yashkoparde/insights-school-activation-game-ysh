@@ -153,3 +153,29 @@ export const FieldGuideModal: React.FC<{
 
                 <div className="space-y-2.5 border-t border-[#292C37] pt-5">
                   <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                    The 3-Word Student Code
+                  </p>
+                  <div className="flex items-start gap-2.5 text-sm text-[#F5F5F7]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#35B982]" />
+                    <span><strong>ASK:</strong> Give your class, topic, and what you want instead of typing one word.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-sm text-[#F5F5F7]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#35B982]" />
+                    <span><strong>CHECK:</strong> Compare dates, formulas, and facts against your NCERT textbook.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-sm text-[#F5F5F7]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#35B982]" />
+                    <span><strong>THINK:</strong> Try solving the problem first. Use AI for hints and quizzes, not copying.</span>
+                  </div>
+                </div>
+
+                <div className="border border-[#292C37] bg-[#191C26] p-4">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#E7AD55]">
+                    Classroom Example: The Mango Test
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#E4E4E7]">
+                    You learned to recognize a ripe mango by seeing dozens of mangoes, not by memorizing a rulebook. AI learns from examples the same way, except it needs millions of digital files.
+                  </p>
+                </div>
+              </div>
+            )}
