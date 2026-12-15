@@ -179,3 +179,29 @@ export const FieldGuideModal: React.FC<{
                 </div>
               </div>
             )}
+
+            {selectedId === 'craft' && (
+              <div className="space-y-5">
+                <div>
+                  <p className="font-mono-game text-xs text-[#FF2D85]">Reference 03</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    CRAFT Prompting
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+                    Lazy one-word prompts give generic answers. Use CRAFT so the reply fits your exact grade and study goal.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {CRAFT_STEPS.map((c) => (
+                    <div key={c.key} className="flex items-baseline gap-3 border border-[#292C37] bg-[#191C26] p-3">
+                      <span className="font-display text-xl font-bold text-[#FF2D85] w-6">{c.key}</span>
+                      <div>
+                        <p className="text-sm font-semibold text-[#F5F5F7]">{c.word}</p>
+                        <p className="text-xs text-[#A1A1AA]">{c.def}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
