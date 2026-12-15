@@ -74,3 +74,29 @@ function formatClock(totalSeconds: number): string {
   const secs = clamped % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
+
+export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const [state, setState] = useState<LiveChecklistState>(loadChecklistState);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [state]);
+
+  useEffect(() => {
+    if (!state.timerRunning) return;
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [state.timerRunning]);
+
+  const elapsedSeconds =
+    state.accumulatedSeconds +
+    (state.timerRunning && state.startedAtMs ? Math.max(0, Math.floor((nowMs - state.startedAtMs) / 1000)) : 0);
+  const remainingSeconds = Math.max(0, 45 * 60 - elapsedSeconds);
+  const elapsedMinutes = elapsedSeconds / 60;
+  const activeSegment =
