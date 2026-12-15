@@ -101,3 +101,29 @@ export const FieldGuideModal: React.FC<{
           <div className="overflow-y-auto p-6 sm:p-8 game-scroll">
             {selectedId === 'insights' && (
               <div className="space-y-6">
+                <div>
+                  <p className="font-mono-game text-xs text-[#FF2D85]">Reference 01</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    Meet iNSIGHTS
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+                    {INSIGHTS_OVERVIEW.tagline} {INSIGHTS_OVERVIEW.summary}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {INSIGHTS_OVERVIEW.tracks.map((tr) => (
+                    <div key={tr.name} className="border border-[#292C37] bg-[#191C26] p-4">
+                      <p className="font-mono-game text-[11px] text-[#FF2D85]">{tr.name}</p>
+                      <p className="mt-1 font-display text-base font-semibold text-[#F5F5F7]">
+                        {tr.title}
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">{tr.focus}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-2.5 border-t border-[#292C37] pt-5">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                    Core iNSIGHTS Tools
+                  </p>
