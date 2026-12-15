@@ -126,3 +126,28 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
   };
 
   const resetTimer = () => {
+    gameAudio.playSelect();
+    setState((prev) => ({
+      ...prev,
+      timerRunning: false,
+      accumulatedSeconds: 0,
+      startedAtMs: null,
+    }));
+  };
+
+  const toggleCheck = (id: string) => {
+    setState((prev) => {
+      const exists = prev.checkedIds.includes(id);
+      if (exists) {
+        gameAudio.playSelect();
+      } else {
+        gameAudio.playCorrect();
+      }
+      return {
+        ...prev,
+        checkedIds: exists ? prev.checkedIds.filter((x) => x !== id) : [...prev.checkedIds, id],
+      };
+    });
+  };
+
+  const copySummary = async () => {
