@@ -205,3 +205,29 @@ export const FieldGuideModal: React.FC<{
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="border border-[#E7AD55]/60 bg-[#1F1A12] p-3.5">
+                    <p className="font-mono-game text-[11px] text-[#E7AD55]">Lazy Prompt</p>
+                    <p className="mt-1 text-xs text-[#F5F5F7]">"Photosynthesis."</p>
+                  </div>
+                  <div className="border border-[#35B982]/60 bg-[#131C19] p-3.5">
+                    <p className="font-mono-game text-[11px] text-[#35B982]">CRAFT Prompt</p>
+                    <p className="mt-1 text-xs text-[#F5F5F7]">
+                      "I am in Class 8. Act as a patient science teacher. Explain photosynthesis in 4 steps using a kitchen analogy, then ask 1 quiz question. Keep it simple."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {selectedId === 'timetable' && (
+              <div className="space-y-6">
+                <div>
+                  <p className="font-mono-game text-xs text-[#FF2D85]">Reference 04</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    School Activation Timetable
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+                    Follow the standard 45-minute run-of-show for a single school period, or pick another slot length when needed.
+                  </p>
+                </div>
+
