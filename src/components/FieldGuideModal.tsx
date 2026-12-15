@@ -282,3 +282,29 @@ export const FieldGuideModal: React.FC<{
                   {STUDY_SPRINT_DAYS.map((item) => (
                     <div
                       key={item.day}
+                      className="flex items-start gap-3 border border-[#292C37] bg-[#191C26] p-3"
+                    >
+                      <span className="font-mono-game text-xs font-semibold text-[#FF2D85] w-14 shrink-0">
+                        {item.day}
+                      </span>
+                      <span className="text-xs leading-relaxed text-[#F5F5F7]">{item.task}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {selectedId === 'safety' && (
+              <div className="space-y-5">
+                <div>
+                  <p className="font-mono-game text-xs text-[#FF2D85]">Reference 06</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    Safety, Privacy & Backup Plan
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+                    Every school activation runs under teacher supervision, protects student privacy, and works even without Wi-Fi or individual smartphones.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5 border-t border-[#292C37] pt-5">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
