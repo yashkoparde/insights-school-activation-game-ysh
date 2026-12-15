@@ -231,3 +231,28 @@ export const FieldGuideModal: React.FC<{
                   </p>
                 </div>
 
+                <div className="space-y-2">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                    Standard 45-Minute Run-of-Show
+                  </p>
+                  {ACTIVATION_TIMETABLE.map((slot) => (
+                    <div
+                      key={slot.time}
+                      className="grid grid-cols-1 gap-1 border border-[#292C37] bg-[#191C26] p-3 sm:grid-cols-[95px_150px_1fr] sm:items-center sm:gap-3"
+                    >
+                      <span className="font-mono-game text-xs text-[#FF2D85]">{slot.time}</span>
+                      <span className="text-xs font-semibold text-[#F5F5F7]">{slot.phase}</span>
+                      <span className="text-xs text-[#A1A1AA]">{slot.detail}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-2 border-t border-[#292C37] pt-5">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                    Flexible School Period Formats
+                  </p>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {SCHOOL_FORMATS.map((f) => (
+                      <div key={f.name} className="border border-[#292C37] bg-[#161923] p-3">
+                        <div className="flex items-center justify-between font-mono-game text-[11px]">
+                          <span className="text-[#F5F5F7] font-semibold">{f.name}</span>
