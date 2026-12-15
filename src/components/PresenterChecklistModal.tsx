@@ -151,3 +151,28 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
   };
 
   const copySummary = async () => {
+    const report = [
+      `iNSIGHTS 45-Min Activation Live Report`,
+      `School: ${state.schoolName || 'N/A'}`,
+      `Venue/Coordinator: ${state.coordinatorRoom || 'N/A'}`,
+      `Target Cohort: ${state.studentCount} students (Recommended team: ${team.size})`,
+      `Network Mode: ${state.networkMode.toUpperCase()}`,
+      `Workshop Timer: ${formatClock(elapsedSeconds)} / 45:00 (${activeSegment.label})`,
+      `Checklist: ${state.checkedIds.length}/${PRESENTER_CHECK_ITEMS.length} verified`,
+      `Attendance: ${state.attendedCount} | Questions: ${state.questionsCount} | Signups: ${state.signupsCount} (${conversionPct}%)`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(report);
+      gameAudio.playCorrect();
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#090A0F]/85 p-3 sm:p-6">
+      <div className="animate-panel-in flex h-[88vh] w-full max-w-4xl flex-col border border-[#292C37] bg-[#12141C] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#292C37] px-5 py-4">
