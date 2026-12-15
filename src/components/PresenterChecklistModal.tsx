@@ -176,3 +176,29 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#090A0F]/85 p-3 sm:p-6">
       <div className="animate-panel-in flex h-[88vh] w-full max-w-4xl flex-col border border-[#292C37] bg-[#12141C] overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#292C37] px-5 py-4">
+          <div className="flex items-center gap-2.5">
+            <ClipboardCheck className="h-5 w-5 text-[#FF2D85]" />
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+                Live Presenter Checklist
+              </h2>
+              <p className="font-mono-game text-xs text-[#A1A1AA]">
+                Real-time 45-minute pacing, setup checks, team sizing, and attendance tracker
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={copySummary}
+              className="flex items-center gap-1.5 border border-[#35B982] bg-[#131C19] px-3 py-2 font-mono-game text-xs text-[#35B982] hover:bg-[#192822]"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              {copied ? 'Copied Report' : 'Copy Report'}
+            </button>
+            <button
+              onClick={onClose}
+              className="border border-[#292C37] px-3.5 py-2 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+            >
+              Close
+            </button>
+          </div>
