@@ -127,3 +127,29 @@ export const FieldGuideModal: React.FC<{
                   <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                     Core iNSIGHTS Tools
                   </p>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {INSIGHTS_OVERVIEW.tools.map((tool) => (
+                      <div key={tool.name} className="border border-[#292C37] bg-[#161923] p-3">
+                        <p className="text-sm font-semibold text-[#F5F5F7]">{tool.name}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{tool.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {selectedId === 'basics' && (
+              <div className="space-y-5">
+                <div>
+                  <p className="font-mono-game text-xs text-[#FF2D85]">Reference 02</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    AI Basics & The 3-Word Code
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#E4E4E7]">
+                    Normal software follows fixed rules, like a calculator. AI learns patterns from millions of examples to make smart predictions across text, sound, and images.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5 border-t border-[#292C37] pt-5">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
