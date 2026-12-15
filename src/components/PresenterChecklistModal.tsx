@@ -202,3 +202,29 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
               Close
             </button>
           </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 game-scroll">
+          {/* Row 1: Real-Time 45-Min Pacing Clock */}
+          <div className="border border-[#E60067]/70 bg-[#19141D] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#FF2D85]">
+                  Live 45-Minute Workshop Pacing
+                </p>
+                <div className="mt-1 flex items-baseline gap-4 font-mono-game">
+                  <span className="text-3xl font-bold text-[#F5F5F7]">{formatClock(elapsedSeconds)}</span>
+                  <span className="text-xs text-[#A1A1AA]">
+                    Remaining: <strong className="text-[#35B982]">{formatClock(remainingSeconds)}</strong>
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-[#E4E4E7]">
+                  Current slot: <strong className="text-[#FF2D85]">{activeSegment.label}</strong>
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={toggleTimer}
+                  className="flex items-center gap-1.5 bg-[#E60067] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7] hover:bg-[#FF2D85]"
+                >
+                  {state.timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
