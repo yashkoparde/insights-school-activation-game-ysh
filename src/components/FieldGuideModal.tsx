@@ -308,3 +308,29 @@ export const FieldGuideModal: React.FC<{
 
                 <div className="space-y-2.5 border-t border-[#292C37] pt-5">
                   <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                    Field Essentials
+                  </p>
+                  {FIELD_ESSENTIALS.map((rule, i) => (
+                    <div key={i} className="flex items-start gap-2.5 text-sm text-[#F5F5F7]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#35B982]" />
+                      <span>{rule}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="border border-[#292C37] bg-[#191C26] p-4">
+                  <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#E7AD55]">
+                    Privacy Rule
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#E4E4E7]">
+                    Never type full names, home addresses, phone numbers, or passwords into public AI chats. Use blank placeholders like [Student Name] instead.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
