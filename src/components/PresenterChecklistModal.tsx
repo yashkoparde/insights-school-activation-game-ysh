@@ -49,3 +49,28 @@ const PACING_SEGMENTS = [
   { startMin: 28, endMin: 37, label: '28-37m · Hallucination Detective Check' },
   { startMin: 37, endMin: 42, label: '37-42m · Student Q&A & 7-Day Sprint Launch' },
   { startMin: 42, endMin: 45, label: '42-45m · Closing Badges & Feedback Forms' },
+];
+
+function getRecommendedTeam(count: number): { size: number; split: string } {
+  if (count <= 35) return { size: 3, split: '1 Lead/Presenter, 1 Tech Demo, 1 Engagement' };
+  if (count <= 75) return { size: 5, split: '1 Lead, 1 Presenter, 1 Tech Demo, 2 Facilitators' };
+  if (count <= 120) return { size: 8, split: '1 Lead, 1 Presenter, 1 Tech, 3 Facilitators, 1 Floater, 1 Media' };
+  return { size: 12, split: '1 Lead, 1 Liaison, 2 Presenters, 1 Tech, 4 Facilitators, 2 Floaters, 1 Media' };
+}
+
+function loadChecklistState(): LiveChecklistState {
+  try {
+    const raw = window.localStorage.getItem(CHECKLIST_STORAGE_KEY);
+    if (!raw) return DEFAULT_STATE;
+    return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<LiveChecklistState>) };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
+function formatClock(totalSeconds: number): string {
+  const clamped = Math.max(0, totalSeconds);
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
