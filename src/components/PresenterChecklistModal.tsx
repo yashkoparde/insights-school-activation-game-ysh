@@ -380,3 +380,29 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
                       ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]'
                       : 'border-[#292C37] bg-[#191C26] text-[#E4E4E7] hover:border-[#E60067]'
                   }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono-game text-[11px] text-[#FF2D85] w-11 shrink-0">
+                      {item.phase}
+                    </span>
+                    <span className="text-xs sm:text-sm">{item.label}</span>
+                  </div>
+                  <span className={`font-mono-game text-xs shrink-0 flex items-center gap-1 ${checked ? 'text-[#35B982]' : 'text-[#A1A1AA]'}`}>
+                    {checked ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        Done
+                      </>
+                    ) : (
+                      'Pending'
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
