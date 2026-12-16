@@ -195,3 +195,31 @@ const IntroMatchGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     if (!selectedApp) {
       setFeedback('First pick a numbered tool on the left.');
       return;
+    }
+    if (selectedApp === id) {
+      gameAudio.playCorrect();
+      const next = [...matched, id];
+      setMatched(next);
+      setSelectedApp(null);
+      setFeedback(
+        next.length === INTRO_MATCH_PAIRS.length
+          ? 'All 4 pairs matched. Great job!'
+          : `Matched! (${next.length}/4 done). Pick the next tool on the left.`
+      );
+    } else {
+      gameAudio.playWrong();
+      setFeedback('Not that one. Read the tool name and try another description on the right.');
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border border-[#292C37] bg-[#161923] px-3.5 py-2.5">
+        <p className="text-xs text-[#E4E4E7]">
+          {selectedLabel ? (
+            <>
+              Selected: <strong className="text-[#FF2D85]">{selectedLabel}</strong>. Now click its match on the right.
+            </>
+          ) : (
+            feedback
+          )}
