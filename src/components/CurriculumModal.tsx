@@ -280,3 +280,31 @@ const IntroMatchGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                 key={p.id}
                 disabled={isMatched}
                 onClick={() => handleDesc(p.id)}
+                className={`flex w-full items-start justify-between gap-2 border p-3 text-left text-xs leading-relaxed transition-colors ${
+                  isMatched
+                    ? 'border-[#35B982] bg-[#131C19] text-[#35B982]'
+                    : selectedApp
+                      ? 'border-[#E60067]/55 bg-[#191C26] text-[#F5F5F7] hover:border-[#FF2D85]'
+                      : 'border-[#292C37] bg-[#191C26] text-[#D4D4D8] hover:border-[#E60067]'
+                }`}
+              >
+                <span>
+                  <span className="font-mono-game mr-2 text-xs text-[#E7AD55]">{p.letter}.</span>
+                  {p.description}
+                </span>
+                {isMatched && (
+                  <span className="font-mono-game text-xs text-[#35B982] shrink-0">
+                    = {matchNum}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {matched.length === INTRO_MATCH_PAIRS.length && (
+        <div className="flex justify-end">
+          <button
+            onClick={onDone}
+            className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
