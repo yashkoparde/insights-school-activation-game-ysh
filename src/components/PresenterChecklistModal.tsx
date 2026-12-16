@@ -304,3 +304,29 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
                       {m}
                     </button>
                   ))}
+                </div>
+              </div>
+              <p className="mt-1.5 text-xs text-[#E4E4E7]">
+                {state.networkMode === 'wifi'
+                  ? 'Live Deep Search and Document Intelligence ready. Keep offline slides cached.'
+                  : state.networkMode === 'hotspot'
+                    ? 'Run demo on dual 5G hotspot; collect student prompts on team tables or slips.'
+                    : 'Use offline deck, pre-recorded screen captures, and printed Hallucination cards.'}
+              </p>
+            </div>
+          </div>
+
+          {/* Row 3: Live Session Counters */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              { key: 'attendedCount' as const, label: 'Students Attended', val: state.attendedCount, step: 10 },
+              { key: 'questionsCount' as const, label: 'Student Questions', val: state.questionsCount, step: 1 },
+              {
+                key: 'signupsCount' as const,
+                label: `Sprint Signups (${conversionPct}%)`,
+                val: state.signupsCount,
+                step: 10,
+              },
+            ].map((c) => (
+              <div key={c.key} className="border border-[#292C37] bg-[#161923] p-3.5">
+                <p className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">{c.label}</p>
