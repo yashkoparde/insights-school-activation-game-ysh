@@ -167,3 +167,31 @@ export const CurriculumModuleModal: React.FC<CurriculumModuleModalProps> = ({
         {moduleId === 'genai' && <GenAiClassifier onDone={() => onComplete('genai')} />}
         {moduleId === 'prompting' && <PromptBattleGame onDone={() => onComplete('prompting')} />}
         {moduleId === 'craft' && <CraftOrderGame onDone={() => onComplete('craft')} />}
+        {moduleId === 'hallucinations' && <HallucinationGame onDone={() => onComplete('hallucinations')} />}
+        {moduleId === 'responsible' && <ResponsibleGame onDone={() => onComplete('responsible')} />}
+        {moduleId === 'practical' && <PracticalBuilderGame onDone={() => onComplete('practical')} />}
+      </div>
+    </div>
+  );
+};
+
+const SHUFFLED_MATCH_DESCS = [
+  { ...INTRO_MATCH_PAIRS[2], letter: 'A' },
+  { ...INTRO_MATCH_PAIRS[0], letter: 'B' },
+  { ...INTRO_MATCH_PAIRS[3], letter: 'C' },
+  { ...INTRO_MATCH_PAIRS[1], letter: 'D' },
+];
+
+const IntroMatchGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [selectedApp, setSelectedApp] = useState<string | null>(null);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState<string>(
+    'Step 1: Click a tool on the left. Step 2: Click what it does on the right.'
+  );
+
+  const selectedLabel = INTRO_MATCH_PAIRS.find((p) => p.id === selectedApp)?.app;
+
+  const handleDesc = (id: string) => {
+    if (!selectedApp) {
+      setFeedback('First pick a numbered tool on the left.');
+      return;
