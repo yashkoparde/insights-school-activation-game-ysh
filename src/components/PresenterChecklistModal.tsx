@@ -253,3 +253,28 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
                 className="mt-1 w-full bg-[#0D0F16] border border-[#292C37] px-2.5 py-1.5 text-xs text-[#F5F5F7] focus:border-[#E60067] focus:outline-none"
               />
             </label>
+            <label className="block border border-[#292C37] bg-[#161923] p-3">
+              <span className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">Coordinator & Room</span>
+              <input
+                type="text"
+                value={state.coordinatorRoom}
+                onChange={(e) => setState((p) => ({ ...p, coordinatorRoom: e.target.value }))}
+                className="mt-1 w-full bg-[#0D0F16] border border-[#292C37] px-2.5 py-1.5 text-xs text-[#F5F5F7] focus:border-[#E60067] focus:outline-none"
+              />
+            </label>
+            <label className="block border border-[#292C37] bg-[#161923] p-3">
+              <span className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">Expected Students</span>
+              <input
+                type="number"
+                min={10}
+                max={1000}
+                value={state.studentCount}
+                onChange={(e) =>
+                  setState((p) => ({ ...p, studentCount: Math.max(1, Number(e.target.value) || 30) }))
+                }
+                className="mt-1 w-full bg-[#0D0F16] border border-[#292C37] px-2.5 py-1.5 font-mono-game text-xs text-[#F5F5F7] focus:border-[#E60067] focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
