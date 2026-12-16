@@ -54,3 +54,31 @@ export const CurriculumHubModal: React.FC<CurriculumHubProps> = ({
             <p className="font-mono-game text-xs text-[#A1A1AA]">
               Ananya · Quick match, sort, and MCQ activities for the 45-min workshop
             </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => gameAudio.playVoice('ananya_hub')}
+              className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
+              title="Replay Ananya's intro"
+            >
+              <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+              Voice
+            </button>
+            <button
+              onClick={onClose}
+              className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div className="mb-6">
+          <div className="mb-2 flex items-center justify-between font-mono-game text-xs">
+            <span className="text-[#A1A1AA]">Curriculum Readiness</span>
+            <span className={pct === 100 ? 'text-[#35B982]' : 'text-[#FF2D85]'}>{pct}%</span>
+          </div>
+          <div className="h-2 w-full bg-[#191C26] border border-[#292C37]">
+            <div
+              className={`h-full transition-all duration-300 ${
+                pct === 100 ? 'bg-[#35B982]' : 'bg-[#E60067]'
