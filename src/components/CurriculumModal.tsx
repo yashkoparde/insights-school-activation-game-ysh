@@ -111,3 +111,31 @@ export const CurriculumHubModal: React.FC<CurriculumHubProps> = ({
                   <span className={isDone ? 'text-[#35B982]' : 'text-[#FF2D85]'}>
                     {isDone ? 'Complete' : 'Play'}
                   </span>
+                </div>
+                <h3 className="font-display text-lg font-semibold text-[#F5F5F7]">
+                  {mod.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{mod.shortDesc}</p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface CurriculumModuleModalProps {
+  moduleId: CurriculumModuleId;
+  onComplete: (moduleId: CurriculumModuleId) => void;
+  onBackToHub: () => void;
+  onClose: () => void;
+}
+
+export const CurriculumModuleModal: React.FC<CurriculumModuleModalProps> = ({
+  moduleId,
+  onComplete,
+  onBackToHub,
+  onClose,
+}) => {
+  const def = CURRICULUM_MODULES.find((m) => m.id === moduleId)!;
