@@ -252,3 +252,31 @@ const IntroMatchGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                     : isSel
                       ? 'border-[#FF2D85] bg-[#21141F] text-[#F5F5F7]'
                       : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
+                }`}
+              >
+                <span>
+                  <span className="font-mono-game mr-2 text-xs text-[#FF2D85]">{idx + 1}.</span>
+                  {p.app}
+                </span>
+                {isMatched && (
+                  <span className="font-mono-game text-xs text-[#35B982] shrink-0">
+                    = {matchLetter}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="space-y-2">
+          <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#35B982]">
+            2. Match Meaning
+          </p>
+          {SHUFFLED_MATCH_DESCS.map((p) => {
+            const isMatched = matched.includes(p.id);
+            const matchNum = INTRO_MATCH_PAIRS.findIndex((item) => item.id === p.id) + 1;
+            return (
+              <button
+                key={p.id}
+                disabled={isMatched}
+                onClick={() => handleDesc(p.id)}
