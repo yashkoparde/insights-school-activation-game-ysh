@@ -278,3 +278,29 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="border border-[#292C37] bg-[#161923] p-3.5">
+              <p className="font-mono-game text-[11px] text-[#35B982]">
+                Recommended Team: {team.size} Members
+              </p>
+              <p className="mt-1 text-xs text-[#E4E4E7]">{team.split}</p>
+            </div>
+            <div className="border border-[#292C37] bg-[#161923] p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-game text-[11px] text-[#E7AD55]">Venue Connectivity</span>
+                <div className="flex gap-1">
+                  {(['wifi', 'hotspot', 'offline'] as const).map((m) => (
+                    <button
+                      key={m}
+                      onClick={() => {
+                        gameAudio.playSelect();
+                        setState((p) => ({ ...p, networkMode: m }));
+                      }}
+                      className={`px-2 py-0.5 font-mono-game text-[10px] uppercase border ${
+                        state.networkMode === m
+                          ? 'border-[#FF2D85] bg-[#21141F] text-[#F5F5F7]'
+                          : 'border-[#292C37] bg-[#0D0F16] text-[#A1A1AA]'
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  ))}
