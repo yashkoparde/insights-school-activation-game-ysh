@@ -330,3 +330,28 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
             ].map((c) => (
               <div key={c.key} className="border border-[#292C37] bg-[#161923] p-3.5">
                 <p className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">{c.label}</p>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className="font-mono-game text-2xl font-bold text-[#F5F5F7]">{c.val}</span>
+                  <div className="flex gap-1">
+                    <button
+                      onClick={() =>
+                        setState((p) => ({ ...p, [c.key]: Math.max(0, p[c.key] - 1) }))
+                      }
+                      className="border border-[#292C37] bg-[#0D0F16] px-2 py-1 font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]"
+                    >
+                      -1
+                    </button>
+                    <button
+                      onClick={() => setState((p) => ({ ...p, [c.key]: p[c.key] + 1 }))}
+                      className="border border-[#292C37] bg-[#0D0F16] px-2 py-1 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+                    >
+                      +1
+                    </button>
+                    {c.step > 1 && (
+                      <button
+                        onClick={() => setState((p) => ({ ...p, [c.key]: p[c.key] + c.step }))}
+                        className="border border-[#35B982] bg-[#131C19] px-2 py-1 font-mono-game text-xs text-[#35B982]"
+                      >
+                        +{c.step}
+                      </button>
+                    )}
