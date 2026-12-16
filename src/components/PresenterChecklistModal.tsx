@@ -228,3 +228,28 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
                   className="flex items-center gap-1.5 bg-[#E60067] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7] hover:bg-[#FF2D85]"
                 >
                   {state.timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {state.timerRunning ? 'Pause' : 'Start Timer'}
+                </button>
+                <button
+                  onClick={resetTimer}
+                  className="flex items-center gap-1 border border-[#292C37] bg-[#12141C] px-3 py-2 font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]"
+                  title="Reset timer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2: Live Session Info + Recommended Team Size */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <label className="block border border-[#292C37] bg-[#161923] p-3">
+              <span className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">School / Campus</span>
+              <input
+                type="text"
+                value={state.schoolName}
+                onChange={(e) => setState((p) => ({ ...p, schoolName: e.target.value }))}
+                className="mt-1 w-full bg-[#0D0F16] border border-[#292C37] px-2.5 py-1.5 text-xs text-[#F5F5F7] focus:border-[#E60067] focus:outline-none"
+              />
+            </label>
