@@ -223,3 +223,32 @@ const IntroMatchGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           ) : (
             feedback
           )}
+        </p>
+        <span className="font-mono-game text-xs text-[#35B982] shrink-0">
+          {matched.length}/4 Matched
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#FF2D85]">
+            1. Pick Tool
+          </p>
+          {INTRO_MATCH_PAIRS.map((p, idx) => {
+            const isMatched = matched.includes(p.id);
+            const isSel = selectedApp === p.id;
+            const matchLetter = SHUFFLED_MATCH_DESCS.find((d) => d.id === p.id)?.letter;
+            return (
+              <button
+                key={p.id}
+                disabled={isMatched}
+                onClick={() => {
+                  gameAudio.playSelect();
+                  setSelectedApp(p.id);
+                }}
+                className={`flex w-full items-center justify-between gap-2 border p-3 text-left text-sm transition-colors ${
+                  isMatched
+                    ? 'border-[#35B982] bg-[#131C19] text-[#35B982]'
+                    : isSel
+                      ? 'border-[#FF2D85] bg-[#21141F] text-[#F5F5F7]'
+                      : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
