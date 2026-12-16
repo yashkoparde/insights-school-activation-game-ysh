@@ -139,3 +139,31 @@ export const CurriculumModuleModal: React.FC<CurriculumModuleModalProps> = ({
   onClose,
 }) => {
   const def = CURRICULUM_MODULES.find((m) => m.id === moduleId)!;
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/85 p-4">
+      <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8 max-h-[90vh] overflow-y-auto game-scroll">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <p className="font-mono-game text-xs text-[#FF2D85]">Module {def.number} of 07</p>
+              <span className="border border-[#292C37] bg-[#191C26] px-2 py-0.5 font-mono-game text-[10px] text-[#E7AD55]">
+                {MODULE_KIND_TAG[moduleId]}
+              </span>
+            </div>
+            <h2 className="mt-1 font-display text-2xl font-semibold text-[#F5F5F7]">{def.title}</h2>
+          </div>
+          <div className="flex items-center gap-4 font-mono-game text-xs">
+            <button onClick={onBackToHub} className="text-[#A1A1AA] hover:text-[#F5F5F7]">
+              All Modules
+            </button>
+            <button onClick={onClose} className="text-[#A1A1AA] hover:text-[#F5F5F7]">
+              Close
+            </button>
+          </div>
+        </div>
+
+        {moduleId === 'intro' && <IntroMatchGame onDone={() => onComplete('intro')} />}
+        {moduleId === 'genai' && <GenAiClassifier onDone={() => onComplete('genai')} />}
+        {moduleId === 'prompting' && <PromptBattleGame onDone={() => onComplete('prompting')} />}
+        {moduleId === 'craft' && <CraftOrderGame onDone={() => onComplete('craft')} />}
