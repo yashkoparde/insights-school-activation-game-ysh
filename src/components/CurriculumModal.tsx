@@ -82,3 +82,32 @@ export const CurriculumHubModal: React.FC<CurriculumHubProps> = ({
             <div
               className={`h-full transition-all duration-300 ${
                 pct === 100 ? 'bg-[#35B982]' : 'bg-[#E60067]'
+              }`}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {CURRICULUM_MODULES.map((mod) => {
+            const isDone = completedModules.includes(mod.id);
+            return (
+              <button
+                key={mod.id}
+                onClick={() => {
+                  gameAudio.playSelect();
+                  onOpenModule(mod.id);
+                }}
+                className={`flex flex-col items-start border p-4 text-left transition-colors ${
+                  isDone
+                    ? 'border-[#35B982] bg-[#131C19] hover:bg-[#17231E]'
+                    : 'border-[#292C37] bg-[#191C26] hover:border-[#E60067]'
+                }`}
+              >
+                <div className="mb-1.5 flex w-full items-center justify-between gap-2 font-mono-game text-[11px]">
+                  <span className="border border-[#292C37] bg-[#12141C] px-2 py-0.5 text-[#E7AD55]">
+                    {mod.number} · {MODULE_KIND_TAG[mod.id]}
+                  </span>
+                  <span className={isDone ? 'text-[#35B982]' : 'text-[#FF2D85]'}>
+                    {isDone ? 'Complete' : 'Play'}
+                  </span>
