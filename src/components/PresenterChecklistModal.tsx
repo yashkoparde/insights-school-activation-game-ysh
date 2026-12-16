@@ -355,3 +355,28 @@ export const PresenterChecklistModal: React.FC<{ onClose: () => void }> = ({ onC
                         +{c.step}
                       </button>
                     )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Row 4: Interactive Event-Day Checklist */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between font-mono-game text-xs">
+              <span className="uppercase tracking-wider text-[#A1A1AA]">Event-Day Execution Checklist</span>
+              <span className="text-[#35B982]">
+                {state.checkedIds.length}/{PRESENTER_CHECK_ITEMS.length} Ready
+              </span>
+            </div>
+            {PRESENTER_CHECK_ITEMS.map((item) => {
+              const checked = state.checkedIds.includes(item.id);
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => toggleCheck(item.id)}
+                  className={`flex w-full items-center justify-between gap-3 border p-3 text-left transition-colors ${
+                    checked
+                      ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]'
+                      : 'border-[#292C37] bg-[#191C26] text-[#E4E4E7] hover:border-[#E60067]'
+                  }`}
