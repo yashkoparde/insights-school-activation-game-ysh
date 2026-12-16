@@ -308,3 +308,31 @@ const IntroMatchGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           <button
             onClick={onDone}
             className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+          >
+            Complete Module 01
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const GenAiClassifier: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [answers, setAnswers] = useState<Record<string, boolean>>({});
+  const [errors, setErrors] = useState<string[]>([]);
+
+  const choose = (id: string, guessGenAi: boolean, actual: boolean) => {
+    if (guessGenAi === actual) {
+      gameAudio.playCorrect();
+      setAnswers((prev) => ({ ...prev, [id]: guessGenAi }));
+      setErrors((prev) => prev.filter((e) => e !== id));
+    } else {
+      gameAudio.playWrong();
+      setErrors((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    }
+  };
+
+  const solvedCount = Object.keys(answers).length;
+  const allSolved = solvedCount === GENAI_ITEMS.length;
+
+  return (
