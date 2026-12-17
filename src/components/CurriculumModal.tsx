@@ -815,3 +815,31 @@ const PracticalBuilderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                       ? 'border-[#E60067] bg-[#21141F] text-[#F5F5F7]'
                       : 'border-[#292C37] bg-[#191C26] text-[#A1A1AA] hover:text-[#F5F5F7]'
                   }`}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      <div className="border border-[#292C37] bg-[#0D0F16] p-4 font-mono-game text-xs leading-relaxed text-[#E4E4E7]">
+        Prompt Preview: "{choice.context}. Act as a {choice.role}. {choice.action}. Output as {choice.format}. Keep tone {choice.tone}."
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
+        <span className={`font-mono-game text-xs ${isOptimal ? 'text-[#35B982]' : 'text-[#E7AD55]'}`}>
+          {isOptimal ? 'CRAFT prompt ready for class.' : 'Select the strong option in all 5 rows.'}
+        </span>
+        <button
+          disabled={!isOptimal}
+          onClick={onDone}
+          className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F] disabled:opacity-35"
+        >
+          Complete Module 07
+        </button>
+      </div>
+    </div>
+  );
+};
