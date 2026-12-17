@@ -787,3 +787,31 @@ const PracticalBuilderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     { key: 'tone', letter: 'T', label: 'Tone' },
   ];
 
+  return (
+    <div className="space-y-4">
+      <div className="border border-[#292C37] bg-[#161923] px-3.5 py-2.5">
+        <p className="text-xs text-[#E4E4E7]">
+          Pick the clearer, specific option in each row to finish the CRAFT study prompt.
+        </p>
+      </div>
+      <div className="space-y-2.5">
+        {rows.map((r) => (
+          <div key={r.key} className="grid grid-cols-1 gap-2 sm:grid-cols-[110px_1fr_1fr] sm:items-center">
+            <span className="font-mono-game text-xs text-[#FF2D85]">
+              <strong className="mr-1.5 text-[#F5F5F7]">{r.letter}</strong>
+              {r.label}
+            </span>
+            {PRACTICAL_BUILDER_OPTIONS[r.key].map((opt) => {
+              const active = choice[r.key] === opt;
+              return (
+                <button
+                  key={opt}
+                  onClick={() => {
+                    gameAudio.playSelect();
+                    setChoice((prev) => ({ ...prev, [r.key]: opt }));
+                  }}
+                  className={`border p-2.5 text-left text-xs leading-snug transition-colors ${
+                    active
+                      ? 'border-[#E60067] bg-[#21141F] text-[#F5F5F7]'
+                      : 'border-[#292C37] bg-[#191C26] text-[#A1A1AA] hover:text-[#F5F5F7]'
+                  }`}
