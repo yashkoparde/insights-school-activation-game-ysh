@@ -730,3 +730,31 @@ const ResponsibleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               {o.text}
             </button>
           );
+        })}
+      </div>
+      {fb && (
+        <div
+          className={`border p-3.5 text-sm ${
+            fb.ok ? 'border-[#35B982] bg-[#131C19]' : 'border-[#E7AD55] bg-[#1F1A12]'
+          }`}
+        >
+          <p className="text-[#F5F5F7]">{fb.text}</p>
+          {fb.ok && (
+            <div className="mt-3 flex justify-end">
+              <button
+                onClick={() => {
+                  if (idx + 1 >= RESPONSIBLE_SCENARIOS.length) {
+                    onDone();
+                  } else {
+                    setIdx(idx + 1);
+                    setPickedIndex(null);
+                    setFb(null);
+                  }
+                }}
+                className="bg-[#35B982] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+              >
+                {idx + 1 >= RESPONSIBLE_SCENARIOS.length ? 'Complete Module 06' : 'Next Scenario'}
+              </button>
+            </div>
+          )}
+        </div>
