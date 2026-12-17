@@ -505,3 +505,31 @@ const CraftOrderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const tapCard = (step: (typeof CRAFT_STEPS)[number]) => {
     if (!nextNeeded || placedKeys.includes(step.key)) return;
     if (step.key === nextNeeded.key) {
+      gameAudio.playCorrect();
+      const next = [...placedKeys, step.key];
+      setPlacedKeys(next);
+      setHint(
+        next.length === CRAFT_STEPS.length
+          ? 'CRAFT order complete: Context, Role, Action, Format, Tone.'
+          : `Nice! Now tap "${CRAFT_STEPS[next.length].key}" (${CRAFT_STEPS[next.length].word}).`
+      );
+    } else {
+      gameAudio.playWrong();
+      setHint(`Slot ${placedKeys.length + 1} needs "${nextNeeded.key}" (${nextNeeded.word}).`);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2 border border-[#292C37] bg-[#161923] px-3.5 py-2.5">
+        <p className="text-xs text-[#E4E4E7]">{hint}</p>
+        {placedKeys.length > 0 && !allPlaced && (
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
+              setPlacedKeys([]);
+              setHint('Tap the 5 cards below in order to spell C - R - A - F - T.');
+            }}
+            className="flex items-center gap-1 font-mono-game text-[11px] text-[#A1A1AA] hover:text-[#F5F5F7] shrink-0"
+          >
+            <RotateCcw className="h-3 w-3" />
