@@ -336,3 +336,31 @@ const GenAiClassifier: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const allSolved = solvedCount === GENAI_ITEMS.length;
 
   return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2 border border-[#292C37] bg-[#161923] px-3.5 py-2.5">
+        <p className="text-xs text-[#E4E4E7]">
+          Tap <strong>Generative AI</strong> if it creates new text/ideas, or <strong>Normal Tool</strong> if it follows fixed rules.
+        </p>
+        <span className="font-mono-game text-xs text-[#35B982] shrink-0">
+          {solvedCount}/{GENAI_ITEMS.length}
+        </span>
+      </div>
+      <div className="space-y-2.5">
+        {GENAI_ITEMS.map((item, idx) => {
+          const solved = answers[item.id] !== undefined;
+          const wrong = errors.includes(item.id);
+          return (
+            <div
+              key={item.id}
+              className={`flex flex-col gap-3 border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
+                solved
+                  ? 'border-[#35B982] bg-[#131C19]'
+                  : wrong
+                    ? 'border-[#E7AD55] bg-[#1F1A12]'
+                    : 'border-[#292C37] bg-[#191C26]'
+              }`}
+            >
+              <span className="text-sm text-[#F5F5F7]">
+                <span className="font-mono-game mr-2 text-xs text-[#A1A1AA]">{idx + 1}.</span>
+                {item.label}
+              </span>
