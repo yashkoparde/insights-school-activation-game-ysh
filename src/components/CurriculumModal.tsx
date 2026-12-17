@@ -533,3 +533,31 @@ const CraftOrderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             className="flex items-center gap-1 font-mono-game text-[11px] text-[#A1A1AA] hover:text-[#F5F5F7] shrink-0"
           >
             <RotateCcw className="h-3 w-3" />
+            Reset
+          </button>
+        )}
+      </div>
+
+      {/* 5 target slots */}
+      <div className="grid grid-cols-5 gap-2">
+        {CRAFT_STEPS.map((step, i) => {
+          const filled = i < placedKeys.length;
+          const isCurrent = i === placedKeys.length;
+          return (
+            <div
+              key={step.key}
+              className={`border p-2.5 text-center ${
+                filled
+                  ? 'border-[#35B982] bg-[#131C19]'
+                  : isCurrent
+                    ? 'border-[#FF2D85] bg-[#21141F]'
+                    : 'border-[#292C37] bg-[#12141C]'
+              }`}
+            >
+              <p className="font-mono-game text-[10px] text-[#A1A1AA]">Slot {i + 1}</p>
+              <p className={`mt-1 font-display text-2xl font-bold ${filled ? 'text-[#35B982]' : 'text-[#52586B]'}`}>
+                {filled ? step.key : '?'}
+              </p>
+              <p className="mt-0.5 font-mono-game text-[10px] text-[#E4E4E7] truncate">
+                {filled ? step.word : 'Next'}
+              </p>
