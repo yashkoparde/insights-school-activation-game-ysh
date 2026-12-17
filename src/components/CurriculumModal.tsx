@@ -590,3 +590,31 @@ const CraftOrderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               </div>
               <span className="font-mono-game text-xs text-[#FF2D85] shrink-0">
                 {used ? 'Placed' : 'Tap'}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {allPlaced && (
+        <div className="flex justify-end">
+          <button
+            onClick={onDone}
+            className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+          >
+            Complete Module 04
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const HallucinationGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [idx, setIdx] = useState(0);
+  const [pickedIndex, setPickedIndex] = useState<number | null>(null);
+  const [status, setStatus] = useState<'idle' | 'wrong' | 'right'>('idle');
+  const current = HALLUCINATION_CASES[idx];
+
+  const pick = (needsCheck: boolean, i: number) => {
+    setPickedIndex(i);
