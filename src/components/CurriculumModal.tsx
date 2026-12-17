@@ -420,3 +420,32 @@ const PromptBattleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     } else {
       gameAudio.playWrong();
       setSolved(false);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="border border-[#292C37] bg-[#161923] p-3.5">
+        <p className="font-mono-game text-[11px] uppercase text-[#FF2D85]">
+          MCQ {idx + 1} of {PROMPT_BATTLES.length} · Pick the Better Prompt
+        </p>
+        <p className="mt-1 text-sm text-[#F5F5F7]">Goal: {round.goal}</p>
+      </div>
+      <div className="space-y-3">
+        {round.options.map((o, i) => {
+          const isPicked = pickedIndex === i;
+          return (
+            <button
+              key={i}
+              onClick={() => pick(o, i)}
+              className={`w-full border p-4 text-left text-sm leading-relaxed transition-colors ${
+                isPicked && o.better
+                  ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]'
+                  : isPicked && !o.better
+                    ? 'border-[#E7AD55] bg-[#1F1A12] text-[#F5F5F7]'
+                    : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
+              }`}
+            >
+              <span className="font-mono-game mr-2 text-xs text-[#FF2D85]">
+                {String.fromCharCode(65 + i)}.
+              </span>
