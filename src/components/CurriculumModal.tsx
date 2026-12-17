@@ -449,3 +449,31 @@ const PromptBattleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               <span className="font-mono-game mr-2 text-xs text-[#FF2D85]">
                 {String.fromCharCode(65 + i)}.
               </span>
+              "{o.text}"
+            </button>
+          );
+        })}
+      </div>
+      {msg && (
+        <div
+          className={`border p-3.5 text-sm ${
+            solved ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]' : 'border-[#E7AD55] bg-[#1F1A12] text-[#F5F5F7]'
+          }`}
+        >
+          {msg}
+        </div>
+      )}
+      {solved && (
+        <div className="flex justify-end">
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
+              if (idx + 1 >= PROMPT_BATTLES.length) {
+                onDone();
+              } else {
+                setIdx(idx + 1);
+                setPickedIndex(null);
+                setMsg(null);
+                setSolved(false);
+              }
+            }}
