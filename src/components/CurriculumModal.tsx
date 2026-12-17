@@ -561,3 +561,32 @@ const CraftOrderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               <p className="mt-0.5 font-mono-game text-[10px] text-[#E4E4E7] truncate">
                 {filled ? step.word : 'Next'}
               </p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Scrambled tap choices */}
+      <div className="space-y-2">
+        {SCRAMBLED_CRAFT.map((step) => {
+          const used = placedKeys.includes(step.key);
+          return (
+            <button
+              key={step.key}
+              disabled={used}
+              onClick={() => tapCard(step)}
+              className={`flex w-full items-center justify-between gap-3 border p-3 text-left transition-colors ${
+                used
+                  ? 'border-[#35B982]/40 bg-[#131C19]/50 opacity-50'
+                  : 'border-[#292C37] bg-[#191C26] hover:border-[#E60067]'
+              }`}
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-display text-xl font-bold text-[#FF2D85] w-6">{step.key}</span>
+                <div>
+                  <p className="text-sm font-semibold text-[#F5F5F7]">{step.word}</p>
+                  <p className="text-xs text-[#A1A1AA]">{step.def}</p>
+                </div>
+              </div>
+              <span className="font-mono-game text-xs text-[#FF2D85] shrink-0">
+                {used ? 'Placed' : 'Tap'}
