@@ -618,3 +618,31 @@ const HallucinationGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   const pick = (needsCheck: boolean, i: number) => {
     setPickedIndex(i);
+    if (needsCheck) {
+      gameAudio.playCorrect();
+      setStatus('right');
+    } else {
+      gameAudio.playWrong();
+      setStatus('wrong');
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="border border-[#292C37] bg-[#161923] p-3.5">
+        <p className="font-mono-game text-[11px] uppercase text-[#FF2D85]">
+          MCQ {idx + 1} of {HALLUCINATION_CASES.length} · {current.topic}
+        </p>
+        <p className="mt-1 text-sm text-[#F5F5F7]">
+          Which statement is the <strong>fake AI fact</strong>?
+        </p>
+      </div>
+      <div className="space-y-2.5">
+        {current.statements.map((st, i) => {
+          const isPicked = pickedIndex === i;
+          return (
+            <button
+              key={i}
+              onClick={() => pick(st.needsCheck, i)}
+              className={`w-full border p-4 text-left text-sm leading-relaxed transition-colors ${
+                isPicked && st.needsCheck
