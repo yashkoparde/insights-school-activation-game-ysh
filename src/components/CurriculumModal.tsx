@@ -364,3 +364,31 @@ const GenAiClassifier: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                 <span className="font-mono-game mr-2 text-xs text-[#A1A1AA]">{idx + 1}.</span>
                 {item.label}
               </span>
+              {solved ? (
+                <span className="font-mono-game text-xs text-[#35B982] whitespace-nowrap shrink-0 flex items-center gap-1">
+                  <Check className="h-3.5 w-3.5" />
+                  {item.isGenAi ? 'Generative AI' : 'Normal Tool'}
+                </span>
+              ) : (
+                <div className="flex gap-2 shrink-0">
+                  <button
+                    onClick={() => choose(item.id, true, item.isGenAi)}
+                    className="border border-[#292C37] bg-[#12141C] px-3 py-1.5 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+                  >
+                    Generative AI
+                  </button>
+                  <button
+                    onClick={() => choose(item.id, false, item.isGenAi)}
+                    className="border border-[#292C37] bg-[#12141C] px-3 py-1.5 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+                  >
+                    Normal Tool
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {allSolved && (
+        <div className="flex justify-end">
+          <button
