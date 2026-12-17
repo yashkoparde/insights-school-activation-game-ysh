@@ -646,3 +646,31 @@ const HallucinationGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
               onClick={() => pick(st.needsCheck, i)}
               className={`w-full border p-4 text-left text-sm leading-relaxed transition-colors ${
                 isPicked && st.needsCheck
+                  ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]'
+                  : isPicked && !st.needsCheck
+                    ? 'border-[#E7AD55] bg-[#1F1A12] text-[#F5F5F7]'
+                    : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
+              }`}
+            >
+              <span className="font-mono-game mr-2 text-xs text-[#FF2D85]">
+                {String.fromCharCode(65 + i)}.
+              </span>
+              {st.text}
+            </button>
+          );
+        })}
+      </div>
+      {status === 'wrong' && (
+        <p className="border border-[#E7AD55] bg-[#1F1A12] p-3 text-sm text-[#F5F5F7]">
+          That statement is true. Pick the one with a wrong date, wrong city, or unverified notice.
+        </p>
+      )}
+      {status === 'right' && (
+        <div className="space-y-3 border border-[#35B982] bg-[#131C19] p-4">
+          <p className="text-sm text-[#F5F5F7]">Caught it: {current.explanation}</p>
+          <div className="flex justify-end">
+            <button
+              onClick={() => {
+                if (idx + 1 >= HALLUCINATION_CASES.length) {
+                  onDone();
+                } else {
