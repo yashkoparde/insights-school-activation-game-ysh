@@ -674,3 +674,31 @@ const HallucinationGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                 if (idx + 1 >= HALLUCINATION_CASES.length) {
                   onDone();
                 } else {
+                  setIdx(idx + 1);
+                  setPickedIndex(null);
+                  setStatus('idle');
+                }
+              }}
+              className="bg-[#35B982] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+            >
+              {idx + 1 >= HALLUCINATION_CASES.length ? 'Complete Module 05' : 'Next Question'}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const ResponsibleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [idx, setIdx] = useState(0);
+  const [pickedIndex, setPickedIndex] = useState<number | null>(null);
+  const [fb, setFb] = useState<{ ok: boolean; text: string } | null>(null);
+  const sc = RESPONSIBLE_SCENARIOS[idx];
+
+  return (
+    <div className="space-y-4">
+      <div className="border border-[#292C37] bg-[#161923] p-3.5">
+        <p className="font-mono-game text-[11px] uppercase text-[#FF2D85]">
+          Scenario MCQ {idx + 1} of {RESPONSIBLE_SCENARIOS.length}
+        </p>
