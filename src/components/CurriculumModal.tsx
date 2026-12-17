@@ -392,3 +392,31 @@ const GenAiClassifier: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       {allSolved && (
         <div className="flex justify-end">
           <button
+            onClick={onDone}
+            className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+          >
+            Complete Module 02
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const PromptBattleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [idx, setIdx] = useState(0);
+  const [pickedIndex, setPickedIndex] = useState<number | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [solved, setSolved] = useState(false);
+
+  const round = PROMPT_BATTLES[idx];
+
+  const pick = (opt: { better: boolean; why: string }, i: number) => {
+    setPickedIndex(i);
+    setMsg(opt.why);
+    if (opt.better) {
+      gameAudio.playCorrect();
+      setSolved(true);
+    } else {
+      gameAudio.playWrong();
+      setSolved(false);
