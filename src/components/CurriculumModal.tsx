@@ -758,3 +758,32 @@ const ResponsibleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             </div>
           )}
         </div>
+      )}
+    </div>
+  );
+};
+
+const PracticalBuilderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [choice, setChoice] = useState({
+    context: PRACTICAL_BUILDER_OPTIONS.context[1],
+    role: PRACTICAL_BUILDER_OPTIONS.role[1],
+    action: PRACTICAL_BUILDER_OPTIONS.action[1],
+    format: PRACTICAL_BUILDER_OPTIONS.format[1],
+    tone: PRACTICAL_BUILDER_OPTIONS.tone[1],
+  });
+
+  const isOptimal =
+    choice.context === PRACTICAL_BUILDER_OPTIONS.context[0] &&
+    choice.role === PRACTICAL_BUILDER_OPTIONS.role[0] &&
+    choice.action === PRACTICAL_BUILDER_OPTIONS.action[0] &&
+    choice.format === PRACTICAL_BUILDER_OPTIONS.format[0] &&
+    choice.tone === PRACTICAL_BUILDER_OPTIONS.tone[0];
+
+  const rows: { key: keyof typeof choice; letter: string; label: string }[] = [
+    { key: 'context', letter: 'C', label: 'Context' },
+    { key: 'role', letter: 'R', label: 'Role' },
+    { key: 'action', letter: 'A', label: 'Action' },
+    { key: 'format', letter: 'F', label: 'Format' },
+    { key: 'tone', letter: 'T', label: 'Tone' },
+  ];
+
