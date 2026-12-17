@@ -477,3 +477,31 @@ const PromptBattleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
                 setSolved(false);
               }
             }}
+            className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+          >
+            {idx + 1 >= PROMPT_BATTLES.length ? 'Complete Module 03' : 'Next Question'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const SCRAMBLED_CRAFT = [
+  CRAFT_STEPS[2], // A
+  CRAFT_STEPS[4], // T
+  CRAFT_STEPS[0], // C
+  CRAFT_STEPS[3], // F
+  CRAFT_STEPS[1], // R
+];
+
+const CraftOrderGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+  const [placedKeys, setPlacedKeys] = useState<string[]>([]);
+  const [hint, setHint] = useState<string>('Tap the 5 cards below in order to spell C - R - A - F - T.');
+
+  const nextNeeded = CRAFT_STEPS[placedKeys.length];
+  const allPlaced = placedKeys.length === CRAFT_STEPS.length;
+
+  const tapCard = (step: (typeof CRAFT_STEPS)[number]) => {
+    if (!nextNeeded || placedKeys.includes(step.key)) return;
+    if (step.key === nextNeeded.key) {
