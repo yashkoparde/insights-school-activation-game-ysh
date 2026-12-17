@@ -702,3 +702,31 @@ const ResponsibleGame: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         <p className="font-mono-game text-[11px] uppercase text-[#FF2D85]">
           Scenario MCQ {idx + 1} of {RESPONSIBLE_SCENARIOS.length}
         </p>
+        <p className="mt-1 text-sm leading-relaxed text-[#F5F5F7]">{sc.prompt}</p>
+      </div>
+      <div className="space-y-2.5">
+        {sc.options.map((o, i) => {
+          const isPicked = pickedIndex === i;
+          return (
+            <button
+              key={i}
+              onClick={() => {
+                setPickedIndex(i);
+                if (o.correct) gameAudio.playCorrect();
+                else gameAudio.playWrong();
+                setFb({ ok: o.correct, text: o.feedback });
+              }}
+              className={`w-full border p-3.5 text-left text-sm transition-colors ${
+                isPicked && o.correct
+                  ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]'
+                  : isPicked && !o.correct
+                    ? 'border-[#E7AD55] bg-[#1F1A12] text-[#F5F5F7]'
+                    : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
+              }`}
+            >
+              <span className="font-mono-game mr-2 text-xs text-[#FF2D85]">
+                {String.fromCharCode(65 + i)}.
+              </span>
+              {o.text}
+            </button>
+          );
