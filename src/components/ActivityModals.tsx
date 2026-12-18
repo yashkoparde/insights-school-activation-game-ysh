@@ -114,3 +114,32 @@ export const SchoolEvaluationModal: React.FC<{
       gameAudio.playWrong();
       setFeedback(`${school.name} is not the right fit right now: ${school.reason}`);
     }
+  };
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/80 p-4">
+      <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8 max-h-[90vh] overflow-y-auto game-scroll">
+        <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+              School Research Selection
+            </h2>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">
+              Fictional gameplay profiles inspected: {inspectedSchools.length}/3
+            </p>
+          </div>
+          <button onClick={onClose} className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]">
+            Close
+          </button>
+        </div>
+
+        {alreadyDone ? (
+          <div className="space-y-4">
+            <p className="text-sm text-[#35B982]">
+              Demo School 01 (Sahyadri Public Academy) is selected. Return to HQ or enter School Outreach.
+            </p>
+            <div className="flex justify-end">
+              <button onClick={onClose} className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7]">
+                Close
+              </button>
+            </div>
