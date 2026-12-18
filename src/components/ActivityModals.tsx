@@ -346,3 +346,32 @@ export const TrainingModal: React.FC<{
         'Offline slides and printed Hallucination Detective cards packed as backup',
       ],
     },
+    practice: {
+      title: 'Practice the ASK-CHECK-THINK Pitch',
+      body: 'Explain hallucinations simply: AI predicts likely words rather than checking truth, so students must ASK with CRAFT, CHECK facts against textbooks, and THINK for themselves.',
+      action: 'Mark Pitch Ready',
+      checklist: [
+        'No heavy technical jargon on stage',
+        'Invite student guesses with hand-raising or buddy pairs before revealing answers',
+      ],
+    },
+    feedback: {
+      title: 'Feedback & Readiness Sign-Off',
+      body: trainingSteps.includes('mock')
+        ? 'Mock classroom Q&A passed. Your answers kept things clear, honest, and safe for students.'
+        : 'Complete the mock classroom Q&A with the four seated students first to unlock readiness sign-off.',
+      action: 'Complete Presenter Readiness',
+      checklist: ['Clarity & pace: Ready', 'Privacy & honesty rules: Ready', '45-min timetable: Ready'],
+    },
+  };
+
+  if (stepId === 'mock') {
+    const q = TRAINING_QA[qaIndex];
+    const allDone = mockAnswered.length >= TRAINING_QA.length;
+
+    return (
+      <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/85 p-4">
+        <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8 max-h-[90vh] overflow-y-auto game-scroll">
+          <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+            <div>
+              <p className="font-mono-game text-xs text-[#FF2D85]">Mock Classroom Simulation</p>
