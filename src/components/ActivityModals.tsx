@@ -317,3 +317,32 @@ export const TrainingModal: React.FC<{
       gameAudio.playVoice(TRAINING_STEP_VOICES[stepId]);
     }
     return () => {
+      gameAudio.stopVoice();
+    };
+  }, [stepId, qaIndex, allMockDone]);
+
+  const infoMap = {
+    review: {
+      title: 'Review iNSIGHTS & Curriculum',
+      body: 'Check that all 7 modules flow smoothly: Meet iNSIGHTS (the AI Student OS), Generative AI, Prompting, CRAFT, Hallucination Detective, Responsible AI, and Building a CRAFT Study Prompt.',
+      action: 'Confirm Curriculum Review',
+      checklist: [
+        'Introduce iNSIGHTS as the AI Student OS for all students (Deep Search, Document Intelligence, Multilingual Search, ARTH, Creatya)',
+        'Keep examples clear and practical for the school audience in this 45-minute campaign',
+      ],
+    },
+    slides: {
+      title: 'Check the 45-Minute Timetable',
+      body: 'Run the 45-minute workshop on schedule so every segment finishes within one school period.',
+      action: 'Lock Session Timetable',
+      checklist: ACTIVATION_TIMETABLE.map((s) => `${s.time}: ${s.phase} (${s.detail})`),
+    },
+    demo: {
+      title: 'Prepare Live & Offline Demos',
+      body: 'Test HDMI, mics, and mobile hotspot. Load offline slides and printed CRAFT activity cards in case Wi-Fi drops, and never require students to own a phone.',
+      action: 'Verify Demo Kit',
+      checklist: [
+        'Live demo ready: AI Deep Search + Document Intelligence PDF quiz + Multilingual Search',
+        'Offline slides and printed Hallucination Detective cards packed as backup',
+      ],
+    },
