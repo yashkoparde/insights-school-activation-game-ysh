@@ -433,3 +433,32 @@ export const TrainingModal: React.FC<{
                       }
                       setFeedbackMsg({ ok: opt.correct, text: opt.feedback });
                     }}
+                    className="w-full border border-[#292C37] bg-[#191C26] p-3.5 text-left text-sm text-[#F5F5F7] hover:border-[#E60067]"
+                  >
+                    {opt.text}
+                  </button>
+                ))}
+              </div>
+              {feedbackMsg && (
+                <div
+                  className={`border p-3.5 text-sm ${
+                    feedbackMsg.ok ? 'border-[#35B982] bg-[#131C19]' : 'border-[#E7AD55] bg-[#1F1A12]'
+                  }`}
+                >
+                  <p className="text-[#F5F5F7]">{feedbackMsg.text}</p>
+                  {feedbackMsg.ok && (
+                    <div className="mt-3 flex justify-end">
+                      <button
+                        onClick={() => {
+                          if (qaIndex + 1 >= TRAINING_QA.length) {
+                            onCompleteStep('mock');
+                            onClose();
+                          } else {
+                            setQaIndex(qaIndex + 1);
+                            setFeedbackMsg(null);
+                          }
+                        }}
+                        className="bg-[#35B982] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+                      >
+                        {qaIndex + 1 >= TRAINING_QA.length ? 'Finish Mock Session' : 'Next Student Question'}
+                      </button>
