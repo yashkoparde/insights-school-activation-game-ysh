@@ -462,3 +462,32 @@ export const TrainingModal: React.FC<{
                       >
                         {qaIndex + 1 >= TRAINING_QA.length ? 'Finish Mock Session' : 'Next Student Question'}
                       </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const info = infoMap[stepId];
+  const canConfirm = stepId !== 'feedback' || trainingSteps.includes('mock');
+  const stepVoice = TRAINING_STEP_VOICES[stepId];
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/80 p-4">
+      <div className="animate-panel-in w-full max-w-xl border border-[#292C37] bg-[#12141C] p-6 sm:p-7 max-h-[88vh] overflow-y-auto game-scroll">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">{info.title}</h2>
+          <button
+            onClick={() => gameAudio.playVoice(stepVoice)}
+            className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067] shrink-0"
+            title="Replay voiceover"
+          >
+            <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+            Voice
+          </button>
+        </div>
