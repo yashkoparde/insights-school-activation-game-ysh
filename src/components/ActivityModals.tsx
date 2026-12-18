@@ -259,3 +259,32 @@ export const ApprovalChecklistModal: React.FC<{
                     )}
                   </span>
                 </button>
+              );
+            })}
+            {completed && (
+              <div className="mt-4 flex items-center justify-between border border-[#35B982] bg-[#131C19] p-4">
+                <span className="font-mono-game text-xs font-semibold text-[#35B982]">
+                  Mission Completed · Curriculum Lab Unlocked
+                </span>
+                <button
+                  onClick={onClose}
+                  className="bg-[#35B982] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+                >
+                  Continue
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const MOCK_STUDENT_VOICES: VoiceId[] = [
+  'student_aarav',
+  'student_diya',
+  'student_kabir',
+  'student_meera',
+];
+
