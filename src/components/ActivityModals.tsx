@@ -143,3 +143,32 @@ export const SchoolEvaluationModal: React.FC<{
                 Close
               </button>
             </div>
+          </div>
+        ) : inspectedSchools.length < 3 ? (
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-[#E4E4E7]">
+              Visit all three fictional demo schools on the Belagavi map before choosing your target school.
+            </p>
+            <div className="flex justify-end">
+              <button onClick={onClose} className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7]">
+                Keep Exploring
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-sm text-[#A1A1AA]">
+              Pick the school that matches the student cohort, projector setup, and an open 45-minute slot.
+            </p>
+            <div className="space-y-2.5">
+              {DEMO_SCHOOLS.map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => pick(s.id)}
+                  className="w-full border border-[#292C37] bg-[#191C26] p-4 text-left hover:border-[#E60067] transition-colors"
+                >
+                  <p className="font-display text-lg font-semibold text-[#F5F5F7]">{s.name}</p>
+                  <p className="mt-1 font-mono-game text-xs text-[#A1A1AA]">
+                    {s.grades} · {s.facilities} · {s.availability}
+                  </p>
+                </button>
