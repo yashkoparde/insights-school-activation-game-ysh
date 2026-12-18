@@ -85,3 +85,32 @@ export const SchoolProfileModal: React.FC<{
           <button
             onClick={() => {
               gameAudio.playSelect();
+              onClose();
+            }}
+            className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7] hover:bg-[#FF2D85]"
+          >
+            Record Profile
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const SchoolEvaluationModal: React.FC<{
+  inspectedSchools: string[];
+  alreadyDone: boolean;
+  onSelectBest: (schoolId: string) => void;
+  onClose: () => void;
+}> = ({ inspectedSchools, alreadyDone, onSelectBest, onClose }) => {
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  const pick = (schoolId: string) => {
+    const school = DEMO_SCHOOLS.find((s) => s.id === schoolId)!;
+    if (school.recommended) {
+      gameAudio.playCorrect();
+      onSelectBest(schoolId);
+    } else {
+      gameAudio.playWrong();
+      setFeedback(`${school.name} is not the right fit right now: ${school.reason}`);
+    }
