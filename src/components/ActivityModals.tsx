@@ -288,3 +288,32 @@ const MOCK_STUDENT_VOICES: VoiceId[] = [
   'student_meera',
 ];
 
+const TRAINING_STEP_VOICES: Record<'review' | 'slides' | 'demo' | 'practice' | 'feedback', VoiceId> = {
+  review: 'train_review',
+  slides: 'train_slides',
+  demo: 'train_demo',
+  practice: 'train_practice',
+  feedback: 'train_feedback',
+};
+
+export const TrainingModal: React.FC<{
+  stepId: 'review' | 'slides' | 'demo' | 'practice' | 'mock' | 'feedback';
+  trainingSteps: string[];
+  mockAnswered: string[];
+  onCompleteStep: (stepId: string) => void;
+  onAnswerMock: (qaId: string, correct: boolean) => void;
+  onClose: () => void;
+}> = ({ stepId, trainingSteps, mockAnswered, onCompleteStep, onAnswerMock, onClose }) => {
+  const [qaIndex, setQaIndex] = useState(0);
+  const [feedbackMsg, setFeedbackMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const allMockDone = mockAnswered.length >= TRAINING_QA.length;
+
+  useEffect(() => {
+    if (stepId === 'mock') {
+      if (!allMockDone) {
+        gameAudio.playVoice(MOCK_STUDENT_VOICES[qaIndex]);
+      }
+    } else {
+      gameAudio.playVoice(TRAINING_STEP_VOICES[stepId]);
+    }
+    return () => {
