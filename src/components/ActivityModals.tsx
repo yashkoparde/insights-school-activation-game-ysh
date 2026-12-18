@@ -375,3 +375,32 @@ export const TrainingModal: React.FC<{
           <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
             <div>
               <p className="font-mono-game text-xs text-[#FF2D85]">Mock Classroom Simulation</p>
+              <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+                {allDone ? 'Mock Session Complete' : `Question ${qaIndex + 1} of ${TRAINING_QA.length}`}
+              </h2>
+            </div>
+            <div className="flex items-center gap-3">
+              {!allDone && (
+                <button
+                  onClick={() => gameAudio.playVoice(MOCK_STUDENT_VOICES[qaIndex])}
+                  className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
+                  title="Replay student question"
+                >
+                  <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+                  Voice
+                </button>
+              )}
+              <button onClick={onClose} className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]">
+                Close
+              </button>
+            </div>
+          </div>
+
+          {allDone ? (
+            <div className="space-y-4">
+              <p className="text-sm text-[#35B982]">
+                All four student questions answered. Walk over to the Feedback Board to finish readiness sign-off.
+              </p>
+              <div className="flex justify-end">
+                <button
+                  onClick={() => {
