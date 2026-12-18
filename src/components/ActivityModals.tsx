@@ -172,3 +172,32 @@ export const SchoolEvaluationModal: React.FC<{
                     {s.grades} · {s.facilities} · {s.availability}
                   </p>
                 </button>
+              ))}
+            </div>
+            {feedback && (
+              <p className="border border-[#E7AD55] bg-[#1F1A12] p-3 text-sm text-[#F5F5F7]">
+                {feedback}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const ApprovalChecklistModal: React.FC<{
+  dialogueDone: boolean;
+  checkedIds: string[];
+  completed: boolean;
+  onToggleItem: (id: string) => void;
+  onClose: () => void;
+}> = ({ dialogueDone, checkedIds, completed, onToggleItem, onClose }) => {
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/80 p-4">
+      <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8 max-h-[90vh] overflow-y-auto game-scroll">
+        <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+              School Approval Checklist
+            </h2>
