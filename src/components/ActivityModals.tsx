@@ -230,3 +230,32 @@ export const ApprovalChecklistModal: React.FC<{
                   key={item.id}
                   onClick={() => {
                     if (!isChecked) {
+                      gameAudio.playCorrect();
+                      onToggleItem(item.id);
+                    }
+                  }}
+                  className={`flex w-full items-center justify-between gap-4 border p-3.5 text-left transition-colors ${
+                    isChecked
+                      ? 'border-[#35B982] bg-[#131C19]'
+                      : 'border-[#292C37] bg-[#191C26] hover:border-[#E60067]'
+                  }`}
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-[#F5F5F7]">{item.title}</p>
+                    <p className="mt-0.5 text-xs text-[#A1A1AA]">{item.detail}</p>
+                  </div>
+                  <span
+                    className={`font-mono-game text-xs whitespace-nowrap shrink-0 flex items-center gap-1 ${
+                      isChecked ? 'text-[#35B982]' : 'text-[#FF2D85]'
+                    }`}
+                  >
+                    {isChecked ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        Done
+                      </>
+                    ) : (
+                      item.confirmationLabel
+                    )}
+                  </span>
+                </button>
