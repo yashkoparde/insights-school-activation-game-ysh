@@ -404,3 +404,32 @@ export const TrainingModal: React.FC<{
               <div className="flex justify-end">
                 <button
                   onClick={() => {
+                    onCompleteStep('mock');
+                    onClose();
+                  }}
+                  className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+                >
+                  Save Mock Result
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="border border-[#292C37] bg-[#191C26] p-4">
+                <p className="font-mono-game text-xs text-[#E7AD55]">{q.studentName}</p>
+                <p className="mt-1 text-base text-[#F5F5F7]">"{q.question}"</p>
+              </div>
+              <div className="space-y-2.5">
+                {q.options.map((opt, i) => (
+                  <button
+                    key={i}
+                    onClick={() => {
+                      if (opt.correct) {
+                        gameAudio.playCorrect();
+                        onAnswerMock(q.id, true);
+                      } else {
+                        gameAudio.playWrong();
+                        onAnswerMock(q.id, false);
+                      }
+                      setFeedbackMsg({ ok: opt.correct, text: opt.feedback });
+                    }}
