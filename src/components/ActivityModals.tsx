@@ -56,3 +56,32 @@ export const SchoolProfileModal: React.FC<{
         <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">{school.name}</h2>
         <p className="mt-1 font-mono-game text-xs text-[#A1A1AA]">{school.district}</p>
 
+        <dl className="mt-5 divide-y divide-[#292C37] border-t border-b border-[#292C37] text-sm">
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#A1A1AA]">Grades</dt>
+            <dd className="text-right text-[#F5F5F7]">{school.grades}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#A1A1AA]">Representative</dt>
+            <dd className="text-right text-[#F5F5F7]">{school.coordinator}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#A1A1AA]">Contact Log</dt>
+            <dd className="text-right font-mono-game text-xs text-[#F5F5F7]">{school.contactRef}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#A1A1AA]">Facilities</dt>
+            <dd className="text-right text-[#F5F5F7]">{school.facilities}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-2.5">
+            <dt className="text-[#A1A1AA]">Timetable Slot</dt>
+            <dd className="text-right text-[#F5F5F7]">{school.availability}</dd>
+          </div>
+        </dl>
+
+        <p className="mt-4 text-xs leading-relaxed text-[#A1A1AA]">{school.statusNote}</p>
+
+        <div className="mt-6 flex justify-end">
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
