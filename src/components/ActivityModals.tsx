@@ -201,3 +201,32 @@ export const ApprovalChecklistModal: React.FC<{
             <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
               School Approval Checklist
             </h2>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">
+              {checkedIds.length} of {APPROVAL_ITEMS.length} objectives completed
+            </p>
+          </div>
+          <button onClick={onClose} className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]">
+            Close
+          </button>
+        </div>
+
+        {!dialogueDone ? (
+          <div className="space-y-4">
+            <p className="text-sm text-[#E4E4E7]">
+              Speak with Mrs. Anita Kulkarni first and answer her questions before completing the approval checklist.
+            </p>
+            <div className="flex justify-end">
+              <button onClick={onClose} className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7]">
+                Return to Office
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            {APPROVAL_ITEMS.map((item) => {
+              const isChecked = checkedIds.includes(item.id);
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    if (!isChecked) {
