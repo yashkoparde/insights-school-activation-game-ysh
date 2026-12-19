@@ -22,3 +22,27 @@ export const Minimap: React.FC<MinimapProps> = ({ state, onExpandMap }) => {
       title="Open India Expansion Map"
       className="group pointer-events-auto block border border-[#292C37] bg-[#12141C]/95 p-1.5 text-left hover:border-[#E60067] transition-colors"
     >
+      <div className="mb-1 flex items-center justify-between px-0.5 font-mono-game text-[9px] uppercase tracking-wider text-[#A1A1AA]">
+        <span>Minimap</span>
+        <span className="text-[#FF2D85] group-hover:underline">World</span>
+      </div>
+      <svg
+        width={mapW}
+        height={mapH}
+        viewBox={`0 0 ${world.width} ${world.height}`}
+        className="block bg-[#090A0F] border border-[#1E2230]"
+        aria-label={`Minimap of ${world.name}`}
+      >
+        {/* Floor regions */}
+        {world.floors.map((f, i) => (
+          <rect
+            key={i}
+            x={f.x}
+            y={f.y}
+            width={f.w}
+            height={f.h}
+            fill={f.kind === 'road' ? '#252936' : f.kind === 'carpet' ? '#241723' : '#141822'}
+            stroke={f.borderColor === '#E60067' ? '#E60067' : 'none'}
+            strokeWidth={f.borderColor === '#E60067' ? 10 : 0}
+          />
+        ))}
