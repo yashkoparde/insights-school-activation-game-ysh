@@ -694,3 +694,32 @@ export const ActivationStepModal: React.FC<{
             </div>
             <div className="flex justify-end">
               <button
+                disabled={checkedAv.length < 3}
+                onClick={() => {
+                  gameAudio.playCorrect();
+                  onCompleteStep(1, 6);
+                }}
+                className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F] disabled:opacity-35"
+              >
+                Mark Classroom Ready
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-[#E4E4E7]">
+              Rohan opens with the 5-minute "AI vs. Human Brain" hook. Students vote on whether 3 short poems were written by a student or an AI, kicking off the iNSIGHTS workshop.
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => {
+                  gameAudio.playMissionAccept();
+                  onCompleteStep(2, 6);
+                }}
+                className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7]"
+              >
+                Start Live Session
+              </button>
+            </div>
