@@ -665,3 +665,32 @@ export const ActivationStepModal: React.FC<{
           </div>
         )}
 
+        {step === 1 && (
+          <div className="space-y-4">
+            <p className="text-sm text-[#A1A1AA]">
+              Check all three setup items before starting the 45-minute workshop.
+            </p>
+            <div className="space-y-2">
+              {avItems.map((item) => {
+                const ok = checkedAv.includes(item);
+                return (
+                  <button
+                    key={item}
+                    onClick={() => {
+                      gameAudio.playSelect();
+                      setCheckedAv((prev) => (prev.includes(item) ? prev : [...prev, item]));
+                    }}
+                    className={`flex w-full items-center justify-between border p-3 text-left text-sm ${
+                      ok
+                        ? 'border-[#35B982] bg-[#131C19] text-[#35B982]'
+                        : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7]'
+                    }`}
+                  >
+                    <span>{item}</span>
+                    <span className="font-mono-game text-xs">{ok ? 'Verified' : 'Check'}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex justify-end">
+              <button
