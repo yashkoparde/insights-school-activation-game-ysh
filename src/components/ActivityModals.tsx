@@ -781,3 +781,32 @@ export const ActivationStepModal: React.FC<{
                   gameAudio.playMissionComplete();
                   onCompleteStep(8, 10);
                 }}
+                className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+              >
+                Finish Belagavi Activation
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const MissionBoardModal: React.FC<{
+  progress: GameProgress;
+  onTravel: (target: GameProgress['currentWorld'] | 'expansion') => void;
+  onClose: () => void;
+}> = ({ progress, onTravel, onClose }) => {
+  const isUnlocked = (world: string) => {
+    if (world === 'expansion') return progress.activationCompleted;
+    return progress.unlockedWorlds.includes(world as GameProgress['currentWorld']);
+  };
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/80 p-4">
+      <div className="animate-panel-in w-full max-w-2xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8 max-h-[90vh] overflow-y-auto game-scroll">
+        <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">Mission Board</h2>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">
