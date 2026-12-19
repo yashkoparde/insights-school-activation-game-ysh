@@ -636,3 +636,32 @@ export const ActivationStepModal: React.FC<{
                 className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
                 title="Replay voiceover"
               >
+                <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+                Voice
+              </button>
+            )}
+            <button onClick={onClose} className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]">
+              Close
+            </button>
+          </div>
+        </div>
+
+        {step === 0 && (
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-[#E4E4E7]">
+              Mrs. Kulkarni greets you 30 minutes before the bell. "The seminar hall is open and students are arriving. Check the projector and offline deck first, then join Rohan at the lectern."
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => {
+                  gameAudio.playCorrect();
+                  onCompleteStep(0, 5);
+                }}
+                className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7]"
+              >
+                Enter Classroom
+              </button>
+            </div>
+          </div>
+        )}
+
