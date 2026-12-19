@@ -723,3 +723,32 @@ export const ActivationStepModal: React.FC<{
                 Start Live Session
               </button>
             </div>
+          </div>
+        )}
+
+        {c && (
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-[#F5F5F7]">{c.question}</p>
+            <div className="space-y-2.5">
+              {c.options.map((opt, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => {
+                    setPicked(idx);
+                    if (idx === c.correct) {
+                      gameAudio.playCorrect();
+                      setWrongMsg(null);
+                    } else {
+                      gameAudio.playWrong();
+                      setWrongMsg(c.hint);
+                    }
+                  }}
+                  className={`w-full border p-3.5 text-left text-sm transition-colors ${
+                    picked === idx && idx === c.correct
+                      ? 'border-[#35B982] bg-[#131C19] text-[#F5F5F7]'
+                      : 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
