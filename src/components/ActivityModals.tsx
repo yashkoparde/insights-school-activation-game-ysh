@@ -520,3 +520,32 @@ export const TrainingModal: React.FC<{
     </div>
   );
 };
+
+const ACTIVATION_STEP_VOICES: Partial<Record<number, VoiceId>> = {
+  0: 'kulkarni_step0',
+  1: 'act_step1_joshi',
+  2: 'rohan_step2',
+  3: 'act_step3_rohan',
+  4: 'act_step4_rohan',
+  5: 'act_step5_rohan',
+  6: 'act_step6_rohan',
+  7: 'act_student_q',
+  8: 'kulkarni_step8',
+};
+
+export const ActivationStepModal: React.FC<{
+  step: number;
+  onCompleteStep: (step: number, engagementBoost: number) => void;
+  onClose: () => void;
+}> = ({ step, onCompleteStep, onClose }) => {
+  const [checkedAv, setCheckedAv] = useState<string[]>([]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [wrongMsg, setWrongMsg] = useState<string | null>(null);
+  const stepVoiceId = ACTIVATION_STEP_VOICES[step];
+
+  useEffect(() => {
+    if (stepVoiceId) {
+      gameAudio.playVoice(stepVoiceId);
+    }
+    return () => {
+      gameAudio.stopVoice();
