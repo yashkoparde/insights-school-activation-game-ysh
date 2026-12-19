@@ -752,3 +752,32 @@ export const ActivationStepModal: React.FC<{
                   {opt}
                 </button>
               ))}
+            </div>
+            {wrongMsg && <p className="text-xs text-[#E7AD55]">{wrongMsg}</p>}
+            {picked === c.correct && (
+              <div className="flex justify-end">
+                <button
+                  onClick={() => onCompleteStep(step, c.boost)}
+                  className="bg-[#35B982] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F]"
+                >
+                  Complete Step {step + 1}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === 8 && (
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-[#E4E4E7]">
+              Mrs. Kulkarni collects the teacher and student feedback sheets right on the 45-minute mark. "Students loved the CRAFT battle and the 7-Day Sprint. Let us plan next term's session."
+            </p>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">
+              Reminder: engagement meter and session responses are simulated gameplay mechanics.
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => {
+                  gameAudio.playMissionComplete();
+                  onCompleteStep(8, 10);
+                }}
