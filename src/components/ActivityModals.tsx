@@ -549,3 +549,32 @@ export const ActivationStepModal: React.FC<{
     }
     return () => {
       gameAudio.stopVoice();
+    };
+  }, [stepVoiceId]);
+
+  const obj = ACTIVATION_OBJECTIVES[step];
+  if (!obj) return null;
+
+  const avItems = [
+    'Projector focus, HDMI & stage mic check',
+    'Offline slides & printed CRAFT cards ready',
+    'Teacher observer seated & student sightlines clear',
+  ];
+
+  const challengeSteps: Record<
+    number,
+    { question: string; options: string[]; correct: number; boost: number; hint: string }
+  > = {
+    3: {
+      question: '05-10m Basics Check: A student asks how AI works. Which explanation works best?',
+      options: [
+        'AI learns patterns from examples to predict words or images, unlike a calculator that follows fixed math rules.',
+        'AI has tiny people inside the server typing every answer.',
+      ],
+      correct: 0,
+      boost: 8,
+      hint: 'Use the pattern-learning comparison so students understand what AI actually does.',
+    },
+    4: {
+      question: '10-15m Live Demo: Which iNSIGHTS tools do you show inside the AI Student OS?',
+      options: [
