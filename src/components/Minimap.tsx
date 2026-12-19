@@ -46,3 +46,27 @@ export const Minimap: React.FC<MinimapProps> = ({ state, onExpandMap }) => {
             strokeWidth={f.borderColor === '#E60067' ? 10 : 0}
           />
         ))}
+
+        {/* Props */}
+        {world.props.map((p) => (
+          <rect
+            key={p.id}
+            x={p.x}
+            y={p.y}
+            width={p.w}
+            height={p.h}
+            fill={
+              p.kind === 'school_bldg'
+                ? '#2B3245'
+                : p.kind === 'tree' || p.kind === 'plant'
+                  ? '#1F5C45'
+                  : p.accentColor || '#33384C'
+            }
+          />
+        ))}
+
+        {/* Objective markers */}
+        {world.interactables
+          .filter((z) => z.highlight)
+          .map((z) => (
+            <rect
