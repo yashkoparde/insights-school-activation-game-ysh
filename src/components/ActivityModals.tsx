@@ -607,3 +607,32 @@ export const ActivationStepModal: React.FC<{
     },
     7: {
       question: '37-42m Q&A & Sprint: A student asks "Should I paste my home address to write a school letter faster?"',
+      options: [
+        'No. Use placeholders like [Address] and keep personal info private. Then kick off Day 1 of the 7-Day Study Sprint.',
+        'Yes, chatbots automatically delete personal addresses.',
+      ],
+      correct: 0,
+      boost: 10,
+      hint: 'Protect student privacy first, then launch the 7-Day Sprint.',
+    },
+  };
+
+  const c = challengeSteps[step];
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/85 p-4">
+      <div className="animate-panel-in w-full max-w-xl border border-[#292C37] bg-[#12141C] p-6 sm:p-8">
+        <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-[#292C37] pb-3">
+          <div>
+            <p className="font-mono-game text-xs text-[#FF2D85]">
+              Activation Step {step + 1} of 9
+            </p>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">{obj.title}</h2>
+          </div>
+          <div className="flex items-center gap-3">
+            {stepVoiceId && (
+              <button
+                onClick={() => gameAudio.playVoice(stepVoiceId)}
+                className="flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
+                title="Replay voiceover"
+              >
