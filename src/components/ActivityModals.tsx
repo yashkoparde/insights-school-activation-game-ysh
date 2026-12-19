@@ -839,3 +839,32 @@ export const MissionBoardModal: React.FC<{
                       {done ? 'Completed' : open ? 'Available' : 'Locked'}
                     </span>
                     <span className="text-[#52586B]">·</span>
+                    <span className="text-[#A1A1AA]">+{m.xpReward} XP</span>
+                  </div>
+                  <h3 className="mt-1 font-display text-lg font-semibold text-[#F5F5F7]">{m.title}</h3>
+                  <p className="text-xs text-[#A1A1AA]">{m.shortObjective}</p>
+                </div>
+                {open ? (
+                  <button
+                    onClick={() => {
+                      gameAudio.playSelect();
+                      onTravel(m.world);
+                    }}
+                    className="border border-[#292C37] bg-[#12141C] px-4 py-2 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067] whitespace-nowrap shrink-0"
+                  >
+                    {m.world === 'expansion' ? 'Open Map' : 'Travel'}
+                  </button>
+                ) : (
+                  <span className="flex items-center gap-1 font-mono-game text-xs text-[#52586B] shrink-0">
+                    <Lock className="h-3.5 w-3.5" />
+                    Locked
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
