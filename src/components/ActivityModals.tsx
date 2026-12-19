@@ -578,3 +578,32 @@ export const ActivationStepModal: React.FC<{
     4: {
       question: '10-15m Live Demo: Which iNSIGHTS tools do you show inside the AI Student OS?',
       options: [
+        'Upload a chapter PDF in Document Intelligence for a 5-question quiz, then show AI Deep Search citations and Multilingual Search.',
+        'Show one unverified chatbot paragraph and tell students never to check their textbook.',
+      ],
+      correct: 0,
+      boost: 10,
+      hint: 'Show how Document Intelligence, Deep Search, and Multilingual Search support real study.',
+    },
+    5: {
+      question: '15-28m CRAFT Battle: A team typed "Help me study Science." Which CRAFT upgrade wins?',
+      options: [
+        'I am in Class 9. Act as a patient tutor. Explain Newton\'s Third Law in 3 simple steps with a sports example, and ask me 1 check question.',
+        'Tell me science fast please.',
+      ],
+      correct: 0,
+      boost: 10,
+      hint: 'Pick the prompt that includes Context, Role, Action, Format, and Tone.',
+    },
+    6: {
+      question: '28-37m Hallucination Check: Which AI claim should the class flag and fix right away?',
+      options: [
+        '"Sir C.V. Raman won the Nobel Prize in 1935" (with no textbook or source check).',
+        '"Pure water boils at 100 degrees Celsius at standard sea-level pressure."',
+      ],
+      correct: 0,
+      boost: 9,
+      hint: 'C.V. Raman won the Nobel Prize in 1930, not 1935. Spot the wrong year.',
+    },
+    7: {
+      question: '37-42m Q&A & Sprint: A student asks "Should I paste my home address to write a school letter faster?"',
