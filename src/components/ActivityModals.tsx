@@ -810,3 +810,32 @@ export const MissionBoardModal: React.FC<{
           <div>
             <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">Mission Board</h2>
             <p className="font-mono-game text-xs text-[#A1A1AA]">
+              {progress.completedMissions.length} of {MISSIONS.length} missions completed
+            </p>
+          </div>
+          <button onClick={onClose} className="font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]">
+            Close
+          </button>
+        </div>
+
+        <div className="space-y-2.5">
+          {MISSIONS.map((m) => {
+            const done = progress.completedMissions.includes(m.id);
+            const open = isUnlocked(m.world);
+            return (
+              <div
+                key={m.id}
+                className={`flex flex-col gap-3 border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                  done
+                    ? 'border-[#35B982] bg-[#131C19]'
+                    : open
+                      ? 'border-[#292C37] bg-[#191C26]'
+                      : 'border-[#1F222C] bg-[#0F1118] opacity-65'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-2 font-mono-game text-xs">
+                    <span className={done ? 'text-[#35B982]' : open ? 'text-[#FF2D85]' : 'text-[#A1A1AA]'}>
+                      {done ? 'Completed' : open ? 'Available' : 'Locked'}
+                    </span>
+                    <span className="text-[#52586B]">·</span>
