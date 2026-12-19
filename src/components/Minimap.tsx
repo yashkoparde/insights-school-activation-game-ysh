@@ -1,0 +1,24 @@
+import React from 'react';
+import { MinimapState } from '../game/engine';
+
+interface MinimapProps {
+  state: MinimapState | null;
+  onExpandMap: () => void;
+}
+
+export const Minimap: React.FC<MinimapProps> = ({ state, onExpandMap }) => {
+  if (!state) return null;
+  const { world, playerX, playerY, playerDir } = state;
+  const mapW = 156;
+  const scale = mapW / world.width;
+  const mapH = Math.round(world.height * scale);
+
+  const dirAngle =
+    playerDir === 'right' ? 0 : playerDir === 'down' ? 90 : playerDir === 'left' ? 180 : -90;
+
+  return (
+    <button
+      onClick={onExpandMap}
+      title="Open India Expansion Map"
+      className="group pointer-events-auto block border border-[#292C37] bg-[#12141C]/95 p-1.5 text-left hover:border-[#E60067] transition-colors"
+    >
