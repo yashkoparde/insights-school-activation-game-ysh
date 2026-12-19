@@ -491,3 +491,32 @@ export const TrainingModal: React.FC<{
             Voice
           </button>
         </div>
+        <p className="mt-3 text-sm leading-relaxed text-[#E4E4E7]">{info.body}</p>
+        <ul className="mt-4 space-y-2 border-t border-[#292C37] pt-4 text-xs text-[#A1A1AA]">
+          {info.checklist.map((line, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <span className="font-mono-game text-[#FF2D85]">0{i + 1}.</span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex justify-end gap-3">
+          <button onClick={onClose} className="px-4 py-2 font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]">
+            Close
+          </button>
+          <button
+            disabled={!canConfirm}
+            onClick={() => {
+              gameAudio.playCorrect();
+              onCompleteStep(stepId);
+              onClose();
+            }}
+            className="bg-[#E60067] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7] hover:bg-[#FF2D85] disabled:opacity-40"
+          >
+            {info.action}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
