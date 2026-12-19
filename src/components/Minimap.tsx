@@ -70,3 +70,27 @@ export const Minimap: React.FC<MinimapProps> = ({ state, onExpandMap }) => {
           .filter((z) => z.highlight)
           .map((z) => (
             <rect
+              key={z.id}
+              x={z.x - 24}
+              y={z.y - 24}
+              width="48"
+              height="48"
+              fill="#FF2D85"
+              stroke="#F5F5F7"
+              strokeWidth="10"
+            />
+          ))}
+
+        {/* NPCs */}
+        {world.npcs.map((n) => (
+          <circle key={n.id} cx={n.x} cy={n.y} r="18" fill={n.hasQuest ? '#FF2D85' : '#35B982'} />
+        ))}
+
+        {/* Player live position + facing arrow */}
+        <g transform={`translate(${playerX}, ${playerY}) rotate(${dirAngle})`}>
+          <polygon points="34,0 -22,-22 -12,0 -22,22" fill="#F5F5F7" stroke="#090A0F" strokeWidth="8" />
+        </g>
+      </svg>
+    </button>
+  );
+};
