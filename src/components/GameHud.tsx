@@ -100,3 +100,28 @@ export const GameHud: React.FC<GameHudProps> = ({
     if (dist > maxR) {
       dx = (dx / dist) * maxR;
       dy = (dy / dist) * maxR;
+    }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    onJoystickChange(dx / maxR, dy / maxR);
+  };
+
+  const handleTouchEnd = () => {
+    if (joyKnobRef.current) {
+      joyKnobRef.current.style.transform = 'translate(0px, 0px)';
+    }
+    onJoystickChange(0, 0);
+  };
+
+  return (
+    <>
+      {/* Top Bar */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-4">
+        {/* Top-left: Logo + World Name */}
+        <div className="pointer-events-auto border border-[#292C37] bg-[#12141C]/95 px-3.5 py-2">
+          <div className="font-display text-base font-bold tracking-tight text-[#F5F5F7] whitespace-nowrap">
+            iNSIGHTS AI
+          </div>
+          <div className="font-mono-game text-[11px] text-[#A1A1AA] whitespace-nowrap">
+            {worldName} · {worldSubtitle}
+          </div>
+        </div>
