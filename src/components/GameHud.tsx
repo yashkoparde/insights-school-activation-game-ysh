@@ -74,3 +74,29 @@ export const GameHud: React.FC<GameHudProps> = ({
   onOpenMap,
   onOpenGuide,
   onOpenChecklist,
+  onOpenPause,
+  onToggleAudio,
+  onToggleAmbient,
+  onToggleArrows,
+  onJoystickChange,
+}) => {
+  const levelInfo = getLevelInfo(progress.xp);
+  const objective = getCurrentObjectiveText(progress);
+  const joyBaseRef = useRef<HTMLDivElement>(null);
+  const joyKnobRef = useRef<HTMLDivElement>(null);
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const base = joyBaseRef.current;
+    const knob = joyKnobRef.current;
+    const touch = e.targetTouches[0] || e.touches[0];
+    if (!base || !knob || !touch) return;
+    const rect = base.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let dx = touch.clientX - cx;
+    let dy = touch.clientY - cy;
+    const maxR = rect.width * 0.36;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxR) {
+      dx = (dx / dist) * maxR;
+      dy = (dy / dist) * maxR;
