@@ -49,3 +49,28 @@ function getCurrentObjectiveText(p: GameProgress): string {
   if (!p.activationCompleted) {
     if (p.currentWorld !== 'activation') return 'Deploy from the Operations Board to start activation.';
     const obj = ACTIVATION_OBJECTIVES[Math.min(p.activationStep, 8)];
+    return `Step ${p.activationStep + 1}/9: ${obj.title}`;
+  }
+  if (!p.endingSeen) {
+    return 'Belagavi workshop done! Open Map Table at HQ to submit presentation & get certificate.';
+  }
+  return 'Belagavi complete & certificate unlocked. Connect to launch in other cities.';
+}
+
+function formatTime(secs: number): string {
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+export const GameHud: React.FC<GameHudProps> = ({
+  progress,
+  worldName,
+  worldSubtitle,
+  nearZone,
+  minimapState,
+  showArrows,
+  onInteract,
+  onOpenMap,
+  onOpenGuide,
+  onOpenChecklist,
