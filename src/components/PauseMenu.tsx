@@ -126,3 +126,29 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({
                   </button>
                   <button
                     onClick={onResetConfirm}
+                    className="bg-[#E7AD55] px-3 py-1.5 font-mono-game text-xs font-semibold text-[#090A0F]"
+                  >
+                    Confirm Reset
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === 'achievements' && (
+          <div className="space-y-2.5">
+            {ACHIEVEMENTS.map((a) => {
+              const unlocked = progress.achievements.includes(a.id);
+              return (
+                <div
+                  key={a.id}
+                  className={`flex items-start justify-between gap-3 border p-3.5 ${
+                    unlocked
+                      ? 'border-[#35B982] bg-[#131C19]'
+                      : 'border-[#292C37] bg-[#191C26] opacity-65'
+                  }`}
+                >
+                  <div>
+                    <p className="flex items-center gap-2 font-display text-base font-semibold text-[#F5F5F7]">
+                      <Award className={`h-4 w-4 ${unlocked ? 'text-[#35B982]' : 'text-[#52586B]'}`} />
