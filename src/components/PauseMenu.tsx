@@ -75,3 +75,28 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({
 
         {tab === 'menu' && (
           <div className="space-y-2.5">
+            <button
+              onClick={onResume}
+              className="w-full bg-[#E60067] py-3 font-mono-game text-xs font-semibold uppercase text-[#F5F5F7] hover:bg-[#FF2D85]"
+            >
+              Resume Game
+            </button>
+            <button
+              onClick={onOpenJournal}
+              className="w-full border border-[#292C37] bg-[#191C26] py-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+            >
+              Mission Journal ({progress.completedMissions.length}/{MISSIONS.length})
+            </button>
+            <button
+              onClick={onOpenMap}
+              className="w-full border border-[#292C37] bg-[#191C26] py-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+            >
+              {progress.activationCompleted
+                ? 'Submit Presentation & Certificate'
+                : 'Belagavi Activation Map'}
+            </button>
+            <button
+              onClick={onMainMenu}
+              className="w-full border border-[#292C37] bg-[#191C26] py-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+            >
+              Main Menu
