@@ -152,3 +152,28 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({
                   <div>
                     <p className="flex items-center gap-2 font-display text-base font-semibold text-[#F5F5F7]">
                       <Award className={`h-4 w-4 ${unlocked ? 'text-[#35B982]' : 'text-[#52586B]'}`} />
+                      {a.title}
+                    </p>
+                    <p className="mt-1 text-xs text-[#A1A1AA]">{a.description}</p>
+                  </div>
+                  <span className={`font-mono-game text-[11px] shrink-0 ${unlocked ? 'text-[#35B982]' : 'text-[#52586B]'}`}>
+                    {unlocked ? <Check className="h-4 w-4" /> : 'Locked'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {tab === 'travel' && (
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {WORLD_LABELS.map((w) => {
+              const open = progress.unlockedWorlds.includes(w.id);
+              const isHere = progress.currentWorld === w.id;
+              return (
+                <button
+                  key={w.id}
+                  disabled={!open}
+                  onClick={() => {
+                    gameAudio.playSelect();
+                    onTravelWorld(w.id);
