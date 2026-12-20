@@ -150,3 +150,29 @@ export const GameHud: React.FC<GameHudProps> = ({
             }}
             title="iNSIGHTS School Field Guide"
             aria-label="Open Field Guide"
+            className="flex h-10 items-center gap-1.5 border border-[#292C37] bg-[#12141C]/95 px-2.5 sm:px-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067] whitespace-nowrap shrink-0"
+          >
+            <BookOpen className="h-4 w-4 text-[#35B982]" />
+            <span className="hidden md:inline">Guide</span>
+          </button>
+
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
+              onOpenChecklist();
+            }}
+            title="Live Presenter Checklist & 45-Min Timer"
+            aria-label="Open Live Presenter Checklist"
+            className="flex h-10 items-center gap-1.5 border border-[#292C37] bg-[#12141C]/95 px-2.5 sm:px-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067] whitespace-nowrap shrink-0"
+          >
+            <ClipboardCheck className="h-4 w-4 text-[#E7AD55]" />
+            <span className="hidden md:inline">Checklist</span>
+          </button>
+
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
+              onOpenMap();
+            }}
+            title="Open India Map"
+            aria-label="Open India Map"
