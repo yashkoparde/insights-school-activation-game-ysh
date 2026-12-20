@@ -201,3 +201,28 @@ export const GameHud: React.FC<GameHudProps> = ({
             title={progress.ambientEnabled ? 'Mute ambient pulse' : 'Enable ambient pulse'}
             aria-label="Toggle ambient sound"
             className={`hidden h-10 w-10 items-center justify-center border bg-[#12141C]/95 transition-colors sm:flex shrink-0 ${
+              progress.ambientEnabled && progress.audioEnabled
+                ? 'border-[#35B982] text-[#35B982]'
+                : 'border-[#292C37] text-[#A1A1AA]'
+            }`}
+          >
+            <Music className="h-4 w-4" />
+          </button>
+
+          <button
+            onClick={onToggleAudio}
+            title={progress.audioEnabled ? 'Mute audio' : 'Unmute audio'}
+            aria-label={progress.audioEnabled ? 'Mute audio' : 'Unmute audio'}
+            className="flex h-10 w-10 items-center justify-center border border-[#292C37] bg-[#12141C]/95 text-[#F5F5F7] hover:border-[#E60067] shrink-0"
+          >
+            {progress.audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 text-[#A1A1AA]" />}
+          </button>
+
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
+              onOpenPause();
+            }}
+            aria-label="Open Pause Menu"
+            className="flex h-10 items-center gap-1.5 border border-[#292C37] bg-[#12141C]/95 px-2.5 sm:px-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067] whitespace-nowrap shrink-0"
+          >
