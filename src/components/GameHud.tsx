@@ -125,3 +125,28 @@ export const GameHud: React.FC<GameHudProps> = ({
             {worldName} · {worldSubtitle}
           </div>
         </div>
+
+        {/* Top-right: Level/XP + Functional Buttons */}
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+          <div className="hidden border border-[#292C37] bg-[#12141C]/95 px-3.5 py-2 lg:block">
+            <div className="flex items-baseline justify-between gap-4 font-mono-game text-xs">
+              <span className="text-[#F5F5F7]">
+                Lv {levelInfo.current.level} · {levelInfo.current.title}
+              </span>
+              <span className="text-[#FF2D85]">{progress.xp} XP</span>
+            </div>
+            <div className="mt-1.5 h-1.5 w-40 bg-[#191C26]">
+              <div
+                className="h-full bg-[#E60067] transition-all duration-300"
+                style={{ width: `${levelInfo.progressPct}%` }}
+              />
+            </div>
+          </div>
+
+          <button
+            onClick={() => {
+              gameAudio.playSelect();
+              onOpenGuide();
+            }}
+            title="iNSIGHTS School Field Guide"
+            aria-label="Open Field Guide"
