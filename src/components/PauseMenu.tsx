@@ -177,3 +177,29 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({
                   onClick={() => {
                     gameAudio.playSelect();
                     onTravelWorld(w.id);
+                  }}
+                  className={`flex items-center justify-between border p-3 text-left font-mono-game text-xs ${
+                    isHere
+                      ? 'border-[#FF2D85] bg-[#21141F] text-[#F5F5F7]'
+                      : open
+                        ? 'border-[#292C37] bg-[#191C26] text-[#F5F5F7] hover:border-[#E60067]'
+                        : 'border-[#1F222C] bg-[#0F1118] text-[#52586B]'
+                  }`}
+                >
+                  <span>{w.label}</span>
+                  {open ? (
+                    <span className={isHere ? 'text-[#FF2D85]' : 'text-[#35B982]'}>
+                      {isHere ? 'Here' : 'Go'}
+                    </span>
+                  ) : (
+                    <Lock className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
