@@ -226,3 +226,29 @@ export const GameHud: React.FC<GameHudProps> = ({
             aria-label="Open Pause Menu"
             className="flex h-10 items-center gap-1.5 border border-[#292C37] bg-[#12141C]/95 px-2.5 sm:px-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067] whitespace-nowrap shrink-0"
           >
+            <Menu className="h-4 w-4" />
+            <span className="hidden md:inline">Menu</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Left Side: Current Objective Tracker + Live Classroom Meters */}
+      <div className="pointer-events-none fixed left-3 top-[74px] z-20 max-w-[260px] sm:left-4 sm:top-[84px]">
+        <div className="border border-[#292C37] bg-[#12141C]/92 px-3.5 py-2.5">
+          <p className="font-mono-game text-[10px] uppercase tracking-wider text-[#FF2D85]">
+            Active Objective
+          </p>
+          <p className="mt-1 text-xs leading-snug text-[#F5F5F7]">{objective}</p>
+        </div>
+
+        {progress.currentWorld === 'activation' && !progress.activationCompleted && (
+          <div className="mt-2 border border-[#292C37] bg-[#12141C]/92 px-3.5 py-2.5 font-mono-game text-[11px]">
+            <div className="flex justify-between gap-3">
+              <span className="text-[#A1A1AA]">Session Time</span>
+              <span className="text-[#F5F5F7]">{formatTime(progress.activationElapsedSeconds)}</span>
+            </div>
+            <div className="mt-2 flex justify-between gap-3">
+              <span className="text-[#A1A1AA]">Engagement (Sim)</span>
+              <span className="text-[#35B982]">{progress.activationEngagement}%</span>
+            </div>
+            <div className="mt-1 h-1.5 w-full bg-[#191C26]">
