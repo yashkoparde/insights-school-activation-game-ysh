@@ -100,3 +100,29 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({
               className="w-full border border-[#292C37] bg-[#191C26] py-3 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
             >
               Main Menu
+            </button>
+
+            {!confirmReset ? (
+              <button
+                onClick={() => {
+                  gameAudio.playSelect();
+                  setConfirmReset(true);
+                }}
+                className="w-full border border-[#292C37] py-2.5 font-mono-game text-xs text-[#A1A1AA] hover:border-[#E7AD55] hover:text-[#E7AD55]"
+              >
+                Reset Progress
+              </button>
+            ) : (
+              <div className="border border-[#E7AD55] bg-[#1F1A12] p-4">
+                <p className="text-xs text-[#F5F5F7]">
+                  Are you sure? This erases all saved XP, achievements, and unlocked worlds from this browser.
+                </p>
+                <div className="mt-3 flex gap-2 justify-end">
+                  <button
+                    onClick={() => setConfirmReset(false)}
+                    className="border border-[#292C37] px-3 py-1.5 font-mono-game text-xs text-[#F5F5F7]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={onResetConfirm}
