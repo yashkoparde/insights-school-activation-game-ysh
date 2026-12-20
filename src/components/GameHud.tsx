@@ -23,3 +23,29 @@ interface GameHudProps {
   onToggleArrows: () => void;
   onJoystickChange: (x: number, y: number) => void;
 }
+
+function getCurrentObjectiveText(p: GameProgress): string {
+  if (!p.introAccepted) return 'Speak to the Mission Director in Headquarters.';
+  if (!p.discoveryCompleted) {
+    if (p.currentWorld !== 'discovery') return 'Use the Research Desk to visit Belagavi schools.';
+    if (p.inspectedSchools.length < 3) {
+      return `Investigate demo schools (${p.inspectedSchools.length}/3 inspected).`;
+    }
+    return 'Visit the School Selection Desk to pick the best match.';
+  }
+  if (!p.outreachCompleted) {
+    if (p.currentWorld !== 'outreach') return 'Exit south from HQ to meet the school coordinator.';
+    if (!p.outreachDialogueComplete) return 'Answer Mrs. Kulkarni’s program questions.';
+    return `Complete the approval checklist (${p.approvalChecklist.length}/7).`;
+  }
+  if (!p.curriculumCompleted) {
+    if (p.currentWorld !== 'curriculum') return 'Enter the Curriculum Lab inside HQ.';
+    return `Complete curriculum modules (${p.completedModules.length}/7).`;
+  }
+  if (!p.trainingCompleted) {
+    if (p.currentWorld !== 'training') return 'Enter the Presenter Training Room.';
+    return `Finish presenter readiness (${p.trainingSteps.length}/6).`;
+  }
+  if (!p.activationCompleted) {
+    if (p.currentWorld !== 'activation') return 'Deploy from the Operations Board to start activation.';
+    const obj = ACTIVATION_OBJECTIVES[Math.min(p.activationStep, 8)];
