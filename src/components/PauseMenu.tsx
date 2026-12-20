@@ -49,3 +49,29 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({
           <button
             onClick={onResume}
             className="font-mono-game text-xs text-[#FF2D85] hover:underline"
+          >
+            Resume
+          </button>
+        </div>
+
+        <div className="mb-5 flex gap-1 border border-[#292C37] bg-[#0B0D14] p-1">
+          {(['menu', 'achievements', 'travel'] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => {
+                gameAudio.playSelect();
+                setTab(t);
+              }}
+              className={`flex-1 py-2 font-mono-game text-xs capitalize transition-colors ${
+                tab === t
+                  ? 'bg-[#E60067] text-[#F5F5F7]'
+                  : 'text-[#A1A1AA] hover:text-[#F5F5F7]'
+              }`}
+            >
+              {t === 'travel' ? 'Locations' : t}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'menu' && (
+          <div className="space-y-2.5">
