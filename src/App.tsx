@@ -133,3 +133,37 @@ export default function App() {
           window.setTimeout(() => {
             gameAudio.playAchievement();
             pushToast(`Level ${info.level} Reached`, info.title, 'warning');
+          }, 260);
+        }
+        return next;
+      });
+      if (burstText) {
+        engineRef.current?.spawnPlayerBurst(burstColor, burstText);
+      }
+    },
+    [pushToast]
+  );
+
+  const travelToWorld = useCallback(
+    (worldId: WorldId) => {
+      const current = progressRef.current;
+      const worldDef = buildWorld(worldId, current);
+      engineRef.current?.setWorld(worldDef, false);
+      setModal(null);
+      setScreen('PLAYING');
+      mutateProgress((p) => ({
+        ...p,
+        currentWorld: worldId,
+        playerX: worldDef.spawnX,
+        playerY: worldDef.spawnY,
+        unlockedWorlds: p.unlockedWorlds.includes(worldId)
+          ? p.unlockedWorlds
+          : [...p.unlockedWorlds, worldId],
+      }));
+      pushToast(worldDef.name, worldDef.subtitle, 'neutral');
+    },
+    [mutateProgress, pushToast]
+  );
+
+  const handleAction = useCallback(
+    (action: string) => {
