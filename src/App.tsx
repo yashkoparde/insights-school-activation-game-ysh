@@ -201,3 +201,37 @@ export default function App() {
                     : {
                         text: 'Belagavi is complete. Open the HQ Map Table to submit your presentation and claim your certificate.',
                         voiceId: 'director_tip_expansion',
+                      };
+          setModal({
+            type: 'DIALOGUE',
+            dialogueId: 'generic',
+            speaker: 'Mission Director',
+            lines: [tipInfo.text],
+            voiceId: tipInfo.voiceId,
+          });
+        }
+        return;
+      }
+
+      if (action === 'open_mission_board') {
+        setModal({ type: 'MISSION_BOARD' });
+        return;
+      }
+
+      if (action === 'open_india_map') {
+        setModal({ type: 'INDIA_MAP' });
+        return;
+      }
+
+      if (action === 'go_hq') {
+        travelToWorld('hq');
+        return;
+      }
+
+      if (action === 'go_discovery') {
+        if (!p.introAccepted) {
+          pushToast('Briefing Needed', 'Speak with the Mission Director first.', 'warning');
+          return;
+        }
+        travelToWorld('discovery');
+        return;
