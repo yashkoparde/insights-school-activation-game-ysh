@@ -505,3 +505,37 @@ export default function App() {
     }
   };
 
+  const handleResetProgress = () => {
+    const fresh = resetSavedProgress();
+    setProgress(fresh);
+    setActivationSeconds(0);
+    setSaveExists(false);
+    setModal(null);
+    engineRef.current?.setWorld(buildWorld('hq', fresh), false);
+    setScreen('TITLE');
+    pushToast('Progress Reset', 'Saved game cleared.', 'neutral');
+  };
+
+  const hudProgress = useMemo(
+    () => ({ ...progress, activationElapsedSeconds: activationSeconds }),
+    [progress, activationSeconds]
+  );
+
+  return (
+    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#090A0F] touch-none select-none">
+      <canvas ref={canvasRef} className="block h-full w-full touch-none select-none" />
+
+      {screen === 'TITLE' && (
+        <TitleScreen
+          hasSave={saveExists}
+          onNewGame={handleStartNewGame}
+          onContinue={handleContinueGame}
+          onResetSave={handleResetProgress}
+        />
+      )}
+
+      {screen === 'PLAYING' && (
+        <GameHud
+          progress={hudProgress}
+          worldName={currentWorldDef.name}
+          worldSubtitle={currentWorldDef.subtitle}
