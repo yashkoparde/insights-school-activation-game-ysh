@@ -370,3 +370,37 @@ export default function App() {
       }
 
       if (action.startsWith('act_step_')) {
+        const reqStep = Number(action.replace('act_step_', ''));
+        if (p.activationCompleted) {
+          setModal({
+            type: 'DIALOGUE',
+            dialogueId: 'generic',
+            speaker: 'Activation Complete',
+            lines: [
+              'First classroom activated. Head back to Headquarters and inspect the India Expansion Map to grow the network.',
+            ],
+            voiceId: 'act_complete',
+          });
+          return;
+        }
+        if (reqStep !== p.activationStep) {
+          pushToast('Follow Sequence', `Complete Step ${p.activationStep + 1} first.`, 'warning');
+          return;
+        }
+        setModal({ type: 'ACTIVATION_ACTION', step: reqStep });
+      }
+    },
+    [mutateProgress, pushToast, travelToWorld]
+  );
+
+  // Initialize Canvas engine once
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const initialWorld = buildWorld(progressRef.current.currentWorld, progressRef.current);
+    const engine = new GameCanvasEngine(
+      canvas,
+      initialWorld,
+      {
+        onInteract: (action) => handleAction(action),
+        onNearInteractableChange: (zone) => setNearZone(zone),
