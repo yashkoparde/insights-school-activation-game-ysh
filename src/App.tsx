@@ -167,3 +167,37 @@ export default function App() {
 
   const handleAction = useCallback(
     (action: string) => {
+      const p = progressRef.current;
+
+      if (action === 'npc_director') {
+        if (!p.introAccepted) {
+          setModal({ type: 'DIALOGUE', dialogueId: 'intro' });
+        } else {
+          const tipInfo: { text: string; voiceId: import('./game/audio').VoiceId } = !p.discoveryCompleted
+            ? {
+                text: 'Head to the Research Desk to inspect our three demo schools in Belagavi.',
+                voiceId: 'director_tip_discovery',
+              }
+            : !p.outreachCompleted
+              ? {
+                  text: 'Take the south exit to meet Mrs. Kulkarni and lock the 45-minute timetable.',
+                  voiceId: 'director_tip_outreach',
+                }
+              : !p.curriculumCompleted
+                ? {
+                    text: 'Step into the Curriculum Lab and complete all seven school-grade AI modules.',
+                    voiceId: 'director_tip_curriculum',
+                  }
+                : !p.trainingCompleted
+                  ? {
+                      text: 'Run through the Presenter Training Room and pass the mock classroom Q&A.',
+                      voiceId: 'director_tip_training',
+                    }
+                  : !p.activationCompleted
+                    ? {
+                        text: 'Deploy from the Operations Board to run your first live school activation.',
+                        voiceId: 'director_tip_activation',
+                      }
+                    : {
+                        text: 'Belagavi is complete. Open the HQ Map Table to submit your presentation and claim your certificate.',
+                        voiceId: 'director_tip_expansion',
