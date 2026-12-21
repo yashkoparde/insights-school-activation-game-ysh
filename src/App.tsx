@@ -235,3 +235,37 @@ export default function App() {
         }
         travelToWorld('discovery');
         return;
+      }
+
+      if (action === 'hq_south_exit') {
+        if (!p.introAccepted) {
+          pushToast('Briefing Needed', 'Speak with the Mission Director first.', 'warning');
+          return;
+        }
+        if (!p.discoveryCompleted) {
+          travelToWorld('discovery');
+        } else if (!p.outreachCompleted) {
+          travelToWorld('outreach');
+        } else if (!p.curriculumCompleted) {
+          travelToWorld('curriculum');
+        } else if (!p.trainingCompleted) {
+          travelToWorld('training');
+        } else {
+          travelToWorld('activation');
+        }
+        return;
+      }
+
+      if (action === 'go_curriculum' || action === 'hq_curriculum') {
+        if (!p.unlockedWorlds.includes('curriculum')) {
+          pushToast('Lab Locked', 'Complete School Outreach and Approval first.', 'warning');
+          return;
+        }
+        travelToWorld('curriculum');
+        return;
+      }
+
+      if (action === 'go_training') {
+        if (!p.unlockedWorlds.includes('training')) {
+          pushToast('Training Locked', 'Finish all 7 Curriculum Lab modules first.', 'warning');
+          return;
