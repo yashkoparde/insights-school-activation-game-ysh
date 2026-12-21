@@ -438,3 +438,37 @@ export default function App() {
       progress.curriculumCompleted,
       progress.trainingSteps,
       progress.trainingCompleted,
+      progress.activationStep,
+      progress.activationCompleted,
+      progress.unlockedWorlds,
+    ]
+  );
+
+  // Keep dynamic world markers synced whenever world metadata changes
+  useEffect(() => {
+    engineRef.current?.updateWorldMetadata(currentWorldDef);
+  }, [currentWorldDef]);
+
+  // Live session timer during World 06 activation
+  useEffect(() => {
+    if (
+      screen !== 'PLAYING' ||
+      progress.currentWorld !== 'activation' ||
+      progress.activationCompleted
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setActivationSeconds((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [screen, progress.currentWorld, progress.activationCompleted]);
+
+  // Global ESC key handler
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (modalRef.current) {
+          setModal(null);
+          return;
+        }
