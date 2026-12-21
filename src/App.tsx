@@ -99,3 +99,37 @@ export default function App() {
     return () => window.removeEventListener('beforeunload', persistPosition);
   }, []);
 
+  useEffect(() => {
+    screenRef.current = screen;
+    modalRef.current = modal;
+    engineRef.current?.setControlsLocked(screen !== 'PLAYING' || modal !== null);
+  }, [screen, modal]);
+
+  const pushToast = useCallback(
+    (title: string, detail?: string, tone: ToastItem['tone'] = 'accent') => {
+      const id = toastIdRef.current++;
+      setToasts((prev) => [...prev.slice(-3), { id, title, detail, tone }]);
+      window.setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 3800);
+    },
+    []
+  );
+
+  const mutateProgress = useCallback(
+    (updater: (prev: GameProgress) => GameProgress, burstText?: string, burstColor = '#FF2D85') => {
+      setProgress((prev) => {
+        const merged: GameProgress = {
+          ...prev,
+          playerX: progressRef.current.playerX,
+          playerY: progressRef.current.playerY,
+          activationElapsedSeconds: activationSecondsRef.current,
+        };
+        const next = updater(merged);
+        const prevLv = getLevelInfo(merged.xp).current.level;
+        const nextLv = getLevelInfo(next.xp).current.level;
+        if (nextLv > prevLv) {
+          const info = getLevelInfo(next.xp).current;
+          window.setTimeout(() => {
+            gameAudio.playAchievement();
+            pushToast(`Level ${info.level} Reached`, info.title, 'warning');
