@@ -302,3 +302,37 @@ export default function App() {
         if (!p.inspectedSchools.includes(schoolId)) {
           const nextCount = Math.min(3, p.inspectedSchools.length + 1);
           mutateProgress(
+            (prev) => ({
+              ...prev,
+              inspectedSchools: prev.inspectedSchools.includes(schoolId)
+                ? prev.inspectedSchools
+                : [...prev.inspectedSchools, schoolId],
+            }),
+            '+Profile',
+            '#FF2D85'
+          );
+          pushToast('School Profile Recorded', `${nextCount}/3 inspected`, 'accent');
+        }
+        setModal({ type: 'SCHOOL_PROFILE', schoolId });
+        return;
+      }
+
+      if (action === 'open_school_eval') {
+        setModal({ type: 'SCHOOL_EVALUATION' });
+        return;
+      }
+
+      if (action === 'open_outreach_dialogue') {
+        setModal({ type: 'OUTREACH_DIALOGUE' });
+        return;
+      }
+
+      if (action === 'open_approval_checklist') {
+        setModal({ type: 'APPROVAL_CHECKLIST' });
+        return;
+      }
+
+      if (action === 'open_curriculum_hub') {
+        setModal({ type: 'CURRICULUM_HUB' });
+        return;
+      }
