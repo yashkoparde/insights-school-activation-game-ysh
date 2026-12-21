@@ -336,3 +336,37 @@ export default function App() {
         setModal({ type: 'CURRICULUM_HUB' });
         return;
       }
+
+      if (action.startsWith('open_module_')) {
+        const modId = action.replace('open_module_', '') as CurriculumModuleId;
+        setModal({ type: 'CURRICULUM_MODULE', moduleId: modId });
+        return;
+      }
+
+      if (action.startsWith('train_')) {
+        const stepId = action.replace('train_', '') as
+          | 'review'
+          | 'slides'
+          | 'demo'
+          | 'practice'
+          | 'mock'
+          | 'feedback';
+        setModal({ type: 'TRAINING_STEP', stepId });
+        return;
+      }
+
+      if (action === 'act_screen_info') {
+        setModal({
+          type: 'DIALOGUE',
+          dialogueId: 'generic',
+          speaker: 'Classroom Screen',
+          lines: [
+            p.activationCompleted
+              ? 'Session finished! Return to Headquarters and open the India Expansion Map.'
+              : `Follow the active marker in sequence. Current objective: Step ${p.activationStep + 1} of 9.`,
+          ],
+        });
+        return;
+      }
+
+      if (action.startsWith('act_step_')) {
