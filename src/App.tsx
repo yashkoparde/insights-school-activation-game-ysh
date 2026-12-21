@@ -404,3 +404,37 @@ export default function App() {
       {
         onInteract: (action) => handleAction(action),
         onNearInteractableChange: (zone) => setNearZone(zone),
+        onPlayerMove: (x, y) => {
+          progressRef.current = { ...progressRef.current, playerX: x, playerY: y };
+        },
+        onMinimapTick: (state) => {
+          setMinimapState(state);
+        },
+      },
+      progressRef.current.playerX,
+      progressRef.current.playerY
+    );
+    engineRef.current = engine;
+    engine.setControlsLocked(true);
+    engine.start();
+
+    return () => {
+      engine.destroy();
+      engineRef.current = null;
+    };
+  }, [handleAction]);
+
+  const currentWorldDef = useMemo(
+    () => buildWorld(progress.currentWorld, progress),
+    [
+      progress.currentWorld,
+      progress.introAccepted,
+      progress.inspectedSchools,
+      progress.discoveryCompleted,
+      progress.outreachDialogueComplete,
+      progress.approvalChecklist,
+      progress.outreachCompleted,
+      progress.completedModules,
+      progress.curriculumCompleted,
+      progress.trainingSteps,
+      progress.trainingCompleted,
