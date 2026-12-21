@@ -66,3 +66,36 @@ export default function App() {
   const [activationSeconds, setActivationSeconds] = useState<number>(() => progress.activationElapsedSeconds);
 
   const progressRef = useRef(progress);
+  const screenRef = useRef(screen);
+  const modalRef = useRef(modal);
+  const activationSecondsRef = useRef(activationSeconds);
+  activationSecondsRef.current = activationSeconds;
+
+  useEffect(() => {
+    gameAudio.setEnabled(progress.audioEnabled);
+    gameAudio.setAmbient(progress.ambientEnabled);
+  }, [progress.audioEnabled, progress.ambientEnabled]);
+
+  useEffect(() => {
+    progressRef.current = progress;
+    if (screen !== 'TITLE') {
+      saveProgress({
+        ...progress,
+        activationElapsedSeconds: activationSecondsRef.current,
+      });
+      setSaveExists(true);
+    }
+  }, [progress, screen]);
+
+  useEffect(() => {
+    const persistPosition = () => {
+      if (screenRef.current === 'TITLE') return;
+      saveProgress({
+        ...progressRef.current,
+        activationElapsedSeconds: activationSecondsRef.current,
+      });
+    };
+    window.addEventListener('beforeunload', persistPosition);
+    return () => window.removeEventListener('beforeunload', persistPosition);
+  }, []);
+
