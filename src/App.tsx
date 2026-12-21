@@ -472,3 +472,36 @@ export default function App() {
           setModal(null);
           return;
         }
+        if (screenRef.current === 'PLAYING') {
+          setScreen('PAUSED');
+        } else if (screenRef.current === 'PAUSED') {
+          setScreen('PLAYING');
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const handleStartNewGame = () => {
+    const fresh = resetSavedProgress();
+    setProgress(fresh);
+    setActivationSeconds(0);
+    setSaveExists(true);
+    engineRef.current?.setWorld(buildWorld('hq', fresh), false);
+    setScreen('PLAYING');
+    setModal({ type: 'DIALOGUE', dialogueId: 'intro' });
+  };
+
+  const handleContinueGame = () => {
+    const saved = loadProgress();
+    setProgress(saved);
+    setActivationSeconds(saved.activationElapsedSeconds);
+    const w = buildWorld(saved.currentWorld, saved);
+    engineRef.current?.setWorld(w, false);
+    setScreen('PLAYING');
+    if (!saved.introAccepted) {
+      setModal({ type: 'DIALOGUE', dialogueId: 'intro' });
+    }
+  };
+
