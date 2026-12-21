@@ -269,3 +269,36 @@ export default function App() {
         if (!p.unlockedWorlds.includes('training')) {
           pushToast('Training Locked', 'Finish all 7 Curriculum Lab modules first.', 'warning');
           return;
+        }
+        travelToWorld('training');
+        return;
+      }
+
+      if (action === 'go_activation') {
+        if (!p.unlockedWorlds.includes('activation')) {
+          pushToast('Deployment Locked', 'Complete Presenter Training readiness first.', 'warning');
+          return;
+        }
+        travelToWorld('activation');
+        return;
+      }
+
+      if (action === 'npc_guide') {
+        setModal({
+          type: 'DIALOGUE',
+          dialogueId: 'generic',
+          speaker: 'Vikram',
+          lines: [
+            'Check all three fictional demo schools on this map before heading to the Selection Desk in the plaza.',
+            'Look at target grades, working projector access, and whether a 45-minute timetable slot is open.',
+          ],
+          voiceId: 'vikram_guide',
+        });
+        return;
+      }
+
+      if (action.startsWith('inspect_school_')) {
+        const schoolId = action.replace('inspect_', '');
+        if (!p.inspectedSchools.includes(schoolId)) {
+          const nextCount = Math.min(3, p.inspectedSchools.length + 1);
+          mutateProgress(
