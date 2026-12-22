@@ -78,3 +78,29 @@ export const IndiaSvgMap: React.FC<{
         const from = projectIndiaCoord(city.lat, city.lon);
         return city.connections.map((targetId, idx) => {
           const target = CITIES.find((c) => c.id === targetId);
+          if (!target) return null;
+          const to = projectIndiaCoord(target.lat, target.lon);
+          const active =
+            unlockedCities.includes(city.id) && unlockedCities.includes(target.id);
+          const midX = (from.x + to.x) / 2;
+          const midY = (from.y + to.y) / 2;
+          const ang = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+          return (
+            <g key={`${city.id}-${targetId}`}>
+              <line
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                stroke={active ? '#FF2D85' : '#292C37'}
+                strokeWidth={active ? 2 : 1.2}
+                strokeDasharray={active ? undefined : '4 4'}
+              />
+              {/* Directional midpoint chevron */}
+              <g transform={`translate(${midX.toFixed(1)}, ${midY.toFixed(1)}) rotate(${ang.toFixed(1)})`}>
+                <polygon
+                  points="4,0 -3,-3.5 -3,3.5"
+                  fill={active ? '#F5F5F7' : '#52586B'}
+                />
+              </g>
+              {active && (
