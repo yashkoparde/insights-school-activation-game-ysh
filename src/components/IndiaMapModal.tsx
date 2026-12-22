@@ -211,3 +211,30 @@ export const IndiaMapModal: React.FC<IndiaMapModalProps> = ({
             </h2>
             <p className="font-mono-game text-xs text-[#A1A1AA]">
               {belagaviDone
+                ? 'Belagavi is done. Time to bring the workshop to other cities.'
+                : 'Belagavi HQ · Complete the 45-minute school workshop to submit'}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            {belagaviDone && (
+              <button
+                onClick={() => {
+                  gameAudio.playMissionComplete();
+                  onViewEnding();
+                }}
+                className="flex items-center gap-2 bg-[#35B982] px-4 py-2 font-mono-game text-xs font-semibold uppercase text-[#090A0F] hover:bg-[#44cf94]"
+              >
+                <Award className="h-3.5 w-3.5" />
+                Submit & Get Certificate
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="border border-[#292C37] px-3.5 py-2 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+            >
+              Close Map
+            </button>
+          </div>
+        </div>
+
+        <div className="grid flex-1 grid-cols-1 overflow-y-auto game-scroll lg:grid-cols-[1.15fr_0.85fr]">
