@@ -641,3 +641,36 @@ export default function App() {
       )}
 
       {modal?.type === 'DIALOGUE' && modal.dialogueId === 'generic' && (
+        <IntroDialogueModal
+          speaker={modal.speaker || 'Note'}
+          role={currentWorldDef.name}
+          voiceId={modal.voiceId}
+          lines={modal.lines || []}
+          actionLabel="Continue"
+          onConfirm={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'SCHOOL_PROFILE' && (
+        <SchoolProfileModal schoolId={modal.schoolId} onClose={() => setModal(null)} />
+      )}
+
+      {modal?.type === 'SCHOOL_EVALUATION' && (
+        <SchoolEvaluationModal
+          inspectedSchools={progress.inspectedSchools}
+          alreadyDone={progress.discoveryCompleted}
+          onSelectBest={(schoolId) => {
+            gameAudio.playMissionComplete();
+            engineRef.current?.shake(5, 0.2);
+            mutateProgress(
+              (p) => ({
+                ...p,
+                selectedSchoolId: schoolId,
+                discoveryCompleted: true,
+                xp: p.completedMissions.includes('m_discovery') ? p.xp : p.xp + 100,
+                completedMissions: p.completedMissions.includes('m_discovery')
+                  ? p.completedMissions
+                  : [...p.completedMissions, 'm_discovery'],
+                unlockedWorlds: p.unlockedWorlds.includes('outreach')
+                  ? p.unlockedWorlds
+                  : [...p.unlockedWorlds, 'outreach'],
