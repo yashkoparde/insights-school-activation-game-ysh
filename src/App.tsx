@@ -539,3 +539,37 @@ export default function App() {
           progress={hudProgress}
           worldName={currentWorldDef.name}
           worldSubtitle={currentWorldDef.subtitle}
+          nearZone={modal ? null : nearZone}
+          minimapState={minimapState}
+          showArrows={showArrows}
+          onInteract={() => engineRef.current?.triggerInteract()}
+          onOpenMap={() => setModal({ type: 'INDIA_MAP' })}
+          onOpenGuide={() => setModal({ type: 'FIELD_GUIDE' })}
+          onOpenChecklist={() => setModal({ type: 'PRESENTER_CHECKLIST' })}
+          onOpenPause={() => setScreen('PAUSED')}
+          onToggleAudio={() => {
+            mutateProgress((p) => ({
+              ...p,
+              audioEnabled: !p.audioEnabled,
+            }));
+          }}
+          onToggleAmbient={() => {
+            gameAudio.unlock();
+            mutateProgress((p) => ({
+              ...p,
+              audioEnabled: true,
+              ambientEnabled: !p.ambientEnabled,
+            }));
+          }}
+          onToggleArrows={() => {
+            setShowArrows((prev) => {
+              const next = !prev;
+              engineRef.current?.setShowArrows(next);
+              return next;
+            });
+          }}
+          onJoystickChange={(x, y) => engineRef.current?.setJoystickVector(x, y)}
+        />
+      )}
+
+      {screen === 'PAUSED' && (
