@@ -131,3 +131,30 @@ export const IndiaSvgMap: React.FC<{
             key={city.id}
             onClick={() => onSelectCity && onSelectCity(city.id)}
             className={onSelectCity ? 'cursor-pointer' : undefined}
+          >
+            {unlocked && (
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r="7"
+                fill="none"
+                stroke="#FF2D85"
+                strokeWidth="1.2"
+                opacity="0.7"
+              >
+                <animate attributeName="r" from="6.5" to="16" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" from="0.75" to="0" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+            )}
+            {isSel && (
+              <rect
+                x={pt.x - 11}
+                y={pt.y - 11}
+                width="22"
+                height="22"
+                fill="none"
+                stroke="#F5F5F7"
+                strokeWidth="1.5"
+              />
+            )}
+            <circle
