@@ -708,3 +708,37 @@ export default function App() {
       )}
 
       {modal?.type === 'APPROVAL_CHECKLIST' && (
+        <ApprovalChecklistModal
+          dialogueDone={progress.outreachDialogueComplete}
+          checkedIds={progress.approvalChecklist}
+          completed={progress.outreachCompleted}
+          onToggleItem={(id) => {
+            const current = progressRef.current;
+            const alreadyComplete = current.outreachCompleted;
+            const nextList = current.approvalChecklist.includes(id)
+              ? current.approvalChecklist
+              : [...current.approvalChecklist, id];
+            const finishingNow = !alreadyComplete && nextList.length === APPROVAL_ITEMS.length;
+
+            mutateProgress(
+              (p) => {
+                const list = p.approvalChecklist.includes(id) ? p.approvalChecklist : [...p.approvalChecklist, id];
+                const fin = !p.outreachCompleted && list.length === APPROVAL_ITEMS.length;
+                return {
+                  ...p,
+                  approvalChecklist: list,
+                  outreachCompleted: fin || p.outreachCompleted,
+                  xp: fin ? p.xp + 250 : p.xp,
+                  completedMissions:
+                    fin && !p.completedMissions.includes('m_outreach')
+                      ? [...p.completedMissions, 'm_outreach']
+                      : p.completedMissions,
+                  unlockedWorlds:
+                    fin && !p.unlockedWorlds.includes('curriculum')
+                      ? [...p.unlockedWorlds, 'curriculum']
+                      : p.unlockedWorlds,
+                  achievements: fin ? addAchievement(p.achievements, 'SCHOOL_APPROVED') : p.achievements,
+                };
+              },
+              finishingNow ? '+250 XP' : undefined,
+              '#35B982'
