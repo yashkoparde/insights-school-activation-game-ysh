@@ -674,3 +674,37 @@ export default function App() {
                 unlockedWorlds: p.unlockedWorlds.includes('outreach')
                   ? p.unlockedWorlds
                   : [...p.unlockedWorlds, 'outreach'],
+                achievements: addAchievement(p.achievements, 'FIRST_CONTACT'),
+              }),
+              '+100 XP',
+              '#35B982'
+            );
+            setModal(null);
+            pushToast('Achievement Unlocked', 'First Contact · +100 XP', 'success');
+            pushToast('School Outreach Unlocked', 'Travel to Coordinator Office via HQ or Menu.', 'accent');
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'OUTREACH_DIALOGUE' && (
+        <OutreachDialogueModal
+          stage={progress.outreachDialogueStage}
+          rapport={progress.outreachRapport}
+          alreadyDone={progress.outreachDialogueComplete}
+          onAdvance={(nextStage, rapportDelta, completed) => {
+            mutateProgress((p) => ({
+              ...p,
+              outreachDialogueStage: nextStage,
+              outreachRapport: Math.max(20, Math.min(100, p.outreachRapport + rapportDelta)),
+              outreachDialogueComplete: completed || p.outreachDialogueComplete,
+            }));
+            if (completed) {
+              setModal({ type: 'APPROVAL_CHECKLIST' });
+            }
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'APPROVAL_CHECKLIST' && (
