@@ -238,3 +238,29 @@ export const IndiaMapModal: React.FC<IndiaMapModalProps> = ({
         </div>
 
         <div className="grid flex-1 grid-cols-1 overflow-y-auto game-scroll lg:grid-cols-[1.15fr_0.85fr]">
+          {/* Map Canvas */}
+          <div className="flex flex-col items-center justify-center border-b border-[#292C37] bg-[#0B0D14] p-4 lg:border-b-0 lg:border-r">
+            <IndiaSvgMap
+              unlockedCities={progress.unlockedCities}
+              selectedCityId={city.id}
+            />
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-5 font-mono-game text-[11px] text-[#A1A1AA]">
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#E60067]" />
+                Belagavi (Origin Hub)
+              </span>
+              <span>Other cities: Ready for activation</span>
+            </div>
+          </div>
+
+          {/* City & Submission Panel */}
+          <div className="flex flex-col justify-between gap-6 p-5 sm:p-6">
+            <div className="space-y-5">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="flex items-center gap-2 font-display text-3xl font-semibold text-[#F5F5F7]">
+                    <MapPin className="h-6 w-6 text-[#FF2D85]" />
+                    {city.name}
+                  </h3>
+                  <span className="font-mono-game text-xs text-[#A1A1AA]">{city.state}</span>
+                </div>
