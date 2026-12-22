@@ -25,3 +25,29 @@ export function projectIndiaCoord(lat: number, lon: number): { x: number; y: num
   const minLon = 67.2;
   const maxLon = 98.2;
   const minLat = 6.8;
+  const maxLat = 37.8;
+  const width = 460;
+  const height = 500;
+  const x = ((lon - minLon) / (maxLon - minLon)) * width;
+  const y = ((maxLat - lat) / (maxLat - minLat)) * height;
+  return { x, y };
+}
+
+export const IndiaSvgMap: React.FC<{
+  unlockedCities: string[];
+  selectedCityId?: string | null;
+  onSelectCity?: (id: string) => void;
+  compact?: boolean;
+}> = ({ unlockedCities, selectedCityId, onSelectCity, compact = false }) => {
+  const pathD =
+    INDIA_OUTLINE.map(([lon, lat], i) => {
+      const { x, y } = projectIndiaCoord(lat, lon);
+      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ') + ' Z';
+
+  return (
+    <svg
+      viewBox="0 0 460 500"
+      className={compact ? 'h-full w-full max-h-[340px]' : 'h-full w-full max-h-[520px]'}
+      role="img"
+      aria-label="Map of India showing Belagavi as the completed iNSIGHTS activation hub"
