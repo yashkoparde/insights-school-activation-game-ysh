@@ -104,3 +104,30 @@ export const IndiaSvgMap: React.FC<{
                 />
               </g>
               {active && (
+                <circle r="2.5" fill="#F5F5F7">
+                  <animateMotion
+                    dur={`${2.6 + idx * 0.5}s`}
+                    repeatCount="indefinite"
+                    path={`M${from.x.toFixed(1)},${from.y.toFixed(1)} L${to.x.toFixed(1)},${to.y.toFixed(1)}`}
+                  />
+                </circle>
+              )}
+            </g>
+          );
+        });
+      })}
+
+      {/* City Markers */}
+      {CITIES.map((city) => {
+        const pt = projectIndiaCoord(city.lat, city.lon);
+        const unlocked = unlockedCities.includes(city.id);
+        const isSel = selectedCityId === city.id;
+        const labelOffsetX = -10;
+        const textAnchor = 'end';
+        const labelOffsetY = 4;
+
+        return (
+          <g
+            key={city.id}
+            onClick={() => onSelectCity && onSelectCity(city.id)}
+            className={onSelectCity ? 'cursor-pointer' : undefined}
