@@ -573,3 +573,37 @@ export default function App() {
       )}
 
       {screen === 'PAUSED' && (
+        <PauseMenu
+          progress={hudProgress}
+          onResume={() => setScreen('PLAYING')}
+          onOpenJournal={() => {
+            setScreen('PLAYING');
+            setModal({ type: 'MISSION_BOARD' });
+          }}
+          onOpenMap={() => {
+            setScreen('PLAYING');
+            setModal({ type: 'INDIA_MAP' });
+          }}
+          onTravelWorld={(w) => travelToWorld(w)}
+          onResetConfirm={handleResetProgress}
+          onMainMenu={() => setScreen('TITLE')}
+        />
+      )}
+
+      {screen === 'ENDING' && (
+        <EndingScreen
+          progress={hudProgress}
+          onSavePlayerName={(name) => {
+            mutateProgress((p) => ({ ...p, playerName: name }));
+          }}
+          onPlayAgain={handleStartNewGame}
+          onReturnToMap={() => {
+            setScreen('PLAYING');
+            setModal({ type: 'INDIA_MAP' });
+          }}
+        />
+      )}
+
+      {modal?.type === 'DIALOGUE' && modal.dialogueId === 'intro' && (
+        <IntroDialogueModal
+          speaker="Mission Director"
