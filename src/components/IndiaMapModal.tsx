@@ -158,3 +158,29 @@ export const IndiaSvgMap: React.FC<{
               />
             )}
             <circle
+              cx={pt.x}
+              cy={pt.y}
+              r={unlocked ? 6.5 : 5}
+              fill={unlocked ? '#E60067' : '#292C37'}
+              stroke={unlocked ? '#FF2D85' : '#52586B'}
+              strokeWidth="2"
+            />
+            {unlocked && (
+              <circle cx={pt.x} cy={pt.y} r="2" fill="#F5F5F7" />
+            )}
+            <text
+              x={pt.x + labelOffsetX}
+              y={pt.y + labelOffsetY}
+              textAnchor={textAnchor}
+              fill={unlocked ? '#F5F5F7' : '#8A90A2'}
+              fontSize="11"
+              fontFamily="IBM Plex Mono, monospace"
+              fontWeight={isSel || unlocked ? '600' : '400'}
+            >
+              {city.name}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
