@@ -51,3 +51,30 @@ export const IndiaSvgMap: React.FC<{
       className={compact ? 'h-full w-full max-h-[340px]' : 'h-full w-full max-h-[520px]'}
       role="img"
       aria-label="Map of India showing Belagavi as the completed iNSIGHTS activation hub"
+    >
+      {/* Subtle coordinate graticule lines */}
+      {[100, 200, 300, 400].map((g) => (
+        <g key={g} opacity="0.22">
+          <line x1={g} y1={0} x2={g} y2={500} stroke="#292C37" strokeWidth="1" />
+          <line x1={0} y1={g} x2={460} y2={g} stroke="#292C37" strokeWidth="1" />
+        </g>
+      ))}
+
+      {/* Crisp minimal compass rose */}
+      <g transform="translate(414, 48)" opacity="0.8">
+        <line x1="0" y1="-16" x2="0" y2="16" stroke="#52586B" strokeWidth="1.2" />
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#52586B" strokeWidth="1.2" />
+        <polygon points="0,-18 -4,-9 4,-9" fill="#FF2D85" />
+        <text x="0" y="-22" textAnchor="middle" fill="#A1A1AA" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+          N
+        </text>
+      </g>
+
+      {/* Flat India silhouette */}
+      <path d={pathD} fill="#141722" stroke="#2F3548" strokeWidth="2" strokeLinejoin="round" />
+
+      {/* Network lines connecting unlocked cities with directional traveling dots */}
+      {CITIES.map((city) => {
+        const from = projectIndiaCoord(city.lat, city.lon);
+        return city.connections.map((targetId, idx) => {
+          const target = CITIES.find((c) => c.id === targetId);
