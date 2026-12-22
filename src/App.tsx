@@ -607,3 +607,37 @@ export default function App() {
       {modal?.type === 'DIALOGUE' && modal.dialogueId === 'intro' && (
         <IntroDialogueModal
           speaker="Mission Director"
+          role="iNSIGHTS AI Headquarters"
+          voiceId="director_intro"
+          lines={[
+            'Welcome to iNSIGHTS, the AI Student OS built for all students across school, college, and exam prep.',
+            'Students use AI Deep Search with citations, Document Intelligence for PDFs and notes, Multilingual Search in 10+ Indian languages, ARTH for money basics, and Creatya for presentations.',
+            'This campaign brings iNSIGHTS into schools with a focused 45-minute workshop on CRAFT prompting and fact-checking.',
+            'Start at the Research Desk to inspect three Belagavi demo schools and pick the best match for a 45-minute workshop.',
+          ]}
+          actionLabel="Accept First Mission"
+          onConfirm={() => {
+            gameAudio.playXp();
+            engineRef.current?.shake(3, 0.14);
+            mutateProgress(
+              (p) => ({
+                ...p,
+                introAccepted: true,
+                xp: p.completedMissions.includes('m_intro') ? p.xp : p.xp + 25,
+                completedMissions: p.completedMissions.includes('m_intro')
+                  ? p.completedMissions
+                  : [...p.completedMissions, 'm_intro'],
+                unlockedWorlds: p.unlockedWorlds.includes('discovery')
+                  ? p.unlockedWorlds
+                  : [...p.unlockedWorlds, 'discovery'],
+              }),
+              '+25 XP',
+              '#FF2D85'
+            );
+            setModal(null);
+            pushToast('Mission Accepted', 'Visit the Research Desk to explore Belagavi schools.', 'accent');
+          }}
+        />
+      )}
+
+      {modal?.type === 'DIALOGUE' && modal.dialogueId === 'generic' && (
