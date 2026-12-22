@@ -184,3 +184,30 @@ export const IndiaSvgMap: React.FC<{
       })}
     </svg>
   );
+};
+
+interface IndiaMapModalProps {
+  progress: GameProgress;
+  onViewEnding: () => void;
+  onClose: () => void;
+}
+
+export const IndiaMapModal: React.FC<IndiaMapModalProps> = ({
+  progress,
+  onViewEnding,
+  onClose,
+}) => {
+  const city = CITIES[0];
+  const unlocked = progress.unlockedCities.includes(city.id);
+  const belagaviDone = progress.activationCompleted;
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/85 p-3 sm:p-6">
+      <div className="animate-panel-in flex h-[90vh] w-full max-w-5xl flex-col border border-[#292C37] bg-[#12141C] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#292C37] px-5 py-4">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+              {belagaviDone ? 'Submit Finished Presentation' : 'Belagavi Activation Map'}
+            </h2>
+            <p className="font-mono-game text-xs text-[#A1A1AA]">
+              {belagaviDone
