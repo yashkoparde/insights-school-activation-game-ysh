@@ -320,3 +320,33 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                       <div className="border border-[#292C37] bg-[#12141C] px-3 py-2.5">
                         <p className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">
                           Rank & Score
+                        </p>
+                        <p className="mt-0.5 font-mono-game text-xs font-semibold text-[#F5F5F7]">
+                          {rankLabel} ({progress.xp} XP)
+                        </p>
+                      </div>
+                      <div className="border border-[#292C37] bg-[#12141C] px-3 py-2.5">
+                        <p className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">
+                          Issued On
+                        </p>
+                        <p className="mt-0.5 font-mono-game text-xs font-semibold text-[#F5F5F7]">
+                          {issuedDate}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Inside-Certificate One-Click WhatsApp Reach-Out */}
+                    <div className="mt-3 border border-[#25D366]/60 bg-[#131C19] px-4 py-3">
+                      <p className="text-xs font-medium text-[#E4E4E7]">
+                        Want to do this in your city or school? Connect:
+                      </p>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex items-center gap-1.5 font-mono-game text-sm font-bold text-[#25D366] hover:underline"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        {WHATSAPP_DISPLAY}
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
