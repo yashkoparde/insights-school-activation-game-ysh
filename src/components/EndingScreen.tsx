@@ -232,3 +232,33 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
               </h2>
               {beat >= 1 && (
                 <p className="animate-fade-in text-base font-medium text-[#E4E4E7]">
+                  CRAFT prompting, fact-checking, and 45-minute school workshops are ready to scale. Students leave with the 3-Word Code: ASK, CHECK, THINK.
+                </p>
+              )}
+            </div>
+
+            {/* Name Form or Generated Certificate */}
+            {editingName || !certName ? (
+              <form
+                onSubmit={handleGenerateCertificate}
+                className="border border-[#E60067]/60 bg-[#0B0D14] p-5 sm:p-6 space-y-4"
+              >
+                <div>
+                  <p className="font-mono-game text-xs uppercase tracking-wider text-[#FF2D85]">
+                    Step Final · Certificate Claim
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#F5F5F7]">
+                    Enter your name to generate your Game Completed Certificate
+                  </h3>
+                  <p className="mt-1 text-sm text-[#A1A1AA]">
+                    Your certificate records your Belagavi activation completion, final rank, and direct connect details.
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <input
+                    type="text"
+                    value={nameInput}
+                    onChange={(e) => {
+                      setNameInput(e.target.value);
+                      if (nameError) setNameError(false);
