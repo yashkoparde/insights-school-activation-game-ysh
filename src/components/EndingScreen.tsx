@@ -57,3 +57,32 @@ function downloadCertificatePng(
   ctx.strokeStyle = '#E60067';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(66, 66, canvas.width - 132, canvas.height - 132);
+
+  // Header badge
+  ctx.fillStyle = '#FF2D85';
+  ctx.font = 'bold 20px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('iNSIGHTS  ·  AI STUDENT OS  ·  SCHOOL ACTIVATION', canvas.width / 2, 138);
+
+  // Certificate Title
+  ctx.fillStyle = '#F5F5F7';
+  ctx.font = 'bold 54px "Space Grotesk", sans-serif';
+  ctx.fillText('GAME COMPLETED CERTIFICATE', canvas.width / 2, 215);
+
+  ctx.fillStyle = '#A1A1AA';
+  ctx.font = '24px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('This certifies that', canvas.width / 2, 285);
+
+  // Recipient Name
+  ctx.fillStyle = '#E7AD55';
+  ctx.font = 'bold 62px "Space Grotesk", sans-serif';
+  ctx.fillText(recipientName, canvas.width / 2, 368);
+
+  // Name underline
+  ctx.strokeStyle = '#3F4454';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(320, 392);
+  ctx.lineTo(1080, 392);
+  ctx.stroke();
+
