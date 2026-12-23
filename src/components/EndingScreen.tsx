@@ -203,3 +203,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
     setNameError(false);
     gameAudio.playMissionComplete();
     setCertName(cleaned);
+    setEditingName(false);
+    onSavePlayerName(cleaned);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-[#090A0F] p-4 sm:p-6 overflow-y-auto game-scroll">
+      <div className="my-auto w-full max-w-6xl border border-[#292C37] bg-[#12141C] p-5 sm:p-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+          {/* Left Column: Presentation Submitted + Certificate */}
+          <div className="space-y-5">
+            <div className="space-y-2 border-b border-[#292C37] pb-5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono-game text-xs uppercase tracking-[0.18em] text-[#FF2D85]">
+                  Presentation Submitted · Quest Complete
+                </p>
+                <button
+                  onClick={() => gameAudio.playVoice('ending_narration')}
+                  className="no-print flex items-center gap-1.5 border border-[#292C37] bg-[#191C26] px-2.5 py-1 font-mono-game text-[11px] text-[#F5F5F7] hover:border-[#E60067]"
+                  title="Replay ending narration"
+                >
+                  <Volume2 className="h-3.5 w-3.5 text-[#FF2D85]" />
+                  Voice
+                </button>
+              </div>
+              <h2 className="font-display text-3xl font-bold leading-tight text-[#F5F5F7] sm:text-4xl">
+                Belagavi is done. Now time for other cities.
+              </h2>
+              {beat >= 1 && (
+                <p className="animate-fade-in text-base font-medium text-[#E4E4E7]">
