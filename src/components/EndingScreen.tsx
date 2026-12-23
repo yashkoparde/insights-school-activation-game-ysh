@@ -174,3 +174,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
   const levelInfo = getLevelInfo(progress.xp);
   const rankLabel = `Lv ${levelInfo.current.level} · ${levelInfo.current.title}`;
   const issuedDate = new Date().toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  useEffect(() => {
+    gameAudio.playVoice('ending_narration');
+    const timers = [
+      window.setTimeout(() => setBeat(1), 450),
+      window.setTimeout(() => setBeat(2), 900),
+      window.setTimeout(() => setBeat(3), 1300),
+    ];
+    return () => {
+      timers.forEach(window.clearTimeout);
+      gameAudio.stopVoice();
+    };
+  }, []);
+
+  const handleGenerateCertificate = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = nameInput.trim();
+    if (!cleaned) {
+      gameAudio.playWrong();
+      setNameError(true);
+      return;
+    }
+    setNameError(false);
+    gameAudio.playMissionComplete();
+    setCertName(cleaned);
