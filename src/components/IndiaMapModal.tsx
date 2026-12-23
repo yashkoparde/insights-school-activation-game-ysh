@@ -291,3 +291,29 @@ export const IndiaMapModal: React.FC<IndiaMapModalProps> = ({
                     <span className="text-[#E7AD55]">Presentation Pending</span>
                   )}
                 </div>
+                <p className="mt-2 font-display text-lg font-semibold text-[#F5F5F7]">
+                  {belagaviDone
+                    ? 'Now it is time for other cities.'
+                    : 'Finish your Belagavi school presentation first.'}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
+                  {belagaviDone
+                    ? 'Your Belagavi workshop is wrapped up. Submit your finished presentation now to claim your completion certificate.'
+                    : 'Complete all 6 core missions and finish the 45-minute live classroom session in Belagavi before submitting.'}
+                </p>
+                {belagaviDone && (
+                  <button
+                    onClick={() => {
+                      gameAudio.playMissionComplete();
+                      onViewEnding();
+                    }}
+                    className="mt-4 flex w-full items-center justify-center gap-2 bg-[#35B982] px-4 py-3 font-mono-game text-xs font-semibold uppercase tracking-wide text-[#090A0F] hover:bg-[#44cf94]"
+                  >
+                    <Award className="h-4 w-4" />
+                    Submit Finished Presentation & Generate Certificate
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Side Connect Card */}
