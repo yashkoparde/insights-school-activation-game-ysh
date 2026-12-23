@@ -262,3 +262,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                     onChange={(e) => {
                       setNameInput(e.target.value);
                       if (nameError) setNameError(false);
+                    }}
+                    placeholder="Enter your full name (e.g. Aarav Kulkarni)"
+                    maxLength={48}
+                    autoFocus
+                    className="flex-1 border border-[#292C37] bg-[#12141C] px-4 py-3 text-sm text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-[#FF2D85] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-[#35B982] px-6 py-3 font-mono-game text-xs font-semibold uppercase tracking-wide text-[#090A0F] hover:bg-[#44cf94] whitespace-nowrap"
+                  >
+                    Generate Certificate
+                  </button>
+                </div>
+                {nameError && (
+                  <p className="font-mono-game text-xs text-[#E7AD55]">
+                    Please enter your name before generating the certificate.
+                  </p>
+                )}
+              </form>
+            ) : (
+              <div className="space-y-4">
+                {/* Printable / On-Screen Certificate Card */}
+                <div
+                  id="completion-certificate"
+                  className="relative border-2 border-[#E60067] bg-[#0B0D14] p-6 sm:p-8 text-center shadow-[0_0_0_1px_#292C37]"
+                >
+                  <div className="mx-auto max-w-2xl space-y-4">
+                    <p className="font-mono-game text-[11px] uppercase tracking-[0.2em] text-[#FF2D85]">
+                      iNSIGHTS · AI Student OS · School Activation
