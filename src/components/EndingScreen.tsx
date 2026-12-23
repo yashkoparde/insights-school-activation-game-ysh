@@ -145,3 +145,32 @@ function downloadCertificatePng(
   ctx.fillText('Want to do this in your city or school? Connect on WhatsApp:', canvas.width / 2, 775);
 
   ctx.fillStyle = '#25D366';
+  ctx.font = 'bold 24px "IBM Plex Mono", monospace';
+  ctx.fillText(WHATSAPP_DISPLAY, canvas.width / 2, 811);
+
+  const safeSlug = recipientName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'presenter';
+
+  const link = document.createElement('a');
+  link.download = `iNSIGHTS-Certificate-${safeSlug}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+export const EndingScreen: React.FC<EndingScreenProps> = ({
+  progress,
+  onSavePlayerName,
+  onPlayAgain,
+  onReturnToMap,
+}) => {
+  const [beat, setBeat] = useState(0);
+  const [nameInput, setNameInput] = useState(progress.playerName || '');
+  const [certName, setCertName] = useState(progress.playerName || '');
+  const [editingName, setEditingName] = useState(!progress.playerName);
+  const [nameError, setNameError] = useState(false);
+
+  const levelInfo = getLevelInfo(progress.xp);
+  const rankLabel = `Lv ${levelInfo.current.level} · ${levelInfo.current.title}`;
+  const issuedDate = new Date().toLocaleDateString('en-IN', {
