@@ -86,3 +86,32 @@ function downloadCertificatePng(
   ctx.lineTo(1080, 392);
   ctx.stroke();
 
+  // Body lines
+  ctx.fillStyle = '#E4E4E7';
+  ctx.font = '24px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(
+    'successfully completed iNSIGHTS AI: The Activation Quest and wrapped the',
+    canvas.width / 2,
+    458
+  );
+  ctx.fillText(
+    '45-minute Belagavi school workshop using CRAFT prompting and ASK, CHECK, THINK.',
+    canvas.width / 2,
+    498
+  );
+
+  // Belagavi complete line
+  ctx.fillStyle = '#35B982';
+  ctx.font = 'bold 22px "IBM Plex Mono", monospace';
+  ctx.fillText('BELAGAVI COMPLETE  ·  READY FOR OTHER CITIES', canvas.width / 2, 560);
+
+  // Metadata boxes
+  const boxes = [
+    { label: 'FINAL RANK', value: rankLabel },
+    { label: 'TOTAL XP', value: `${xp} XP` },
+    { label: 'ISSUED ON', value: dateStr },
+  ];
+  boxes.forEach((b, idx) => {
+    const bw = 340;
+    const gap = 36;
+    const startX = (canvas.width - (bw * 3 + gap * 2)) / 2;
