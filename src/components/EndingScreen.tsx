@@ -115,3 +115,33 @@ function downloadCertificatePng(
     const bw = 340;
     const gap = 36;
     const startX = (canvas.width - (bw * 3 + gap * 2)) / 2;
+    const x = startX + idx * (bw + gap);
+    const y = 605;
+
+    ctx.fillStyle = '#12141C';
+    ctx.fillRect(x, y, bw, 94);
+    ctx.strokeStyle = '#292C37';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x, y, bw, 94);
+
+    ctx.fillStyle = '#A1A1AA';
+    ctx.font = '16px "IBM Plex Mono", monospace';
+    ctx.fillText(b.label, x + bw / 2, y + 34);
+
+    ctx.fillStyle = '#F5F5F7';
+    ctx.font = 'bold 22px "Space Grotesk", sans-serif';
+    ctx.fillText(b.value, x + bw / 2, y + 68);
+  });
+
+  // WhatsApp reach-out strip inside certificate
+  ctx.fillStyle = '#131C19';
+  ctx.fillRect(140, 738, canvas.width - 280, 92);
+  ctx.strokeStyle = '#25D366';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(140, 738, canvas.width - 280, 92);
+
+  ctx.fillStyle = '#F5F5F7';
+  ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Want to do this in your city or school? Connect on WhatsApp:', canvas.width / 2, 775);
+
+  ctx.fillStyle = '#25D366';
