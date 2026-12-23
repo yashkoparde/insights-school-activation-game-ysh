@@ -317,3 +317,30 @@ export const IndiaMapModal: React.FC<IndiaMapModalProps> = ({
             </div>
 
             {/* Side Connect Card */}
+            <div className="border border-[#E60067]/50 bg-[#19111B] p-4 space-y-3">
+              <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#FF2D85]">
+                Expand to Your Campus
+              </p>
+              <h4 className="font-display text-lg font-semibold text-[#F5F5F7]">
+                Want to do this in your city or school? Connect.
+              </h4>
+              <p className="text-xs leading-relaxed text-[#D4D4D8]">
+                Book a 45-minute iNSIGHTS AI Student OS workshop or reach out to run an activation in your city.
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 bg-[#25D366] px-4 py-2.5 font-mono-game text-xs font-bold text-[#090A0F] hover:bg-[#32e274] transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp · {WHATSAPP_DISPLAY}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
