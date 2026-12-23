@@ -291,3 +291,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                   <div className="mx-auto max-w-2xl space-y-4">
                     <p className="font-mono-game text-[11px] uppercase tracking-[0.2em] text-[#FF2D85]">
                       iNSIGHTS · AI Student OS · School Activation
+                    </p>
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-[#F5F5F7] sm:text-3xl">
+                      GAME COMPLETED CERTIFICATE
+                    </h3>
+                    <p className="text-xs uppercase tracking-widest text-[#A1A1AA]">
+                      Presented to
+                    </p>
+                    <div className="border-b border-[#292C37] pb-3">
+                      <p className="font-display text-3xl font-bold text-[#E7AD55] sm:text-4xl">
+                        {certName}
+                      </p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#E4E4E7]">
+                      for completing <span className="font-semibold text-[#F5F5F7]">iNSIGHTS AI: The Activation Quest</span> and delivering the 45-minute Belagavi school workshop on CRAFT prompting and{' '}
+                      <span className="font-mono-game text-[#FF2D85]">ASK · CHECK · THINK</span>.
+                    </p>
+
+                    <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-3">
+                      <div className="border border-[#292C37] bg-[#12141C] px-3 py-2.5">
+                        <p className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">
+                          Belagavi Status
+                        </p>
+                        <p className="mt-0.5 font-mono-game text-xs font-semibold text-[#35B982]">
+                          Done · Next: Other Cities
+                        </p>
+                      </div>
+                      <div className="border border-[#292C37] bg-[#12141C] px-3 py-2.5">
+                        <p className="font-mono-game text-[10px] uppercase text-[#A1A1AA]">
+                          Rank & Score
