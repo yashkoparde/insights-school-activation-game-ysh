@@ -264,3 +264,30 @@ export const IndiaMapModal: React.FC<IndiaMapModalProps> = ({
                   </h3>
                   <span className="font-mono-game text-xs text-[#A1A1AA]">{city.state}</span>
                 </div>
+                <p className="mt-1 font-mono-game text-xs text-[#FF2D85]">
+                  {belagaviDone
+                    ? '45-Minute School Workshop Complete'
+                    : unlocked
+                      ? 'Origin Activation Hub'
+                      : 'Preparing Hub'}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#E4E4E7]">{city.summary}</p>
+              </div>
+
+              <div
+                className={`border p-4 ${
+                  belagaviDone
+                    ? 'border-[#35B982] bg-[#131C19]'
+                    : 'border-[#292C37] bg-[#191C26]'
+                }`}
+              >
+                <div className="flex items-center gap-2 font-mono-game text-xs font-semibold uppercase tracking-wide">
+                  {belagaviDone ? (
+                    <>
+                      <Check className="h-4 w-4 text-[#35B982]" />
+                      <span className="text-[#35B982]">Belagavi is done</span>
+                    </>
+                  ) : (
+                    <span className="text-[#E7AD55]">Presentation Pending</span>
+                  )}
+                </div>
