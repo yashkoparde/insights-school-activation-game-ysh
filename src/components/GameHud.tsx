@@ -252,3 +252,28 @@ export const GameHud: React.FC<GameHudProps> = ({
               <span className="text-[#35B982]">{progress.activationEngagement}%</span>
             </div>
             <div className="mt-1 h-1.5 w-full bg-[#191C26]">
+              <div
+                className="h-full bg-[#35B982] transition-all duration-300"
+                style={{ width: `${progress.activationEngagement}%` }}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Right: Live World Minimap (Desktop) */}
+      <div className="pointer-events-none fixed bottom-4 right-4 z-20 hidden sm:block">
+        <Minimap state={minimapState} onExpandMap={onOpenMap} />
+      </div>
+
+      {/* Bottom Center: Context Interaction Prompt */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-28 z-20 flex flex-col items-center gap-2 px-4 [@media(pointer:fine)]:sm:bottom-4">
+        {nearZone ? (
+          <button
+            onClick={onInteract}
+            className="pointer-events-auto flex items-center gap-3 border border-[#E60067] bg-[#12141C] px-4 py-2.5 text-left hover:bg-[#1F141D] transition-colors"
+          >
+            <span className="border border-[#FF2D85] bg-[#E60067] px-2 py-0.5 font-mono-game text-xs font-semibold text-[#F5F5F7]">
+              E
+            </span>
+            <div>
