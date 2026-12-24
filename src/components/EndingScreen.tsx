@@ -379,3 +379,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                   <button
                     onClick={() => {
                       setNameInput(certName);
+                      setEditingName(true);
+                    }}
+                    className="flex items-center gap-1.5 border border-[#292C37] bg-[#12141C] px-3.5 py-2.5 font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Edit Name
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Right Side Panel: One-Click WhatsApp Connect, Map, Rank, Replay */}
+          <div className="no-print flex flex-col justify-between space-y-5">
+            {/* Highlighted Side WhatsApp Reach-Out */}
+            <div className="border border-[#25D366]/60 bg-[#111B18] p-5 space-y-3">
+              <p className="font-mono-game text-[11px] uppercase tracking-wider text-[#25D366]">
+                Take This To Your City
+              </p>
+              <h3 className="font-display text-xl font-semibold text-[#F5F5F7]">
+                Want to do this in your city or school? Connect.
+              </h3>
+              <p className="text-xs leading-relaxed text-[#D4D4D8]">
+                Belagavi is done. Message the iNSIGHTS School Activation team directly on WhatsApp to schedule a 45-minute workshop at your school or city.
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
