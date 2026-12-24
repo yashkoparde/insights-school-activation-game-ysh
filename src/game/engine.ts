@@ -1318,3 +1318,31 @@ export class GameCanvasEngine {
     const armSwing = moving ? -Math.sin(phase) * 3.5 : 0;
     const blinking = Math.sin(this.elapsed * 1.3 + x * 0.1) > 0.985;
 
+    ctx.fillStyle = 'rgba(0,0,0,0.44)';
+    ctx.fillRect(x - 13, y + 6, 26, 9);
+
+    ctx.save();
+    ctx.translate(x, y + 6);
+    ctx.scale(2 - squashY, squashY);
+    ctx.translate(-x, -(y + 6));
+
+    if (!seated) {
+      ctx.fillStyle = '#1D2230';
+      ctx.fillRect(x - 8, y - 4 + legSwing * 0.55, 6, 12);
+      ctx.fillRect(x + 2, y - 4 - legSwing * 0.55, 6, 12);
+    }
+
+    const bodyY = y - 22 - bob;
+    // Arms swinging subtly
+    ctx.fillStyle = shirtColor;
+    ctx.fillRect(x - 14, bodyY + 2 + armSwing * 0.6, 3, 14);
+    ctx.fillRect(x + 11, bodyY + 2 - armSwing * 0.6, 3, 14);
+
+    // Torso
+    ctx.fillRect(x - 11, bodyY, 22, 20);
+    if (isPlayer) {
+      ctx.fillStyle = '#F5F5F7';
+      ctx.fillRect(x - 2, bodyY + 2, 4, 16);
+      ctx.fillStyle = '#090A0F';
+      ctx.fillRect(x - 9, bodyY + 4, 4, 4);
+    }
