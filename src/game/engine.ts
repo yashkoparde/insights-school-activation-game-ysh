@@ -1290,3 +1290,31 @@ export class GameCanvasEngine {
     }
 
     if (p.label) {
+      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#A1A1AA';
+      ctx.fillText(p.label, p.x + p.w / 2, p.y - 7);
+    }
+  }
+
+  private drawCharacter(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    dir: Direction,
+    shirtColor: string,
+    hairColor: string,
+    skinColor: string,
+    moving: boolean,
+    phase: number,
+    squashY = 1,
+    label?: string,
+    hasQuest?: boolean,
+    seated?: boolean,
+    isPlayer?: boolean
+  ): void {
+    const bob = moving ? Math.abs(Math.sin(phase)) * 3.5 : Math.sin(this.elapsed * 2.5 + x) * 1.1;
+    const legSwing = moving ? Math.sin(phase) * 4.5 : 0;
+    const armSwing = moving ? -Math.sin(phase) * 3.5 : 0;
+    const blinking = Math.sin(this.elapsed * 1.3 + x * 0.1) > 0.985;
+
