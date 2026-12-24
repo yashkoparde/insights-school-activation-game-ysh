@@ -1233,3 +1233,32 @@ export class GameCanvasEngine {
       ctx.fillRect(p.x + 6, p.y - 26, 4, 42);
       ctx.fillStyle = Math.floor(this.elapsed * 0.8 + p.x) % 5 === 0 ? '#F0C476' : '#E7AD55';
       ctx.fillRect(p.x + 2, p.y - 30, 12, 6);
+    } else if (p.kind === 'bench') {
+      ctx.fillStyle = '#383032';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#4A3E40';
+      ctx.fillRect(p.x + 2, p.y + 2, p.w - 4, 8);
+    } else if (p.kind === 'lectern') {
+      ctx.fillStyle = '#282D3E';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = p.accentColor || '#E7AD55';
+      ctx.fillRect(p.x + 4, p.y + 4, p.w - 8, 6);
+    } else if (p.kind === 'projector') {
+      ctx.fillStyle = '#222636';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = p.accentColor || '#E7AD55';
+      ctx.fillRect(p.x + p.w / 2 - 8, p.y - 4, 16, 10);
+      const beamAlpha = 0.06 + Math.abs(Math.sin(this.elapsed * 3.5)) * 0.04;
+      ctx.fillStyle = `rgba(230, 0, 103, ${beamAlpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(p.x + p.w / 2 - 6, p.y);
+      ctx.lineTo(p.x + p.w / 2 + 6, p.y);
+      ctx.lineTo(p.x + p.w / 2 + 170, p.y - 165);
+      ctx.lineTo(p.x + p.w / 2 - 170, p.y - 165);
+      ctx.closePath();
+      ctx.fill();
+    } else if (p.kind === 'door') {
+      ctx.fillStyle = p.color || '#E60067';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#090A0F';
+      ctx.fillRect(p.x + 6, p.y + 5, p.w - 12, p.h - 10);
