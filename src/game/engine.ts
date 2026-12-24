@@ -1346,3 +1346,31 @@ export class GameCanvasEngine {
       ctx.fillStyle = '#090A0F';
       ctx.fillRect(x - 9, bodyY + 4, 4, 4);
     }
+
+    const headY = bodyY - 19;
+    ctx.fillStyle = skinColor;
+    ctx.fillRect(x - 10, headY, 20, 18);
+
+    ctx.fillStyle = hairColor;
+    ctx.fillRect(x - 11, headY - 4, 22, 8);
+    if (dir !== 'up') {
+      ctx.fillRect(x - 11, headY, 3, 6);
+      ctx.fillRect(x + 8, headY, 3, 6);
+    }
+
+    if (!blinking) {
+      ctx.fillStyle = '#090A0F';
+      if (dir === 'down') {
+        ctx.fillRect(x - 6, headY + 9, 3, 3);
+        ctx.fillRect(x + 3, headY + 9, 3, 3);
+      } else if (dir === 'left') {
+        ctx.fillRect(x - 8, headY + 9, 3, 3);
+      } else if (dir === 'right') {
+        ctx.fillRect(x + 5, headY + 9, 3, 3);
+      }
+    } else if (dir === 'down') {
+      ctx.fillStyle = '#090A0F';
+      ctx.fillRect(x - 6, headY + 10, 3, 1);
+      ctx.fillRect(x + 3, headY + 10, 3, 1);
+    }
+
