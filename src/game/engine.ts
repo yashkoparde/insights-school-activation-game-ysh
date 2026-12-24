@@ -1205,3 +1205,31 @@ export class GameCanvasEngine {
           ctx.fillRect(p.x + 7, p.y + 10 + i * 24, p.w - 14, 14);
         }
       }
+    } else if (p.kind === 'couch') {
+      ctx.fillStyle = '#272B3B';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#33384C';
+      ctx.fillRect(p.x + 6, p.y + 4, p.w - 12, 14);
+      ctx.fillRect(p.x + 6, p.y + 20, p.w / 2 - 8, 12);
+      ctx.fillRect(p.x + p.w / 2 + 2, p.y + 20, p.w / 2 - 8, 12);
+    } else if (p.kind === 'plant') {
+      const sway = Math.sin(this.elapsed * 2 + p.x) * 1.6;
+      ctx.fillStyle = '#3B2C28';
+      ctx.fillRect(p.x + 7, p.y + 14, p.w - 14, p.h - 14);
+      ctx.fillStyle = '#277C5B';
+      ctx.fillRect(p.x + 3 + sway * 0.5, p.y + 2, p.w - 6, 18);
+      ctx.fillStyle = '#35B982';
+      ctx.fillRect(p.x + 8 + sway, p.y - 3, p.w - 16, 13);
+    } else if (p.kind === 'tree') {
+      const sway = Math.sin(this.elapsed * 1.7 + p.x * 0.05) * 2.4;
+      ctx.fillStyle = '#40302A';
+      ctx.fillRect(p.x + p.w / 2 - 6, p.y + p.h - 14, 12, 14);
+      ctx.fillStyle = '#1D5642';
+      ctx.fillRect(p.x + 2 + sway * 0.5, p.y + 4, p.w - 4, p.h - 16);
+      ctx.fillStyle = '#29795B';
+      ctx.fillRect(p.x + 8 + sway, p.y - 6, p.w - 16, p.h - 18);
+    } else if (p.kind === 'lamp') {
+      ctx.fillStyle = '#2E3345';
+      ctx.fillRect(p.x + 6, p.y - 26, 4, 42);
+      ctx.fillStyle = Math.floor(this.elapsed * 0.8 + p.x) % 5 === 0 ? '#F0C476' : '#E7AD55';
+      ctx.fillRect(p.x + 2, p.y - 30, 12, 6);
