@@ -1177,3 +1177,31 @@ export class GameCanvasEngine {
         ctx.fillRect(cx + dx - s / 2, cy + dy - s / 2, s, s);
       });
     } else if (p.kind === 'board' || p.kind === 'screen') {
+      ctx.fillStyle = '#0D1017';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = p.accentColor || '#E60067';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = p.accentColor || '#E60067';
+      ctx.fillRect(p.x + 12, p.y + 10, p.w * 0.38, 4);
+      const scanX = ((this.elapsed * 60) % Math.max(20, p.w - 30)) + p.x + 12;
+      ctx.fillStyle = '#4B5164';
+      ctx.fillRect(p.x + 12, p.y + 20, p.w * 0.65, 3);
+      ctx.fillRect(p.x + 12, p.y + 27, p.w * 0.45, 3);
+      ctx.fillStyle = '#FF2D85';
+      ctx.fillRect(scanX, p.y + 20, 12, 3);
+    } else if (p.kind === 'bookshelf') {
+      ctx.fillStyle = '#202432';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = '#2F3446';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+      const cols = ['#E60067', '#35B982', '#E7AD55', '#5C6D8A'];
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = cols[i % cols.length];
+        if (p.w > p.h) {
+          ctx.fillRect(p.x + 10 + i * 26, p.y + 8, 16, p.h - 16);
+        } else {
+          ctx.fillRect(p.x + 7, p.y + 10 + i * 24, p.w - 14, 14);
+        }
+      }
