@@ -438,3 +438,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                     key={a.id}
                     className="flex items-center gap-1 border border-[#35B982] bg-[#131C19] px-2 py-1 font-mono-game text-[10px] text-[#35B982]"
                   >
+                    <Award className="h-3 w-3" />
+                    {a.title}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {beat >= 2 && (
+              <div className="animate-fade-in flex flex-col gap-2.5">
+                <button
+                  onClick={onPlayAgain}
+                  className="w-full border border-[#292C37] bg-[#191C26] px-5 py-2.5 font-mono-game text-xs font-semibold uppercase tracking-wide text-[#F5F5F7] hover:border-[#E60067]"
+                >
+                  Play Again
+                </button>
+                <button
+                  onClick={onReturnToMap}
+                  className="w-full py-1 font-mono-game text-xs text-[#A1A1AA] hover:text-[#F5F5F7]"
+                >
+                  Return to game world
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
