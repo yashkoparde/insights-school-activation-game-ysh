@@ -277,3 +277,29 @@ export const GameHud: React.FC<GameHudProps> = ({
               E
             </span>
             <div>
+              <p className="font-display text-sm font-semibold text-[#F5F5F7] leading-tight">
+                {nearZone.label}
+              </p>
+              {nearZone.sublabel && (
+                <p className="font-mono-game text-[11px] text-[#A1A1AA]">{nearZone.sublabel}</p>
+              )}
+            </div>
+          </button>
+        ) : (
+          <>
+            <div className="hidden border border-[#292C37] bg-[#12141C]/90 px-3.5 py-1.5 font-mono-game text-[11px] text-[#A1A1AA] [@media(pointer:fine)]:sm:block">
+              WASD / Arrows / Drag or Tap · Shift sprint · E interact · ESC menu
+            </div>
+            <div className="border border-[#292C37] bg-[#12141C]/85 px-3 py-1 font-mono-game text-[10px] text-[#A1A1AA] [@media(pointer:fine)]:sm:hidden">
+              Tap or drag anywhere to move
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Mobile Touch Controls */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex items-end justify-between px-4 [@media(pointer:fine)]:sm:hidden">
+        <div
+          ref={joyBaseRef}
+          onTouchStart={handleTouchMove}
+          onTouchMove={handleTouchMove}
