@@ -1374,3 +1374,31 @@ export class GameCanvasEngine {
       ctx.fillRect(x + 3, headY + 10, 3, 1);
     }
 
+    ctx.restore();
+
+    if (isPlayer) {
+      ctx.strokeStyle = this.isSprinting ? '#F5F5F7' : '#FF2D85';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x - 14, y + 4, 28, 11);
+    }
+
+    if (hasQuest) {
+      const qBob = Math.sin(this.elapsed * 5) * 4;
+      this.drawObjectiveArrowBeacon(ctx, x, headY - 22 + qBob, '#FF2D85');
+    }
+
+    if (label) {
+      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#090A0F';
+      ctx.fillText(label, x + 1, headY - 7);
+      ctx.fillStyle = '#D4D4D8';
+      ctx.fillText(label, x, headY - 8);
+    }
+  }
+
+  private drawObjectiveArrowBeacon(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    color: string
