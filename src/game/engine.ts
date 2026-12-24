@@ -1262,3 +1262,31 @@ export class GameCanvasEngine {
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.fillStyle = '#090A0F';
       ctx.fillRect(p.x + 6, p.y + 5, p.w - 12, p.h - 10);
+    } else if (p.kind === 'school_bldg') {
+      ctx.fillStyle = '#191C26';
+      ctx.fillRect(p.x, p.y + 24, p.w, p.h - 24);
+      ctx.fillStyle = p.accentColor || '#E60067';
+      ctx.fillRect(p.x - 6, p.y, p.w + 12, 26);
+      ctx.fillStyle = '#0E1017';
+      ctx.fillRect(p.x, p.y + 4, p.w, 16);
+      ctx.fillStyle = p.accentColor || '#E60067';
+      ctx.fillRect(p.x + 12, p.y + 10, 42, 4);
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 5; col++) {
+          const wx = p.x + 22 + col * 46;
+          const wy = p.y + 42 + row * 34;
+          if (row === 1 && col === 2) continue;
+          ctx.fillStyle = col % 2 === 0 ? '#273142' : '#1F2633';
+          ctx.fillRect(wx, wy, 30, 20);
+          ctx.fillStyle = p.accentColor === '#E60067' && col === 1 ? '#E7AD55' : '#354054';
+          ctx.fillRect(wx + 4, wy + 4, 22, 4);
+        }
+      }
+      ctx.fillStyle = '#0A0B10';
+      ctx.fillRect(p.x + p.w / 2 - 22, p.y + p.h - 52, 44, 52);
+      ctx.strokeStyle = p.accentColor || '#292C37';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x + p.w / 2 - 22, p.y + p.h - 52, 44, 52);
+    }
+
+    if (p.label) {
