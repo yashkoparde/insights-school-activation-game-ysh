@@ -350,3 +350,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                         {WHATSAPP_DISPLAY}
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Certificate Export / Edit Controls */}
+                <div className="no-print flex flex-wrap items-center gap-2.5">
+                  <button
+                    onClick={() => {
+                      gameAudio.playSelect();
+                      downloadCertificatePng(certName, rankLabel, progress.xp, issuedDate);
+                    }}
+                    className="flex items-center gap-2 bg-[#35B982] px-4 py-2.5 font-mono-game text-xs font-semibold uppercase text-[#090A0F] hover:bg-[#44cf94]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Download PNG
+                  </button>
+                  <button
+                    onClick={() => {
+                      gameAudio.playSelect();
+                      window.print();
+                    }}
+                    className="flex items-center gap-2 border border-[#292C37] bg-[#191C26] px-4 py-2.5 font-mono-game text-xs text-[#F5F5F7] hover:border-[#E60067]"
+                  >
+                    <Printer className="h-3.5 w-3.5" />
+                    Print / Save PDF
+                  </button>
+                  <button
+                    onClick={() => {
+                      setNameInput(certName);
