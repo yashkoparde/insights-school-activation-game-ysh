@@ -1402,3 +1402,31 @@ export class GameCanvasEngine {
     x: number,
     y: number,
     color: string
+  ): void {
+    // Crisp flat downward arrow + diamond cap
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, 12);
+    ctx.lineTo(-9, 1);
+    ctx.lineTo(-3, 1);
+    ctx.lineTo(-3, -8);
+    ctx.lineTo(3, -8);
+    ctx.lineTo(3, 1);
+    ctx.lineTo(9, 1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#F5F5F7';
+    ctx.fillRect(-1.5, -5, 3, 3);
+    ctx.restore();
+  }
+
+  private loop(now: number): void {
+    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    this.lastTime = now;
+    this.update(dt);
+    this.render();
+    this.rafId = requestAnimationFrame(this.loop);
+  }
+}
