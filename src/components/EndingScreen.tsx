@@ -408,3 +408,33 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 bg-[#25D366] px-4 py-3 font-mono-game text-xs font-bold uppercase tracking-wide text-[#090A0F] hover:bg-[#32e274] transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Connect · {WHATSAPP_DISPLAY}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            {/* Map Preview */}
+            <div className="flex flex-col items-center justify-center border border-[#292C37] bg-[#0B0D14] p-4">
+              <IndiaSvgMap unlockedCities={progress.unlockedCities} compact />
+              <p className="mt-2 text-center font-mono-game text-[11px] text-[#A1A1AA]">
+                Belagavi complete · Ready for other cities
+              </p>
+            </div>
+
+            {/* Final Rank & Achievements */}
+            <div className="border border-[#292C37] bg-[#191C26] p-4 space-y-3">
+              <div className="flex items-baseline justify-between font-mono-game text-xs">
+                <span className="text-[#A1A1AA]">Final Rank</span>
+                <span className="text-[#F5F5F7]">
+                  {rankLabel} ({progress.xp} XP)
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ACHIEVEMENTS.filter((a) => progress.achievements.includes(a.id)).map((a) => (
+                  <span
+                    key={a.id}
+                    className="flex items-center gap-1 border border-[#35B982] bg-[#131C19] px-2 py-1 font-mono-game text-[10px] text-[#35B982]"
+                  >
