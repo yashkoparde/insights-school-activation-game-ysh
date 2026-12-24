@@ -303,3 +303,28 @@ export const GameHud: React.FC<GameHudProps> = ({
           ref={joyBaseRef}
           onTouchStart={handleTouchMove}
           onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          className="pointer-events-auto touch-none relative flex h-24 w-24 items-center justify-center rounded-full border border-[#292C37] bg-[#12141C]/85"
+          aria-label="Movement joystick"
+        >
+          <div
+            ref={joyKnobRef}
+            className="h-10 w-10 rounded-full bg-[#E60067]/85 border border-[#FF2D85]"
+          />
+        </div>
+        <button
+          onClick={onInteract}
+          disabled={!nearZone}
+          className={`pointer-events-auto flex h-14 w-24 items-center justify-center border font-mono-game text-xs font-semibold uppercase transition-colors ${
+            nearZone
+              ? 'border-[#FF2D85] bg-[#E60067] text-[#F5F5F7] active:bg-[#FF2D85]'
+              : 'border-[#292C37] bg-[#12141C]/85 text-[#7A8094]'
+          }`}
+        >
+          Interact
+        </button>
+      </div>
+    </>
+  );
+};
