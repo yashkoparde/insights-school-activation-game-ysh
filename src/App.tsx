@@ -810,3 +810,37 @@ export default function App() {
           onBackToHub={() => setModal({ type: 'CURRICULUM_HUB' })}
           onClose={() => setModal(null)}
         />
+      )}
+
+      {modal?.type === 'TRAINING_STEP' && (
+        <TrainingModal
+          stepId={modal.stepId}
+          trainingSteps={progress.trainingSteps}
+          mockAnswered={progress.mockSessionAnswered}
+          onCompleteStep={(stepId) => {
+            const current = progressRef.current;
+            const nextSteps = current.trainingSteps.includes(stepId)
+              ? current.trainingSteps
+              : [...current.trainingSteps, stepId];
+            const finishing = !current.trainingCompleted && nextSteps.length >= TRAINING_STEPS_LIST.length;
+
+            mutateProgress(
+              (p) => {
+                const steps = p.trainingSteps.includes(stepId) ? p.trainingSteps : [...p.trainingSteps, stepId];
+                const fin = !p.trainingCompleted && steps.length >= TRAINING_STEPS_LIST.length;
+                return {
+                  ...p,
+                  trainingSteps: steps,
+                  trainingCompleted: fin || p.trainingCompleted,
+                  xp: fin ? p.xp + 350 : p.xp,
+                  completedMissions:
+                    fin && !p.completedMissions.includes('m_training')
+                      ? [...p.completedMissions, 'm_training']
+                      : p.completedMissions,
+                  unlockedWorlds:
+                    fin && !p.unlockedWorlds.includes('activation')
+                      ? [...p.unlockedWorlds, 'activation']
+                      : p.unlockedWorlds,
+                  achievements: fin ? addAchievement(p.achievements, 'PRESENTER_READY') : p.achievements,
+                };
+              },
