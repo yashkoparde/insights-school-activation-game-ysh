@@ -911,3 +911,37 @@ export default function App() {
         <MissionBoardModal
           progress={hudProgress}
           onTravel={(target) => {
+            if (target === 'expansion') {
+              setModal({ type: 'INDIA_MAP' });
+            } else {
+              travelToWorld(target);
+            }
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'INDIA_MAP' && (
+        <IndiaMapModal
+          progress={hudProgress}
+          onViewEnding={() => {
+            mutateProgress((p) => ({ ...p, endingSeen: true }));
+            setModal(null);
+            setScreen('ENDING');
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'FIELD_GUIDE' && (
+        <FieldGuideModal progress={hudProgress} onClose={() => setModal(null)} />
+      )}
+
+      {modal?.type === 'PRESENTER_CHECKLIST' && (
+        <PresenterChecklistModal onClose={() => setModal(null)} />
+      )}
+
+      <ToastLayer toasts={toasts} />
+    </div>
+  );
+}
