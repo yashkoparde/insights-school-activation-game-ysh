@@ -24,3 +24,16 @@ Prerequisites: Node.js 20+
    ```
 3. Run the dev server:
    ```bash
+   npm run dev
+   ```
+4. Type-check and build:
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+## Vercel Deployment
+
+- Pure static Vite SPA with zero backend API calls.
+- All sound effects and Indian-accent (`en-IN`) voiceovers are stored locally as `.wav` files in `public/audio/`.
+- `vercel.json` configures SPA rewrites and immutable cache headers for `/audio/*` and `/assets/*`.
