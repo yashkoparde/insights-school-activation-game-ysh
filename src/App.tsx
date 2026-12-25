@@ -844,3 +844,36 @@ export default function App() {
                   achievements: fin ? addAchievement(p.achievements, 'PRESENTER_READY') : p.achievements,
                 };
               },
+              finishing ? '+350 XP' : '+Step',
+              finishing ? '#35B982' : '#E7AD55'
+            );
+
+            if (finishing) {
+              gameAudio.playMissionComplete();
+              engineRef.current?.shake(5, 0.22);
+              pushToast('Presenter Readiness Complete', 'Field Activation unlocked · +350 XP', 'success');
+            }
+          }}
+          onAnswerMock={(qaId, correct) => {
+            if (!correct) return;
+            mutateProgress((p) => ({
+              ...p,
+              mockSessionAnswered: p.mockSessionAnswered.includes(qaId)
+                ? p.mockSessionAnswered
+                : [...p.mockSessionAnswered, qaId],
+              mockSessionScore: p.mockSessionScore + 1,
+            }));
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'ACTIVATION_ACTION' && (
+        <ActivationStepModal
+          step={modal.step}
+          onCompleteStep={(step, boost) => {
+            const finishAll = step >= 8;
+            mutateProgress(
+              (p) => ({
+                ...p,
+                activationStep: Math.min(9, step + 1),
