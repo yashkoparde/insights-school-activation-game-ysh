@@ -105,6 +105,7 @@ class GameAudioEngine {
   private pendingVoiceId: VoiceId | null = null;
   private voiceSeq = 0;
   private lastBumpTime = 0;
+  private readonly voiceVersion = import.meta.env.DEV ? String(Date.now()) : 'belagavi-v2';
 
   private ensureContext(): AudioContext | null {
     if (!this.enabled || typeof window === 'undefined') return null;
@@ -221,7 +222,7 @@ class GameAudioEngine {
     if (!this.enabled || typeof window === 'undefined') return;
 
     const seq = this.voiceSeq;
-    const url = `/audio/voices/${voiceId}.wav?v=belagavi`;
+    const url = `/audio/voices/${voiceId}.wav?v=${this.voiceVersion}`;
     let el = this.voiceCache.get(voiceId);
     if (!el) {
       el = new Audio(url);
