@@ -11,3 +11,16 @@ A 2D strategy-adventure game for the **iNSIGHTS School Activation Campaign**, br
 - **Classroom Readiness**: Fact-checking hallucinations, child privacy rules, and offline backup planning.
 
 ## Local Setup
+
+Prerequisites: Node.js 20+
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Optional local reference path (already ignored by Git via `.env.local`):
+   ```env
+   INSIGHTS_PATH="D:\Yash\Insights\School Activation"
+   ```
+3. Run the dev server:
+   ```bash
