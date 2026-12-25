@@ -107,7 +107,7 @@ class GameAudioEngine {
   private pendingVoiceId: VoiceId | null = null;
   private voiceSeq = 0;
   private lastBumpTime = 0;
-  private readonly voiceVersion = import.meta.env.DEV ? String(Date.now()) : 'belagavi-v4';
+  private readonly voiceVersion = import.meta.env.DEV ? String(Date.now()) : 'belagavi-v5';
 
   private ensureContext(): AudioContext | null {
     if (!this.enabled || typeof window === 'undefined') return null;
