@@ -776,3 +776,37 @@ export default function App() {
               (p) => {
                 const modIsNew = !p.completedModules.includes(moduleId);
                 const mods = modIsNew ? [...p.completedModules, moduleId] : p.completedModules;
+                const allDone = !p.curriculumCompleted && mods.length === CURRICULUM_MODULES.length;
+                return {
+                  ...p,
+                  completedModules: mods,
+                  curriculumCompleted: allDone || p.curriculumCompleted,
+                  xp: allDone ? p.xp + 400 : modIsNew ? p.xp + 20 : p.xp,
+                  completedMissions:
+                    allDone && !p.completedMissions.includes('m_curriculum')
+                      ? [...p.completedMissions, 'm_curriculum']
+                      : p.completedMissions,
+                  unlockedWorlds:
+                    allDone && !p.unlockedWorlds.includes('training')
+                      ? [...p.unlockedWorlds, 'training']
+                      : p.unlockedWorlds,
+                  achievements: allDone ? addAchievement(p.achievements, 'CURRICULUM_COMPLETE') : p.achievements,
+                };
+              },
+              finishAll ? '+400 XP' : isNew ? '+20 XP' : undefined,
+              '#35B982'
+            );
+
+            if (finishAll) {
+              gameAudio.playMissionComplete();
+              engineRef.current?.shake(6, 0.24);
+              pushToast('Curriculum Complete', 'Presenter Training unlocked · +400 XP', 'success');
+              setModal(null);
+            } else {
+              pushToast('Module Saved', `${nextMods.length}/7 curriculum modules complete`, 'accent');
+              setModal({ type: 'CURRICULUM_HUB' });
+            }
+          }}
+          onBackToHub={() => setModal({ type: 'CURRICULUM_HUB' })}
+          onClose={() => setModal(null)}
+        />
