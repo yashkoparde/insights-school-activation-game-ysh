@@ -877,3 +877,37 @@ export default function App() {
               (p) => ({
                 ...p,
                 activationStep: Math.min(9, step + 1),
+                activationEngagement: Math.min(100, p.activationEngagement + boost),
+                activationCompleted: finishAll || p.activationCompleted,
+                xp: finishAll ? p.xp + 750 : p.xp + 15,
+                completedMissions:
+                  finishAll && !p.completedMissions.includes('m_activation')
+                    ? [...p.completedMissions, 'm_activation']
+                    : p.completedMissions,
+                achievements: finishAll ? addAchievement(p.achievements, 'FIRST_ACTIVATION') : p.achievements,
+              }),
+              finishAll ? '+750 XP' : '+15 XP',
+              '#35B982'
+            );
+
+            setModal(null);
+            if (finishAll) {
+              engineRef.current?.shake(7, 0.3);
+              pushToast('Belagavi Classroom Activated!', 'Achievement: Classroom Pioneer · +750 XP', 'success');
+              pushToast(
+                'Ready to Submit Presentation',
+                'Open the HQ Map Table or Map button to submit & claim your certificate.',
+                'accent'
+              );
+            } else {
+              pushToast(`Step ${step + 1} Complete`, 'Proceed to the next pink marker.', 'accent');
+            }
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'MISSION_BOARD' && (
+        <MissionBoardModal
+          progress={hudProgress}
+          onTravel={(target) => {
