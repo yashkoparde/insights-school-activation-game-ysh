@@ -742,3 +742,37 @@ export default function App() {
               },
               finishingNow ? '+250 XP' : undefined,
               '#35B982'
+            );
+
+            if (finishingNow) {
+              gameAudio.playMissionComplete();
+              engineRef.current?.shake(5, 0.22);
+              pushToast('Mission Completed', 'School Approved · +250 XP', 'success');
+              pushToast('Unlocked', 'The Curriculum Lab is now open.', 'accent');
+            }
+          }}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'CURRICULUM_HUB' && (
+        <CurriculumHubModal
+          completedModules={progress.completedModules}
+          onOpenModule={(moduleId) => setModal({ type: 'CURRICULUM_MODULE', moduleId })}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === 'CURRICULUM_MODULE' && (
+        <CurriculumModuleModal
+          moduleId={modal.moduleId}
+          onComplete={(moduleId) => {
+            const current = progressRef.current;
+            const isNew = !current.completedModules.includes(moduleId);
+            const nextMods = isNew ? [...current.completedModules, moduleId] : current.completedModules;
+            const finishAll = !current.curriculumCompleted && nextMods.length === CURRICULUM_MODULES.length;
+
+            mutateProgress(
+              (p) => {
+                const modIsNew = !p.completedModules.includes(moduleId);
+                const mods = modIsNew ? [...p.completedModules, moduleId] : p.completedModules;
