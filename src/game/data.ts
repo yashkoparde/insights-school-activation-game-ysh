@@ -7,10 +7,10 @@ import {
   MissionDef,
 } from './types';
 
-export const WHATSAPP_NUMBER = '8778168629';
-export const WHATSAPP_DISPLAY = 'wa.me/8778168629';
+export const WHATSAPP_NUMBER = '+918778168629';
+export const WHATSAPP_DISPLAY = 'wa.me/+918778168629';
 export const WHATSAPP_URL =
-  'https://wa.me/8778168629?text=Hello%20iNSIGHTS%20AI%20Team%21%20I%20completed%20the%20Activation%20Quest%20and%20want%20to%20bring%20the%2045-minute%20iNSIGHTS%20workshop%20to%20my%20city%20or%20school.';
+  'https://wa.me/918778168629?text=Hello%20iNSIGHTS%20AI%20Team%21%20I%20completed%20the%20Activation%20Quest%20and%20want%20to%20bring%20the%2045-minute%20iNSIGHTS%20workshop%20to%20my%20city%20or%20school.';
 
 export const LEVELS: LevelDef[] = [
   { level: 1, title: 'Explorer', minXp: 0 },
