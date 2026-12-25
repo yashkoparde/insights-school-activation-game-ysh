@@ -758,6 +758,7 @@ export default function App() {
       {modal?.type === 'CURRICULUM_HUB' && (
         <CurriculumHubModal
           completedModules={progress.completedModules}
+          entryVoice={modal.entryVoice}
           onOpenModule={(moduleId) => setModal({ type: 'CURRICULUM_MODULE', moduleId })}
           onClose={() => setModal(null)}
         />
@@ -804,10 +805,10 @@ export default function App() {
               setModal(null);
             } else {
               pushToast('Module Saved', `${nextMods.length}/7 curriculum modules complete`, 'accent');
-              setModal({ type: 'CURRICULUM_HUB' });
+              setModal({ type: 'CURRICULUM_HUB', entryVoice: 'ananya_module_done' });
             }
           }}
-          onBackToHub={() => setModal({ type: 'CURRICULUM_HUB' })}
+          onBackToHub={() => setModal({ type: 'CURRICULUM_HUB', entryVoice: 'ananya_module_retry' })}
           onClose={() => setModal(null)}
         />
       )}

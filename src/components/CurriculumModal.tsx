@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, RotateCcw, Volume2 } from 'lucide-react';
 import { gameAudio } from '../game/audio';
 import {
@@ -23,25 +23,29 @@ const MODULE_KIND_TAG: Record<CurriculumModuleId, string> = {
   practical: 'PROMPT BUILDER',
 };
 
+type HubEntryVoice = 'ananya_hub' | 'ananya_module_done' | 'ananya_module_retry';
+
 interface CurriculumHubProps {
   completedModules: CurriculumModuleId[];
+  entryVoice?: HubEntryVoice;
   onOpenModule: (id: CurriculumModuleId) => void;
   onClose: () => void;
 }
 
 export const CurriculumHubModal: React.FC<CurriculumHubProps> = ({
   completedModules,
+  entryVoice = 'ananya_hub',
   onOpenModule,
   onClose,
 }) => {
   const pct = Math.round((completedModules.length / CURRICULUM_MODULES.length) * 100);
 
   useEffect(() => {
-    gameAudio.playVoice('ananya_hub');
+    gameAudio.playVoice(entryVoice);
     return () => {
       gameAudio.stopVoice();
     };
-  }, []);
+  }, [entryVoice]);
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/80 p-4">
@@ -139,6 +143,26 @@ export const CurriculumModuleModal: React.FC<CurriculumModuleModalProps> = ({
   onClose,
 }) => {
   const def = CURRICULUM_MODULES.find((m) => m.id === moduleId)!;
+  const exitedViaCompleteOrHubRef = useRef(false);
+
+  useEffect(() => {
+    exitedViaCompleteOrHubRef.current = false;
+    return () => {
+      if (!exitedViaCompleteOrHubRef.current) {
+        gameAudio.playVoice('ananya_module_retry');
+      }
+    };
+  }, [moduleId]);
+
+  const handleComplete = (id: CurriculumModuleId) => {
+    exitedViaCompleteOrHubRef.current = true;
+    onComplete(id);
+  };
+
+  const handleBackToHub = () => {
+    exitedViaCompleteOrHubRef.current = true;
+    onBackToHub();
+  };
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#090A0F]/85 p-4">
@@ -154,7 +178,7 @@ export const CurriculumModuleModal: React.FC<CurriculumModuleModalProps> = ({
             <h2 className="mt-1 font-display text-2xl font-semibold text-[#F5F5F7]">{def.title}</h2>
           </div>
           <div className="flex items-center gap-4 font-mono-game text-xs">
-            <button onClick={onBackToHub} className="text-[#A1A1AA] hover:text-[#F5F5F7]">
+            <button onClick={handleBackToHub} className="text-[#A1A1AA] hover:text-[#F5F5F7]">
               All Modules
             </button>
             <button onClick={onClose} className="text-[#A1A1AA] hover:text-[#F5F5F7]">
@@ -163,13 +187,13 @@ export const CurriculumModuleModal: React.FC<CurriculumModuleModalProps> = ({
           </div>
         </div>
 
-        {moduleId === 'intro' && <IntroMatchGame onDone={() => onComplete('intro')} />}
-        {moduleId === 'genai' && <GenAiClassifier onDone={() => onComplete('genai')} />}
-        {moduleId === 'prompting' && <PromptBattleGame onDone={() => onComplete('prompting')} />}
-        {moduleId === 'craft' && <CraftOrderGame onDone={() => onComplete('craft')} />}
-        {moduleId === 'hallucinations' && <HallucinationGame onDone={() => onComplete('hallucinations')} />}
-        {moduleId === 'responsible' && <ResponsibleGame onDone={() => onComplete('responsible')} />}
-        {moduleId === 'practical' && <PracticalBuilderGame onDone={() => onComplete('practical')} />}
+        {moduleId === 'intro' && <IntroMatchGame onDone={() => handleComplete('intro')} />}
+        {moduleId === 'genai' && <GenAiClassifier onDone={() => handleComplete('genai')} />}
+        {moduleId === 'prompting' && <PromptBattleGame onDone={() => handleComplete('prompting')} />}
+        {moduleId === 'craft' && <CraftOrderGame onDone={() => handleComplete('craft')} />}
+        {moduleId === 'hallucinations' && <HallucinationGame onDone={() => handleComplete('hallucinations')} />}
+        {moduleId === 'responsible' && <ResponsibleGame onDone={() => handleComplete('responsible')} />}
+        {moduleId === 'practical' && <PracticalBuilderGame onDone={() => handleComplete('practical')} />}
       </div>
     </div>
   );

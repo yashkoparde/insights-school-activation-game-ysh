@@ -103,7 +103,10 @@ export type ActiveModal =
   | { type: 'SCHOOL_EVALUATION' }
   | { type: 'OUTREACH_DIALOGUE' }
   | { type: 'APPROVAL_CHECKLIST' }
-  | { type: 'CURRICULUM_HUB' }
+  | {
+      type: 'CURRICULUM_HUB';
+      entryVoice?: 'ananya_hub' | 'ananya_module_done' | 'ananya_module_retry';
+    }
   | { type: 'CURRICULUM_MODULE'; moduleId: CurriculumModuleId }
   | { type: 'TRAINING_STEP'; stepId: 'review' | 'slides' | 'demo' | 'practice' | 'mock' | 'feedback' }
   | { type: 'ACTIVATION_ACTION'; step: number }

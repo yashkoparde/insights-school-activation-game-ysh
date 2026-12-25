@@ -33,6 +33,8 @@ export type VoiceId =
   | 'school_02_note'
   | 'school_03_note'
   | 'ananya_hub'
+  | 'ananya_module_done'
+  | 'ananya_module_retry'
   | 'kulkarni_q1'
   | 'kulkarni_q1_ok'
   | 'kulkarni_q1_warn'
@@ -105,7 +107,7 @@ class GameAudioEngine {
   private pendingVoiceId: VoiceId | null = null;
   private voiceSeq = 0;
   private lastBumpTime = 0;
-  private readonly voiceVersion = import.meta.env.DEV ? String(Date.now()) : 'belagavi-v3';
+  private readonly voiceVersion = import.meta.env.DEV ? String(Date.now()) : 'belagavi-v4';
 
   private ensureContext(): AudioContext | null {
     if (!this.enabled || typeof window === 'undefined') return null;
